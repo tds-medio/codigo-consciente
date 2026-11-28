@@ -1,0 +1,13 @@
+COLOQUE AS IMAGENS AQUI (nomes exatos):
+
+codigo-consciente.png     -> logo principal "Código Consciente"
+pesquisa.png              -> emblema 1 - Pesquisa (lupa)
+relacoes-familiares.png   -> emblema 2 - Relações familiares
+fake-news.png             -> emblema 3 - Fake news
+seguranca-digital.png     -> emblema 4 - Segurança digital (Secure Digital)
+escola-comunidade.png     -> emblema 5 - Escola e comunidade
+
+- Formato: PNG (ou mude a extensão em src/links.ts, objeto IMG).
+- Imagens quadradas (ex.: 512x512) ficam melhores nos círculos.
+- Se faltar algum emblema, o site recorta automaticamente do logo.
+- Depois de adicionar, rode: npm run build

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Defesa Viral - Escudo Anti-Fake</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', sans-serif; background-color: #050811; color: #e2e8f0; margin: 0; padding: 0; height: 100vh; width: 100vw; overflow: hidden; display: flex; flex-direction: column; user-select: none; }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        @keyframes shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-6px, 4px); } 50% { transform: translate(6px, -4px); } 75% { transform: translate(-4px, 2px); } }
+        .shake-active { animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+        canvas { display: block; width: 100%; height: 100%; }
+    </style>
+</head>
+<body id="game-root">
+    <header class="w-full bg-slate-950/90 border-b border-cyan-500/20 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 z-20 shrink-0 backdrop-blur-md">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400">🛡️</div>
+            <div>
+                <h1 class="font-extrabold text-sm sm:text-base tracking-wider text-white leading-none">DEFESA VIRAL</h1>
+                <span id="hud-wave" class="text-[11px] font-mono-tech text-cyan-400 font-bold">ONDA 1 / 3</span>
+            </div>
+        </div>
+        <div class="flex-1 max-w-xs sm:max-w-sm mx-2">
+            <div class="flex justify-between items-center text-[10px] sm:text-xs font-mono-tech mb-1">
+                <span class="text-slate-400 uppercase">Confiança Pública</span>
+                <span id="hud-health-text" class="font-bold text-emerald-400">100%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-900 rounded-full border border-slate-700/80 overflow-hidden p-0.5">
+                <div id="hud-health-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+            <div class="text-right">
+                <div class="flex items-center justify-end gap-1.5">
+                    <span id="hud-combo" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-mono-tech font-bold">2x</span>
+                    <span id="hud-score" class="font-mono-tech font-extrabold text-base sm:text-lg text-white">0</span>
+                </div>
+                <span class="text-[10px] font-mono-tech text-slate-500 block leading-none">PONTOS</span>
+            </div>
+            <button id="btn-mute" onclick="toggleAudio()" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition"><span id="mute-icon">🔊</span></button>
+        </div>
+    </header>
+
+    <main id="canvas-wrapper" class="relative flex-1 w-full overflow-hidden">
+        <canvas id="gameCanvas"></canvas>
+        <div id="overlay-start" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 z-30">
+            <div class="max-w-lg w-full bg-slate-900/95 border border-cyan-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl text-center space-y-5">
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Proteja o <span class="text-cyan-400">Feed Viral</span></h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Cápsulas de notícias avançam pelo fluxo de dados. Use Raio-X [1], Aprovar [2] ou Destruir [3] antes que cheguem ao servidor!</p>
+                <button onclick="startGame()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg">INICIAR DEFESA DO SERVIDOR ⚡</button>
+            </div>
+        </div>
+        <div id="overlay-end" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 z-30">
+            <div class="max-w-2xl w-full max-h-[90vh] flex flex-col bg-slate-900 border border-slate-700 rounded-2xl p-5 sm:p-7 shadow-2xl">
+                <div class="text-center space-y-1.5 pb-4 border-b border-slate-800 shrink-0">
+                    <span id="end-tag" class="text-[11px] font-mono-tech uppercase px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">MISSÃO CONCLUÍDA</span>
+                    <h2 id="end-title" class="text-2xl sm:text-3xl font-extrabold text-white">Servidor Protegido!</h2>
+                    <div class="flex justify-center gap-6 pt-2 font-mono-tech">
+                        <div><span class="text-[10px] text-slate-400 block">PONTOS</span><span id="end-score" class="text-lg font-bold text-cyan-400">0</span></div>
+                        <div><span class="text-[10px] text-slate-400 block">ACERTOS</span><span id="end-hits" class="text-lg font-bold text-emerald-400">0/0</span></div>
+                        <div><span class="text-[10px] text-slate-400 block">CONFIANÇA</span><span id="end-health" class="text-lg font-bold text-amber-400">100%</span></div>
+                    </div>
+                </div>
+                <div id="end-history-list" class="my-4 flex-1 overflow-y-auto pr-1 space-y-2"></div>
+                <button onclick="startGame()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-sm">🔄 JOGAR NOVAMENTE</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full bg-slate-950/95 border-t border-slate-800 px-3 sm:px-6 py-3 z-20 shrink-0">
+        <div class="max-w-3xl mx-auto grid grid-cols-3 gap-2.5 sm:gap-4">
+            <button onclick="triggerAction('scan')" class="py-3 px-2 rounded-xl bg-cyan-950/80 hover:bg-cyan-900/80 border-2 border-cyan-500/70 text-cyan-300 font-bold text-xs sm:text-sm">📡 RAIO-X [1]</button>
+            <button onclick="triggerAction('approve')" class="py-3 px-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border-2 border-emerald-500/70 text-emerald-300 font-bold text-xs sm:text-sm">✅ APROVAR [2]</button>
+            <button onclick="triggerAction('destroy')" class="py-3 px-2 rounded-xl bg-rose-950/80 hover:bg-rose-900/80 border-2 border-rose-500/70 text-rose-300 font-bold text-xs sm:text-sm">💥 DESTRUIR [3]</button>
+        </div>
+    </footer>
+
+    <script>
+        const NEWS_POOL = [
+            { category: "SAÚDE", icon: "🧪", headline: "Chá de casca de banana cura miopia em 3 dias sem precisar de óculos!", source: "saude-milagrosa.blog.net", isFact: false, clue: "Domínio suspeito + Promessa de cura milagrosa sem estudo médico.", explanation: "Não existe alimento ou chá capaz de curar miopia." },
+            { category: "CIÊNCIA", icon: "🛰️", headline: "Satélites brasileiros monitoram desmatamento e queimadas com dados abertos", source: "inpe.br • Instituto Oficial", isFact: true, clue: "Domínio institucional (.br) + Base de dados científica verificável.", explanation: "O monitoramento orbital público é uma ferramenta real e consolidada no Brasil." },
+            { category: "GOLPE DIGITAL", icon: "📱", headline: "URGENTE: WhatsApp vai cobrar R$ 0,20 por áudio se você não repassar esta msg!", source: "alerta-corrente-zap.xyz", isFact: false, clue: "Domínio '.xyz' + Boato antigo de corrente viral sem fonte oficial.", explanation: "Boatos sobre cobrança por mensagem circulam há anos para gerar pânico." },
+            { category: "MEIO AMBIENTE", icon: "🐸", headline: "Biólogos catalogam nova espécie de perereca em reserva da Mata Atlântica", source: "revistacienciahoje.org.br", isFact: true, clue: "Comprovado por estudo universitário + Linguagem jornalística equilibrada.", explanation: "Pesquisas de campo frequentemente identificam novas espécies em áreas preservadas." },
+            { category: "CLIMA", icon: "❄️", headline: "CHOCANTE: Nevasca congela praias do Nordeste com 2 metros de gelo hoje!", source: "noticias-bombasticas.info", isFact: false, clue: "Imagem gerada por IA + Temperaturas reais na região passaram de 24°C.", explanation: "Fotos geradas por Inteligência Artificial são usadas para simular eventos impossíveis." },
+            { category: "EDUCAÇÃO", icon: "📐", headline: "Olimpíada Brasileira de Matemática abre inscrições gratuitas para escolas", source: "obmep.org.br • Portal Oficial", isFact: true, clue: "Site oficial da competição + Calendário anual confirmado.", explanation: "A OBMEP realiza inscrições anuais gratuitas para escolas públicas e privadas." },
+            { category: "SEGURANÇA", icon: "🏦", headline: "Banco Central pede sua senha do app para liberar saque de R$ 5.000", source: "bcb-saque-rapido.com", isFact: false, clue: "URL falsa imitando órgão oficial + Pedido de senha (Golpe de Phishing).", explanation: "Nenhum banco ou órgão público solicita senhas para liberar valores." },
+            { category: "TECNOLOGIA", icon: "🔋", headline: "Pesquisadores testam baterias de sódio mais baratas para armazenar energia solar", source: "jornal.usp.br • Divulgação", isFact: true, clue: "Fonte universitária confiável + Avanço tecnológico documentado.", explanation: "Baterias de íons de sódio são uma linha real de pesquisa para energia limpa." },
+            { category: "ALIMENTAÇÃO", icon: "🍚", headline: "ABSURDO: Arroz vendido no mercado é feito de plástico derretido da Ásia!", source: "verdades-ocultas.net", isFact: false, clue: "Sem fonte confiável + Mito antigo desmentido pela vigilância sanitária.", explanation: "O amido do arroz natural queima no fogo direto, o que não significa que seja plástico." },
+            { category: "CULTURA", icon: "🦖", headline: "Museu universitário leva réplicas 3D de fósseis táteis para escolas públicas", source: "museunacional.ufrj.br", isFact: true, clue: "Projeto de extensão universitária real + Foco em acessibilidade.", explanation: "Projetos itinerantes com impressão 3D democratizam o ensino de ciências." },
+            { category: "TRANSPORTE", icon: "🚌", headline: "Greve geral paralisa 100% dos ônibus hoje (Notícia de 2014 republicada)", source: "portal-antigo-repost.com", isFact: false, clue: "Fora de contexto: Matéria de 10 anos atrás compartilhada como se fosse hoje.", explanation: "Tirar notícias antigas de contexto é uma técnica comum para causar caos urbano." },
+            { category: "ASTRONOMIA", icon: "🔭", headline: "Observatório registra passagem segura de asteroide a milhões de km da Terra", source: "on.br • Observatório Nacional", isFact: true, clue: "Instituição científica oficial + Dados orbitais precisos sem alarmismo.", explanation: "Asteroides passam regularmente a distâncias seguras monitoradas por astrônomos." }
+        ];
+        const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d'), rootEl = document.getElementById('game-root');
+        let width = 0, height = 0, animationId = null, lastTimestamp = 0;
+        const state = { running: false, wave: 1, maxWaves: 3, score: 0, health: 100, combo: 0, hits: 0, totalProcessed: 0, deck: [], spawnIndex: 0, spawnTimer: 0, spawnInterval: 4.2, capsules: [], particles: [], beams: [], shockwaves: [], floatingTexts: [], gridOffset: 0, history: [], soundOn: true, waveBannerTimer: 0 };
+        function resizeCanvas() { const rect = document.getElementById('canvas-wrapper').getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 2); width = rect.width; height = rect.height; canvas.width = width * dpr; canvas.height = height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) { if (!state.soundOn) return; try { if (audioCtx.state === 'suspended') audioCtx.resume(); const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination); const now = audioCtx.currentTime; if (type === 'scan') { osc.type = 'sine'; osc.frequency.setValueAtTime(600, now); osc.frequency.exponentialRampToValueAtTime(1350, now + 0.18); gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2); osc.start(now); osc.stop(now + 0.2); } else if (type === 'laser') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(880, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.22); gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); osc.start(now); osc.stop(now + 0.24); } else if (type === 'approve') { osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(783.99, now + 0.09); gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26); osc.start(now); osc.stop(now + 0.26); } else if (type === 'error') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(165, now); osc.frequency.linearRampToValueAtTime(95, now + 0.32); gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34); osc.start(now); osc.stop(now + 0.34); } } catch (e) {} }
+        function toggleAudio() { state.soundOn = !state.soundOn; document.getElementById('mute-icon').textContent = state.soundOn ? '🔊' : '🔇'; }
+        function triggerScreenShake() { rootEl.classList.remove('shake-active'); void rootEl.offsetWidth; rootEl.classList.add('shake-active'); }
+        function shuffle(arr) { const copy = [...arr]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
+        function startGame() {
+            resizeCanvas(); Object.assign(state, { running: true, wave: 1, score: 0, health: 100, combo: 0, hits: 0, totalProcessed: 0, deck: shuffle(NEWS_POOL), spawnIndex: 0, spawnTimer: 0.5, capsules: [], particles: [], beams: [], shockwaves: [], floatingTexts: [], history: [], waveBannerTimer: 2.2 });
+            document.getElementById('overlay-start').classList.add('hidden'); document.getElementById('overlay-end').classList.add('hidden'); updateHUD();
+            lastTimestamp = performance.now(); if (animationId) cancelAnimationFrame(animationId); animationId = requestAnimationFrame(gameLoop);
+        }
+        function spawnNextCapsule() {
+            if (state.spawnIndex >= state.deck.length) return;
+            const item = state.deck[state.spawnIndex++];
+            const newWave = state.spawnIndex <= 4 ? 1 : (state.spawnIndex <= 8 ? 2 : 3);
+            if (newWave !== state.wave) { state.wave = newWave; state.waveBannerTimer = 2.2; updateHUD(); }
+            const cardWidth = Math.min(width - 28, 430), cardHeight = 114, speedBase = 44 + (state.wave - 1) * 16;
+            state.capsules.push({ data: item, x: width / 2, y: -cardHeight / 2 - 10, w: cardWidth, h: cardHeight, vy: speedBase, baseVy: speedBase, scanned: false, freezeTimer: 0, boosted: false, pulsePhase: 0 });
+        }
+        function spawnExplosion(x, y, color, count = 32) {
+            for (let i = 0; i < count; i++) { const a = Math.random() * Math.PI * 2, s = 70 + Math.random() * 260; state.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, size: 2.5 + Math.random() * 4.5, color, alpha: 1, decay: 1.3 + Math.random() * 1.1 }); }
+            state.shockwaves.push({ x, y, radius: 15, color, alpha: 0.9 });
+        }
+        function spawnBeam(tx, ty, color) { state.beams.push({ x1: width / 2, y1: height - 62, x2: tx, y2: ty, color, alpha: 1 }); }
+        function spawnFloatingText(x, y, text, color) { state.floatingTexts.push({ x, y, text, color, alpha: 1, vy: -45 }); }
+        function getTargetCapsule() { let t = null; for (const cap of state.capsules) { if (!cap.boosted && (!t || cap.y > t.y)) t = cap; } return t; }
+        function triggerAction(action) {
+            if (!state.running) return;
+            const target = getTargetCapsule(); if (!target) return;
+            if (action === 'scan') {
+                if (target.scanned) return; target.scanned = true; target.freezeTimer = 3.2; playSound('scan');
+                spawnBeam(target.x, target.y, '#06b6d4'); spawnFloatingText(target.x, target.y - 65, '📡 METADADOS REVELADOS!', '#22d3ee');
+            } else if (action === 'approve') {
+                spawnBeam(target.x, target.y, '#10b981'); state.totalProcessed++;
+                if (target.data.isFact) { playSound('approve'); target.boosted = true; target.vy = 480; state.hits++; state.combo++; const pts = (target.scanned ? 100 : 150) + (state.combo > 1 ? state.combo * 15 : 0); state.score += pts; state.health = Math.min(100, state.health + 4); spawnExplosion(target.x, target.y, '#10b981', 18); spawnFloatingText(target.x, target.y - 20, '✅ FATO VERIFICADO +' + pts, '#34d399'); state.history.push({ news: target.data, success: true, actionLabel: 'Aprovado como Fato' }); }
+                else { playSound('error'); triggerScreenShake(); state.combo = 0; state.health = Math.max(0, state.health - 22); spawnExplosion(target.x, target.y, '#f43f5e', 36); spawnFloatingText(target.x, target.y - 20, '🚨 ERRO! ERA FAKE NEWS (-22%)', '#fb7185'); state.history.push({ news: target.data, success: false, actionLabel: 'Você aprovou uma Fake News' }); state.capsules.splice(state.capsules.indexOf(target), 1); }
+                updateHUD();
+            } else if (action === 'destroy') {
+                spawnBeam(target.x, target.y, '#f43f5e'); state.totalProcessed++;
+                if (!target.data.isFact) { playSound('laser'); state.hits++; state.combo++; const pts = (target.scanned ? 110 : 160) + (state.combo > 1 ? state.combo * 15 : 0); state.score += pts; state.health = Math.min(100, state.health + 3); spawnExplosion(target.x, target.y, '#f43f5e', 38); spawnFloatingText(target.x, target.y - 20, '💥 FAKE NEUTRALIZADA +' + pts, '#fda4af'); state.history.push({ news: target.data, success: true, actionLabel: 'Fake News destruída' }); }
+                else { playSound('error'); triggerScreenShake(); state.combo = 0; state.health = Math.max(0, state.health - 20); spawnExplosion(target.x, target.y, '#f59e0b', 30); spawnFloatingText(target.x, target.y - 20, '⚠️ CENSURA! ERA FATO REAL (-20%)', '#fbbf24'); state.history.push({ news: target.data, success: false, actionLabel: 'Você destruiu um Fato verdadeiro' }); }
+                state.capsules.splice(state.capsules.indexOf(target), 1); updateHUD();
+            }
+        }
+        window.addEventListener('keydown', (e) => { if (!state.running) return; if (e.key === '1' || e.key === 'ArrowUp') triggerAction('scan'); if (e.key === '2' || e.key === 'ArrowRight') triggerAction('approve'); if (e.key === '3' || e.key === 'ArrowLeft' || e.key === ' ') { e.preventDefault(); triggerAction('destroy'); } });
+        canvas.addEventListener('pointerdown', (e) => { if (!state.running) return; const rect = canvas.getBoundingClientRect(), clickY = e.clientY - rect.top; for (const cap of state.capsules) { if (Math.abs(clickY - cap.y) <= cap.h / 2 + 12 && !cap.scanned) { cap.scanned = true; cap.freezeTimer = 3.2; playSound('scan'); spawnBeam(cap.x, cap.y, '#06b6d4'); spawnFloatingText(cap.x, cap.y - 65, '📡 METADADOS REVELADOS!', '#22d3ee'); break; } } });
+        function gameLoop(ts) { const dt = Math.min((ts - lastTimestamp) / 1000, 0.1); lastTimestamp = ts; update(dt); render(); if (state.running) animationId = requestAnimationFrame(gameLoop); }
+        function update(dt) {
+            state.gridOffset = (state.gridOffset + dt * (55 + state.wave * 20)) % 40;
+            if (state.waveBannerTimer > 0) state.waveBannerTimer -= dt;
+            state.spawnTimer -= dt;
+            if (state.spawnTimer <= 0 && state.spawnIndex < state.deck.length && state.capsules.length < (state.wave === 1 ? 1 : 2)) { spawnNextCapsule(); state.spawnTimer = Math.max(2.6, 4.4 - state.wave * 0.55); }
+            const serverLineY = height - 68;
+            for (let i = state.capsules.length - 1; i >= 0; i--) {
+                const cap = state.capsules[i]; cap.pulsePhase += dt * 5;
+                if (cap.freezeTimer > 0) { cap.freezeTimer -= dt; cap.vy = cap.baseVy * 0.15; } else if (!cap.boosted) cap.vy = cap.baseVy;
+                cap.y += cap.vy * dt;
+                if (cap.y + cap.h / 2 >= serverLineY) {
+                    if (cap.boosted) { spawnExplosion(cap.x, serverLineY, '#10b981', 22); state.capsules.splice(i, 1); }
+                    else {
+                        state.totalProcessed++;
+                        if (cap.data.isFact) { playSound('approve'); state.hits++; state.score += 60; spawnExplosion(cap.x, serverLineY, '#06b6d4', 16); spawnFloatingText(cap.x, serverLineY - 25, 'ℹ️ Fato publicado +60', '#67e8f9'); state.history.push({ news: cap.data, success: true, actionLabel: 'Fato chegou ao feed' }); }
+                        else { playSound('error'); triggerScreenShake(); state.combo = 0; state.health = Math.max(0, state.health - 25); spawnExplosion(cap.x, serverLineY, '#f43f5e', 45); spawnFloatingText(cap.x, serverLineY - 30, '☣️ FAKE VIRALIZOU! (-25%)', '#fb7185'); state.history.push({ news: cap.data, success: false, actionLabel: 'Fake News viralizou sem bloqueio' }); }
+                        state.capsules.splice(i, 1); updateHUD();
+                    }
+                }
+            }
+            for (let i = state.particles.length - 1; i >= 0; i--) { const p = state.particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.95; p.vy *= 0.95; p.alpha -= p.decay * dt; if (p.alpha <= 0) state.particles.splice(i, 1); }
+            for (let i = state.beams.length - 1; i >= 0; i--) { state.beams[i].alpha -= dt * 3.8; if (state.beams[i].alpha <= 0) state.beams.splice(i, 1); }
+            for (let i = state.shockwaves.length - 1; i >= 0; i--) { state.shockwaves[i].radius += dt * 360; state.shockwaves[i].alpha -= dt * 2.2; if (state.shockwaves[i].alpha <= 0) state.shockwaves.splice(i, 1); }
+            for (let i = state.floatingTexts.length - 1; i >= 0; i--) { state.floatingTexts[i].y += state.floatingTexts[i].vy * dt; state.floatingTexts[i].alpha -= dt * 0.95; if (state.floatingTexts[i].alpha <= 0) state.floatingTexts.splice(i, 1); }
+            if (state.health <= 0) endGame(false); else if (state.spawnIndex >= state.deck.length && state.capsules.length === 0) endGame(true);
+        }
+        function render() {
+            ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, width, height);
+            ctx.strokeStyle = 'rgba(6, 182, 212, 0.08)'; ctx.lineWidth = 1;
+            for (let x = (width % 40) / 2; x < width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+            for (let y = state.gridOffset; y < height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+            const serverY = height - 68;
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.18)'; ctx.fillRect(0, serverY, width, 68);
+            ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, serverY); ctx.lineTo(width, serverY); ctx.stroke();
+            ctx.fillStyle = '#e0f2fe'; ctx.font = '700 12px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('🌐 FEED VIRAL • SERVIDOR PÚBLICO', width / 2, serverY + 37);
+            const targetCap = getTargetCapsule();
+            for (const cap of state.capsules) {
+                const left = cap.x - cap.w / 2, top = cap.y - cap.h / 2;
+                if (cap === targetCap) { const pulse = 3 + Math.sin(cap.pulsePhase) * 2; ctx.strokeStyle = cap.scanned ? '#22d3ee' : 'rgba(250, 204, 21, 0.65)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(left - pulse, top - pulse, cap.w + pulse * 2, cap.h + pulse * 2, 16); ctx.stroke(); }
+                ctx.fillStyle = cap.boosted ? 'rgba(6, 78, 59, 0.94)' : (cap.scanned ? 'rgba(8, 51, 68, 0.96)' : 'rgba(15, 23, 42, 0.94)');
+                ctx.strokeStyle = cap.boosted ? '#10b981' : (cap.scanned ? '#06b6d4' : '#334155'); ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(left, top, cap.w, cap.h, 14); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#06b6d4'; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText(cap.data.icon + ' ' + cap.data.category, left + 14, top + 20);
+                ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'right'; ctx.fillText(cap.data.source, left + cap.w - 14, top + 20);
+                ctx.fillStyle = '#f8fafc'; ctx.font = '700 13px "Inter", sans-serif'; ctx.textAlign = 'left';
+                drawWrappedText(ctx, cap.data.headline, left + 14, top + 40, cap.w - 28, 17);
+                if (cap.scanned) { ctx.fillStyle = '#67e8f9'; ctx.font = '700 10.5px "JetBrains Mono", monospace'; ctx.fillText('🔎 PISTA: ' + cap.data.clue, left + 14, top + cap.h - 13); }
+                else { ctx.fillStyle = '#64748b'; ctx.font = '500 10px "JetBrains Mono", monospace'; ctx.fillText('Toque ou pressione [1] para escanear metadados...', left + 14, top + cap.h - 12); }
+            }
+            for (const b of state.beams) { ctx.save(); ctx.strokeStyle = b.color; ctx.globalAlpha = b.alpha; ctx.lineWidth = 6 * b.alpha; ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke(); ctx.restore(); }
+            for (const s of state.shockwaves) { ctx.save(); ctx.strokeStyle = s.color; ctx.globalAlpha = s.alpha; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+            for (const p of state.particles) { ctx.save(); ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, p.alpha); ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+            for (const ft of state.floatingTexts) { ctx.save(); ctx.font = '800 14px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = ft.color; ctx.globalAlpha = Math.max(0, ft.alpha); ctx.fillText(ft.text, ft.x, ft.y); ctx.restore(); }
+        }
+        function drawWrappedText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' '); let line = '', lineCount = 0;
+            for (let n = 0; n < words.length; n++) { const testLine = line + words[n] + ' '; if (context.measureText(testLine).width > maxWidth && n > 0) { context.fillText(line.trim(), x, y); line = words[n] + ' '; y += lineHeight; lineCount++; if (lineCount >= 2) break; } else line = testLine; }
+            if (lineCount < 2) context.fillText(line.trim(), x, y);
+        }
+        function updateHUD() {
+            document.getElementById('hud-wave').textContent = 'ONDA ' + state.wave + ' / ' + state.maxWaves;
+            document.getElementById('hud-score').textContent = state.score;
+            const comboEl = document.getElementById('hud-combo');
+            if (state.combo >= 2) { comboEl.textContent = state.combo + 'x'; comboEl.classList.remove('hidden'); } else comboEl.classList.add('hidden');
+            document.getElementById('hud-health-text').textContent = state.health + '%';
+            document.getElementById('hud-health-bar').style.width = state.health + '%';
+        }
+        function endGame(survived) {
+            state.running = false; cancelAnimationFrame(animationId);
+            document.getElementById('overlay-end').classList.remove('hidden');
+            document.getElementById('end-score').textContent = state.score;
+            document.getElementById('end-hits').textContent = state.hits + '/' + state.totalProcessed;
+            document.getElementById('end-health').textContent = state.health + '%';
+            document.getElementById('end-title').textContent = survived ? 'Feed Público Protegido!' : 'A Desinformação Viralizou!';
+            const listEl = document.getElementById('end-history-list'); listEl.innerHTML = '';
+            state.history.forEach(entry => { const card = document.createElement('div'); card.className = 'p-3 rounded-xl border text-left space-y-1 bg-slate-950/60 border-slate-700'; card.innerHTML = '<div class="text-xs font-bold text-white">' + entry.news.headline + '</div><div class="text-[11px] text-slate-300">' + entry.news.explanation + '</div>'; listEl.appendChild(card); });
+        }
+    </script>
+</body>
+</html>

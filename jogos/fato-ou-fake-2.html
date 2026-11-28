@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fato ou Fake? — Agência de Checagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        @keyframes stampSlam {
+            0% { opacity: 0; transform: scale(3) rotate(-25deg); }
+            60% { opacity: 1; transform: scale(0.9) rotate(-12deg); }
+            80% { transform: scale(1.05) rotate(-14deg); }
+            100% { opacity: 1; transform: scale(1) rotate(-12deg); }
+        }
+        .stamp-animation { animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes shakeCard { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+        .shake-error { animation: shakeCard 0.4s ease-in-out; }
+        .btn-tactile { transition: all 0.15s ease; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+        .btn-tactile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); }
+        .btn-tactile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+    <header class="w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <i class="fa-solid fa-magnifying-glass-chart text-white text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">FATO OU FAKE?</h1>
+                        <span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Redação</span>
+                    </div>
+                    <p class="text-xs text-slate-400 hidden sm:block">Agência de Checagem & Educação Midiática</p>
+                </div>
+            </div>
+            <div id="hud-panel" class="hidden flex items-center gap-3 sm:gap-5">
+                <div id="combo-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-amber-400">
+                    <i class="fa-solid fa-fire"></i><span id="combo-count">0x</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/80">
+                    <i class="fa-solid fa-star text-yellow-400 text-sm"></i><span id="score-display" class="font-mono-tech font-bold text-white text-sm">0</span>
+                </div>
+                <div class="text-xs sm:text-sm font-mono-tech text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/80">
+                    <span id="current-round" class="text-sky-400 font-bold">1</span>/<span id="total-rounds">10</span>
+                </div>
+            </div>
+        </div>
+        <div id="progress-container" class="w-full h-1.5 bg-slate-800 hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-emerald-400 transition-all duration-500" style="width: 10%"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-2xl">
+            <section id="start-screen" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono-tech mb-5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> PLANTÃO DE CHECAGEM ATIVO
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4 tracking-tight">
+                    Você consegue separar <span class="text-emerald-400">Fatos</span> de <span class="text-rose-400">Fake News</span>?
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
+                    Assuma o papel de detetive digital! Analise manchetes, postagens virais e imagens suspeitas antes que a desinformação se espalhe pela rede.
+                </p>
+                <button onclick="startGame()" class="btn-tactile w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-lg tracking-wide flex items-center justify-center gap-3 mx-auto">
+                    <i class="fa-solid fa-play"></i> INICIAR INVESTIGAÇÃO
+                </button>
+            </section>
+
+            <section id="game-screen" class="hidden space-y-4">
+                <article id="news-card" class="bg-white text-slate-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-800 transition-all duration-300">
+                    <div class="px-5 py-3.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div id="source-avatar" class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm shrink-0">GN</div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="news-source" class="font-bold text-sm text-slate-900">Fonte da Notícia</span>
+                                    <i id="verified-icon" class="fa-solid fa-circle-check text-sky-500 text-xs"></i>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-slate-500">
+                                    <span id="news-handle">@fonteoficial</span><span>•</span><span id="news-date">Hoje, 08:30</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span id="news-category" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-700">Ciência</span>
+                    </div>
+
+                    <div class="relative w-full h-44 sm:h-52 bg-slate-900 overflow-hidden select-none flex items-center justify-center">
+                        <img id="news-image" src="" alt="Ilustração da notícia" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 py-2.5">
+                            <p id="image-caption" class="text-[11px] text-slate-200 font-medium"></p>
+                        </div>
+                        <div id="verdict-stamp-container" class="hidden absolute inset-0 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+                            <div id="verdict-stamp" class="px-6 py-3 rounded-xl border-4 font-black text-2xl sm:text-4xl tracking-widest uppercase shadow-2xl">CHECADO</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-7">
+                        <h3 id="news-headline" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug mb-3"></h3>
+                        <p id="news-body" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4"></p>
+                        <div class="flex items-center gap-5 pt-3 border-t border-slate-100 text-xs text-slate-400 font-medium">
+                            <span><i class="fa-regular fa-heart mr-1"></i> <span id="stat-likes">12,4 mil</span></span>
+                            <span><i class="fa-solid fa-retweet mr-1"></i> <span id="stat-shares">8,9 mil compartilhamentos</span></span>
+                        </div>
+                    </div>
+
+                    <div id="feedback-panel" class="hidden border-t-2 p-5 sm:p-6">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedback-icon-box" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg mt-0.5"></div>
+                            <div class="flex-grow">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <h4 id="feedback-title" class="font-extrabold text-lg"></h4>
+                                    <span id="points-earned-badge" class="text-xs font-mono-tech font-bold px-2.5 py-1 rounded-full"></span>
+                                </div>
+                                <p id="feedback-explanation" class="text-sm leading-relaxed mb-3"></p>
+                                <div class="bg-white/70 rounded-xl p-3 border border-black/10 text-xs flex items-start gap-2">
+                                    <i class="fa-solid fa-lightbulb text-amber-500 text-sm mt-0.5"></i>
+                                    <div><span class="font-bold text-slate-800">Dica de Checagem: </span><span id="feedback-tip" class="text-slate-700"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="nextQuestion()" class="btn-tactile mt-4 w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">
+                            PRÓXIMA NOTÍCIA →
+                        </button>
+                    </div>
+                </article>
+
+                <div id="answer-buttons" class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <button onclick="checkAnswer(true)" class="btn-tactile py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base sm:text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> É FATO
+                    </button>
+                    <button onclick="checkAnswer(false)" class="btn-tactile py-4 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black text-base sm:text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-xmark"></i> É FAKE
+                    </button>
+                </div>
+            </section>
+
+            <section id="end-screen" class="hidden bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-6">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-4xl">🏆</div>
+                <h2 class="text-3xl font-black text-white">Plantão Encerrado!</h2>
+                <p id="final-summary" class="text-slate-300 text-base"></p>
+                <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+                    <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+                        <span class="text-xs text-slate-400 block">PONTUAÇÃO</span>
+                        <span id="final-score" class="font-mono-tech text-2xl font-black text-sky-400">0</span>
+                    </div>
+                    <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+                        <span class="text-xs text-slate-400 block">ACERTOS</span>
+                        <span id="final-hits" class="font-mono-tech text-2xl font-black text-emerald-400">0/10</span>
+                    </div>
+                </div>
+                <button onclick="startGame()" class="btn-tactile px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-base">
+                    🔄 JOGAR NOVAMENTE
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const QUESTIONS = [
+            { source: "Ciência & Saúde", handle: "@saudeverificada", verified: true, date: "Hoje, 09:10", category: "Saúde", caption: "Ilustração editorial • Vacinação e prevenção", bannerBg: "#0f766e", bannerText: "BOLETIM DE SAÚDE PÚBLICA", headline: "Campanhas de vacinação reduzem internações por doenças respiratórias sazonais", body: "Levantamentos epidemiológicos apontam queda significativa em casos graves após ampliação da cobertura vacinal nos postos de saúde.", isFact: true, explanation: "FATO! Dados de vigilância epidemiológica confirmam que a imunização reduz hospitalizações e complicações.", tip: "Verifique sempre se os dados citam órgãos oficiais de saúde e boletins públicos." },
+            { source: "Alerta Urgente 24h", handle: "@alertaviral_br", verified: false, date: "Hoje, 07:45", category: "Golpe", caption: "Captura viral encaminhada em grupos", bannerBg: "#9f1239", bannerText: "URGENTE!! REPASSE AGORA!!", headline: "URGENTE!! Governo vai bloquear todas as contas bancárias de quem não clicar no link hoje!", body: "Repasse para toda sua família antes que apaguem! Basta digitar sua senha bancária no site abaixo para liberar seu CPF.", isFact: false, explanation: "FAKE (Golpe de Phishing)! Nenhuma instituição bloqueia contas em massa nem pede senhas por links de mensagens.", tip: "Desconfie de mensagens com urgência extrema, caixa alta e pedidos de senha ou dados pessoais." },
+            { source: "Observatório Ambiental", handle: "@obsambiental", verified: true, date: "Ontem, 16:20", category: "Meio Ambiente", caption: "Monitoramento por satélite • Dados abertos", bannerBg: "#166534", bannerText: "RELATÓRIO AMBIENTAL", headline: "Monitoramento por satélite usa sensores de radar para acompanhar áreas florestais mesmo com nuvens", body: "Tecnologia de micro-ondas atravessa a cobertura de nuvens e complementa imagens ópticas tradicionais durante o período chuvoso.", isFact: true, explanation: "FATO! Sensores de radar de abertura sintética (SAR) operam independentemente da cobertura de nuvens.", tip: "Reportagens confiáveis explicam como a tecnologia funciona e citam instituições técnicas." },
+            { source: "Curiosidades Chocantes", handle: "@curioso_milgrau", verified: false, date: "Hoje, 11:05", category: "Ciência", caption: "Montagem digital compartilhada nas redes", bannerBg: "#7c2d12", bannerText: "ELES NÃO QUEREM QUE VOCÊ SAIBA", headline: "CHOCANTE: Cientistas descobrem que beber água gelada transforma gordura em plástico no estômago!", body: "Um médico anônimo revelou que água fria solidifica alimentos e entope as veias em 10 minutos. Compartilhe!", isFact: false, explanation: "FAKE! O corpo humano aquece rapidamente os líquidos ingeridos até a temperatura corporal (~36,5°C) e não produz plástico.", tip: "Cuidado com supostos 'médicos anônimos' e afirmações biologicamente impossíveis." },
+            { source: "Portal Educação", handle: "@educacaobr", verified: true, date: "Ontem, 14:00", category: "Educação", caption: "Calendário escolar oficial", bannerBg: "#1d4ed8", bannerText: "COMUNICADO EDUCACIONAL", headline: "Olimpíadas científicas escolares incentivam raciocínio lógico e resolução de problemas na rede básica", body: "Inscrições institucionais ocorrem gratuitamente pelos portais oficiais das competições com participação de escolas públicas e privadas.", isFact: true, explanation: "FATO! Competições como OBMEP e OBA têm calendário anual oficial e inscrição gratuita pelas escolas.", tip: "Confirme datas e regulamentos diretamente na página oficial da instituição organizadora." },
+            { source: "Notícias Bombásticas", handle: "@bombastico_news", verified: false, date: "Hoje, 12:15", category: "Clima", caption: "Imagem gerada por Inteligência Artificial", bannerBg: "#4c1d95", bannerText: "FENÔMENO INÉDITO", headline: "Nevasca congela coqueiros nas praias do Nordeste com dois metros de gelo nesta madrugada!", body: "Fotos impressionantes mostram banhistas esquiam na areia após temperatura cair para -18°C no litoral nordestino.", isFact: false, explanation: "FAKE! Trata-se de imagem sintética gerada por IA; não ocorreu nevasca nem temperatura negativa no litoral nordestino.", tip: "Observe texturas artificiais nas imagens e confira registros meteorológicos oficiais." },
+            { source: "Agência Astronômica", handle: "@astronomia_br", verified: true, date: "Há 2 dias", category: "Espaço", caption: "Efemérides astronômicas anuais", bannerBg: "#1e3a8a", bannerText: "BOLETIM ASTRONÔMICO", headline: "Chuvas de meteoros anuais ocorrem quando a Terra cruza rastros de poeira deixados por cometas", body: "Observatórios divulgam horários recomendados e orientam buscar locais afastados das luzes urbanas para observar a olho nu.", isFact: true, explanation: "FATO! Fenômenos como Perseidas, Leónidas e Geminídas têm origem conhecida e previsão astronômica precisa.", tip: "Boletins científicos verdadeiros trazem explicações claras e sem alarmismo apocalíptico." },
+            { source: "Verdades Ocultas", handle: "@verdades_ocultas", verified: false, date: "Hoje, 08:00", category: "Alimentação", caption: "Vídeo viral sem comprovação", bannerBg: "#831843", bannerText: "PERIGO NOS MERCADOS", headline: "ABSURDO: Arroz vendido nos mercados brasileiros é feito de plástico derretido!", body: "Faça o teste do isqueiro na colher e veja o arroz queimar! Não compre mais arroz no supermercado!", isFact: false, explanation: "FAKE! Grãos naturais são ricos em amido e carbonizam quando expostos diretamente ao fogo, o que não significa plástico.", tip: "Testes caseiros enganosos são muito usados para espalhar pânico alimentar." }
+        ];
+
+        function makeBannerDataUrl(bg, title, category) {
+            const c = document.createElement('canvas'); c.width = 800; c.height = 360;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 800, 360);
+            ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(40, 40, 720, 280);
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(category.toUpperCase(), 400, 130);
+            ctx.font = '900 32px sans-serif'; ctx.fillText(title, 400, 195);
+            return c.toDataURL('image/png');
+        }
+
+        let idx = 0, score = 0, combo = 0, hits = 0, locked = false;
+        function startGame() {
+            idx = 0; score = 0; combo = 0; hits = 0;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('hud-panel').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            document.getElementById('total-rounds').textContent = QUESTIONS.length;
+            updateHUD(); loadQuestion();
+        }
+        function loadQuestion() {
+            locked = false;
+            const q = QUESTIONS[idx];
+            document.getElementById('source-avatar').textContent = q.source.slice(0, 2).toUpperCase();
+            document.getElementById('news-source').textContent = q.source;
+            document.getElementById('verified-icon').style.display = q.verified ? 'inline-block' : 'none';
+            document.getElementById('news-handle').textContent = q.handle;
+            document.getElementById('news-date').textContent = q.date;
+            document.getElementById('news-category').textContent = q.category;
+            document.getElementById('news-image').src = makeBannerDataUrl(q.bannerBg, q.bannerText, q.category);
+            document.getElementById('image-caption').textContent = q.caption;
+            document.getElementById('news-headline').textContent = q.headline;
+            document.getElementById('news-body').textContent = q.body;
+            document.getElementById('verdict-stamp-container').classList.add('hidden');
+            document.getElementById('feedback-panel').classList.add('hidden');
+            document.getElementById('answer-buttons').classList.remove('hidden');
+            document.getElementById('news-card').classList.remove('shake-error');
+            updateHUD();
+        }
+        function checkAnswer(userSaidFact) {
+            if (locked) return;
+            locked = true;
+            const q = QUESTIONS[idx], correct = (userSaidFact === q.isFact);
+            const stampBox = document.getElementById('verdict-stamp');
+            stampBox.textContent = q.isFact ? 'CHECADO: FATO' : 'CHECADO: FAKE';
+            stampBox.className = q.isFact
+                ? 'stamp-animation px-6 py-3 rounded-xl border-4 border-emerald-400 bg-emerald-950/90 text-emerald-300 font-black text-2xl sm:text-3xl tracking-widest uppercase shadow-2xl'
+                : 'stamp-animation px-6 py-3 rounded-xl border-4 border-rose-400 bg-rose-950/90 text-rose-300 font-black text-2xl sm:text-3xl tracking-widest uppercase shadow-2xl';
+            document.getElementById('verdict-stamp-container').classList.remove('hidden');
+            document.getElementById('answer-buttons').classList.add('hidden');
+
+            const fb = document.getElementById('feedback-panel');
+            fb.classList.remove('hidden');
+            if (correct) {
+                hits++; combo++;
+                const pts = 100 + (combo > 1 ? (combo - 1) * 20 : 0);
+                score += pts;
+                fb.className = 'border-t-2 border-emerald-200 bg-emerald-50 text-emerald-950 p-5 sm:p-6';
+                document.getElementById('feedback-icon-box').className = 'w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 text-lg';
+                document.getElementById('feedback-icon-box').innerHTML = '<i class="fa-solid fa-check"></i>';
+                document.getElementById('feedback-title').textContent = 'Checagem Correta!';
+                document.getElementById('points-earned-badge').textContent = '+' + pts + ' pts';
+                document.getElementById('points-earned-badge').className = 'text-xs font-mono-tech font-bold px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900';
+            } else {
+                combo = 0;
+                document.getElementById('news-card').classList.add('shake-error');
+                fb.className = 'border-t-2 border-rose-200 bg-rose-50 text-rose-950 p-5 sm:p-6';
+                document.getElementById('feedback-icon-box').className = 'w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 text-lg';
+                document.getElementById('feedback-icon-box').innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                document.getElementById('feedback-title').textContent = 'Atenção na Checagem!';
+                document.getElementById('points-earned-badge').textContent = '+0 pts';
+                document.getElementById('points-earned-badge').className = 'text-xs font-mono-tech font-bold px-2.5 py-1 rounded-full bg-rose-200 text-rose-900';
+            }
+            document.getElementById('feedback-explanation').textContent = q.explanation;
+            document.getElementById('feedback-tip').textContent = q.tip;
+            updateHUD();
+        }
+        function nextQuestion() {
+            idx++;
+            if (idx < QUESTIONS.length) loadQuestion();
+            else {
+                document.getElementById('game-screen').classList.add('hidden');
+                document.getElementById('end-screen').classList.remove('hidden');
+                document.getElementById('final-score').textContent = score;
+                document.getElementById('final-hits').textContent = hits + '/' + QUESTIONS.length;
+                document.getElementById('final-summary').textContent = 'Você acertou ' + hits + ' de ' + QUESTIONS.length + ' checagens na redação!';
+            }
+        }
+        function updateHUD() {
+            document.getElementById('score-display').textContent = score;
+            document.getElementById('combo-count').textContent = combo + 'x';
+            document.getElementById('current-round').textContent = Math.min(idx + 1, QUESTIONS.length);
+            document.getElementById('progress-bar').style.width = (((idx + 1) / QUESTIONS.length) * 100) + '%';
+        }
+    </script>
+</body>
+</html>

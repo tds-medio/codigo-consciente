@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caçadores de Fake News</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:white;font-family:Rajdhani,sans-serif;background:radial-gradient(ellipse at top,#25205b,#090c20 65%,#050711);padding:16px}
+button{font:inherit;cursor:pointer}
+#app{max-width:850px;margin:auto}
+header{text-align:center;padding:20px 0}
+.logo{font-size:65px;filter:drop-shadow(0 0 15px #8a5cff)}
+h1,h2,.tech{font-family:Orbitron,sans-serif}
+h1{font-size:clamp(25px,5vw,40px);color:#8ee9ff;text-shadow:0 0 18px #00d9ff}
+.sub{color:#b7b8e7;font-size:19px}
+.card{background:linear-gradient(145deg,#191b43,#10152d);border:1px solid #5150a1;border-radius:22px;padding:24px;margin:15px 0;box-shadow:0 0 30px #5b4cff22}
+button.main{width:100%;padding:17px;border:0;border-radius:13px;background:linear-gradient(90deg,#05d9e9,#8a5cff);color:#080d22;font-size:21px;font-weight:bold;box-shadow:0 0 20px #00d9ff55}
+button.main:hover{filter:brightness(1.2);transform:scale(1.02)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#0c1230;border:1px solid #444b8c;border-radius:13px;text-align:center;padding:12px 4px}
+.stat b{display:block;font-size:25px;color:#83edff}
+.stat small{color:#b6b8dd}
+.progress{height:12px;background:#292b51;border-radius:20px;overflow:hidden;margin:15px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#05d9e9,#ad6aff);transition:.5s}
+.tag{color:#9aeeff;letter-spacing:2px;font-size:13px}
+.story{background:#0b102b;border:1px solid #5355a1;border-left:5px solid #a278ff;padding:20px;border-radius:12px;font-size:21px;line-height:1.5;margin:18px 0}
+.options{display:grid;grid-template-columns:1fr;gap:11px}
+.opt{border:1px solid #444b82;background:#20234d;color:white;padding:16px;text-align:left;border-radius:13px;font-size:18px}
+.opt:hover{border-color:#5de8ff;background:#292e64}
+.opt.correct{background:#124c47;border:2px solid #43f4ba}
+.opt.wrong{background:#542441;border:2px solid #ff628c}
+.hidden{display:none!important}
+.feedback{padding:17px;border-radius:13px;background:#111b3c;border:1px solid #6566a6;margin-top:15px;line-height:1.6}
+.green{color:#52f3b3}.red{color:#ff7597}
+.center{text-align:center}
+.big{font-size:60px}
+.level{color:#ffd778}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{background:#20264d;border:1px solid #5b5c9e;padding:13px 5px;text-align:center;border-radius:12px}
+.badge span{font-size:30px}
+.certificate{background:#f5edcf;color:#1b2442;border:7px double #b58a3e;padding:23px;text-align:center;border-radius:12px;margin:20px 0}
+.certificate h2{color:#283f75}
+.tip{padding:12px;background:#171e42;border-radius:10px;margin:8px 0}
+#toast{color:#ffe28b;text-align:center;min-height:25px}
+footer{text-align:center;color:#8b8db6;padding:20px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="logo">🕵️‍♀️</div>
+ <h1>CAÇADORES DE FAKE NEWS</h1>
+ <div class="sub">CENTRAL DE INTELIGÊNCIA DIGITAL</div>
+</header>
+<section id="home" class="card">
+ <div class="center">
+  <div class="tag">⚠️ TRANSMISSÃO CONFIDENCIAL</div>
+  <h2>AGENTE, PRECISAMOS DE VOCÊ!</h2>
+  <div class="big">📡🔎📰</div>
+  <p>Uma onda de notícias suspeitas está invadindo a internet. Sua missão é investigar os casos, descobrir as mentiras e proteger a população da desinformação!</p>
+ </div>
+ <div class="story">🎯 <b>OBJETIVO DA MISSÃO</b><br>Investigue 15 casos, ganhe XP, conserve suas vidas e enfrente o desafio final!</div>
+ <div class="stats">
+  <div class="stat"><b>15</b><small>CASOS</small></div>
+  <div class="stat"><b>❤️❤️❤️</b><small>VIDAS</small></div>
+  <div class="stat"><b>🏆</b><small>PRÊMIO</small></div>
+ </div><br>
+ <button class="main" onclick="start()">🚀 ACEITAR MISSÃO</button>
+</section>
+<section id="game" class="hidden">
+ <div class="stats">
+  <div class="stat"><b id="case">01</b><small>MISSÃO</small></div>
+  <div class="stat"><b id="xp">0</b><small>XP</small></div>
+  <div class="stat"><b id="lives">❤️❤️❤️</b><small>VIDAS</small></div>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="card">
+  <div class="tag" id="category">INVESTIGAÇÃO</div>
+  <h2 id="title">CASO SECRETO</h2>
+  <div class="story"><div class="tag">📂 ARQUIVO CONFIDENCIAL</div><p id="question"></p></div>
+  <p><b>Qual é sua conclusão, agente?</b></p>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback hidden"></div>
+  <button id="next" class="main hidden" onclick="next()">PRÓXIMA INVESTIGAÇÃO ➜</button>
+  <div id="toast"></div>
+ </div>
+</section>
+<section id="end" class="card hidden">
+ <div class="center">
+  <div class="big">🏆</div>
+  <h1>MISSÃO CUMPRIDA!</h1>
+  <div class="big level" id="finalxp">0 XP</div>
+  <h2 id="rank"></h2>
+  <p id="message"></p>
+ </div>
+ <div class="grid">
+  <div class="badge"><span>🎯</span><br><b id="hits">0</b><br>Acertos</div>
+  <div class="badge"><span>❌</span><br><b id="misses">0</b><br>Erros</div>
+  <div class="badge"><span>⭐</span><br><b id="pct">0%</b><br>Precisão</div>
+ </div>
+ <div class="certificate">
+  <div style="font-size:45px">🎖️</div>
+  <h2>CERTIFICADO DE DETETIVE DIGITAL</h2>
+  <p>Este certificado reconhece a conclusão da</p>
+  <h2>OPERAÇÃO VERDADE</h2>
+  <h2 id="certRank">AGENTE DIGITAL</h2>
+ </div>
+ <button class="main" onclick="start()">🔄 NOVA PARTIDA</button>
+</section>
+</div>
+<script>
+const cases=[
+["GOLPE DIGITAL","O PRÊMIO MISTERIOSO","Uma mensagem promete um celular gratuito. Para receber, você precisa clicar em um link e informar CPF e senha.","Não é possível confirmar","A oferta não tem comprovação. Pedidos de dados pessoais e promessas de prêmios são sinais de possível golpe."],
+["CIÊNCIA","A TERRA E O SOL","A Terra realiza um movimento de translação ao redor do Sol.","Verdadeiro","Correto! A Terra realiza o movimento de translação ao redor do Sol."],
+["REDES SOCIAIS","O PODER DAS CURTIDAS","Uma notícia tem um milhão de curtidas. Isso prova que ela é verdadeira?","Falso","Popularidade não é prova. Notícias falsas também podem viralizar."],
+["IMAGENS","A FOTO FANTASMA","Uma fotografia de uma enchente de cinco anos atrás é compartilhada como se tivesse sido tirada hoje.","Verdadeiro","Uma foto pode ser verdadeira e ainda assim ser usada fora de contexto para enganar."],
+["SAÚDE","A RECEITA MILAGROSA","Um vídeo afirma que uma bebida caseira cura todas as doenças, sem apresentar pesquisas científicas.","Falso","Não há base para uma promessa universal de cura. Consulte fontes médicas confiáveis."],
+["EDUCAÇÃO","A ESCOLA FECHADA","Um grupo diz que as escolas estarão fechadas amanhã, mas não existe comunicado oficial conhecido.","Não é possível confirmar","Consulte a escola ou a Secretaria de Educação. Uma mensagem não é um comunicado oficial."],
+["TECNOLOGIA","A VOZ CLONADA","Um áudio parece ser de uma pessoa famosa, mas não existe publicação original confirmando a gravação.","Não é possível confirmar","Áudios podem ser editados ou gerados por IA. É preciso verificar a origem."],
+["SEGURANÇA","O BANCO URGENTE","Você recebe um SMS dizendo que sua conta será bloqueada se não clicar em um link imediatamente.","Falso","Não confie no link. Procure seu banco pelo aplicativo ou contato oficial."],
+["INVESTIGAÇÃO","A NOTÍCIA SEM AUTOR","Uma notícia não apresenta autor, data nem fontes. Você deve compartilhá-la?","Falso","A ausência de origem e evidências é um sinal de alerta."],
+["MEIO AMBIENTE","O PLÁSTICO NO OCEANO","O descarte incorreto de plástico pode prejudicar animais e ecossistemas.","Verdadeiro","Verdadeiro! A poluição por plástico ameaça ambientes terrestres e aquáticos."],
+["CHECAGEM","A PROVA DOCUMENTAL","Você encontra documentos oficiais e confirmações independentes sobre um acontecimento.","Verdadeiro","Comparar fontes e consultar documentos é uma ótima maneira de verificar informações."],
+["GOLPE","O PIX PREMIADO","Uma mensagem promete devolver R$ 500 se você pagar R$ 20 de taxa antecipada.","Falso","Desconfie de taxas para receber prêmios. Isso pode ser um golpe."],
+["HISTÓRIA","A MANCHETE DO PASSADO","Uma manchete verdadeira de dez anos atrás é publicada como se fosse de hoje.","Verdadeiro","Uma informação verdadeira pode enganar quando é apresentada fora de seu contexto temporal."],
+["TECNOLOGIA","O PRINT EDITADO","Uma captura de tela mostra uma notícia, mas você não encontra essa publicação no site indicado.","Não é possível confirmar","A imagem pode ter sido alterada. Procure a publicação original antes de acreditar."],
+["CHEFÃO FINAL","A GRANDE INVESTIGAÇÃO","Você recebe uma notícia alarmante, sem fonte identificada. Outros sites confiáveis ainda não confirmaram o acontecimento. Qual é sua decisão?","Não é possível confirmar","Excelente investigação! Quando faltam evidências, não devemos inventar uma conclusão nem compartilhar a informação como fato."]
+];
+let index=0,xp=0,lives=3,hits=0,misses=0,locked=false;
+function show(id){["home","game","end"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");}
+function start(){index=0;xp=0;lives=3;hits=0;misses=0;show("game");load();}
+function load(){
+ locked=false;let c=cases[index];
+ document.getElementById("case").textContent=String(index+1).padStart(2,"0");
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+ document.getElementById("bar").style.width=(index/15*100)+"%";
+ document.getElementById("category").textContent="📁 "+c[0];
+ document.getElementById("title").textContent=c[1];
+ document.getElementById("question").textContent=c[2];
+ document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("next").classList.add("hidden");
+ document.getElementById("toast").textContent="";
+ let opts=["Verdadeiro","Falso","Não é possível confirmar"],box=document.getElementById("options");
+ box.innerHTML="";
+ opts.forEach((o,i)=>{let b=document.createElement("button");b.className="opt";b.textContent=["🟢 ","🔴 ","🟡 "][i]+o;b.onclick=()=>answer(o,b);box.appendChild(b);});
+}
+function answer(value,button){
+ if(locked)return;locked=true;let c=cases[index],correct=value===c[3];
+ document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.textContent.slice(3)===c[3])b.classList.add("correct");});
+ if(correct){xp+=10;hits++;button.classList.add("correct");}else{misses++;lives--;button.classList.add("wrong");}
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+ let f=document.getElementById("feedback");f.classList.remove("hidden");
+ f.innerHTML=(correct?'<b class="green">✅ EVIDÊNCIA CONFIRMADA! +10 XP</b>':'<b class="red">❌ INVESTIGAÇÃO INCORRETA!</b>')+'<br><br><b>RELATÓRIO:</b><br>'+c[4];
+ document.getElementById("toast").textContent=correct?"✨ Excelente trabalho, agente!":"🔎 Use as pistas para aprender!";
+ document.getElementById("next").classList.remove("hidden");
+ document.getElementById("next").textContent=index===14?"🏆 ENCERRAR OPERAÇÃO":"CONTINUAR ➜";
+}
+function next(){index++;if(index<15)load();else finish();}
+function finish(){
+ show("end");let pct=Math.round(hits/15*100),rank,msg;
+ if(xp>=130){rank="👑 AGENTE LENDÁRIO";msg="Você dominou a investigação digital!"}
+ else if(xp>=100){rank="🏆 DETETIVE DE ELITE";msg="Excelente trabalho!"}
+ else if(xp>=70){rank="🥇 AGENTE EM TREINAMENTO AVANÇADO";msg="Você está evoluindo!"}
+ else{rank="🔎 RECRUTA DIGITAL";msg="Continue praticando!"}
+ document.getElementById("finalxp").textContent=xp+" XP";
+ document.getElementById("rank").textContent=rank;
+ document.getElementById("message").textContent=msg;
+ document.getElementById("hits").textContent=hits;
+ document.getElementById("misses").textContent=misses;
+ document.getElementById("pct").textContent=pct+"%";
+ document.getElementById("certRank").textContent=rank;
+}
+</script>
+</body>
+</html>

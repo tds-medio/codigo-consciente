@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Gráficos e atividades sobre tecnologia, família, segurança digital e comunidade escolar.">
+	<link rel="icon" type="image/png" href="public/images/Pesquisa.ico">
+	<title>Painel de Gráficos e Atividades | Escola & Comunidade</title>
+<style>
+	  /* Contêiner geral para organizar as seções */
+  .container-secoes {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Espaço entre uma seção e outra */
+    max-width: 800px;
+    margin: 20px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Estilo individual de cada seção (Card) */
+  .secao {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-left: 6px solid #0056b3; /* Borda colorida de destaque na esquerda */
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* Sombra suave para dar profundidade */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  /* Efeito ao passar o mouse por cima da seção */
+  .secao:hover {
+    transform: translateY(-4px); /* Levanta levemente o cartão */
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Título da seção */
+  .secao h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #1a2b49;
+    font-size: 1.5rem;
+  }
+
+  /* Texto descritivo */
+  .secao p {
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  /* Área clicável da imagem e legenda */
+  .link-grafico {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    color: #0056b3;
+    font-weight: 600;
+    background-color: #f4f7fa;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid #dce6f1;
+    transition: background-color 0.2s ease;
+  }
+
+  .link-grafico:hover {
+    background-color: #e6eef8;
+  }
+
+  /* Ajuste da imagem */
+  .link-grafico img {
+    border-radius: 6px;
+    object-fit: cover;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Responsividade para celulares */
+  @media (max-width: 600px) {
+    .link-grafico {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+:root{
+	--navy:#17324f;
+	--teal:#16877f;
+	--ink:#24364a;
+	--muted:#617286;
+	--line:#dce6ec
+}
+
+*{
+	box-sizing:border-box
+}
+html{
+	scroll-behavior:smooth;
+	scroll-padding-top:20px
+}
+
+body{
+	margin:0;
+	background:#f5f8fb;
+	color:var(--ink);
+	font:16px/1.6 Arial,Helvetica,sans-serif
+}
+
+header{
+	background:linear-gradient(120deg,#17324f,#245b82);
+	color:white;
+	padding:46px 20px;
+	text-align:center
+}
+
+.eyebrow{
+	color:#b9e5df;
+	font-size:.78rem;
+	font-weight:bold;
+	letter-spacing:.15em;
+	text-transform:uppercase
+}
+
+header h1{
+	font-size:clamp(2rem,4vw,3rem);
+	line-height:1.15;
+	margin:12px 0
+}
+
+header p{
+	max-width:760px;
+	margin:auto;
+	color:#e0ebf3
+}
+
+nav{
+	display:flex;
+	justify-content:center;
+	gap:10px;
+	flex-wrap:wrap;
+	margin:24px auto 0
+}
+
+nav a{
+	color:white;
+	text-decoration:none;
+	border:1px solid #ffffff66;
+	border-radius:30px;
+	padding:7px 14px;
+	font-size:.9rem
+}
+
+nav a:hover{
+	background:#ffffff22
+}
+
+main{
+	max-width:1120px;
+	margin:auto;
+	padding:32px 20px 65px
+}
+
+.intro{
+	text-align:center;
+	max-width:800px;
+	margin:0 auto 28px
+}
+
+.intro h2{
+	color:var(--navy)
+}
+
+.intro p{
+	color:var(--muted)
+}
+
+.panel{
+	background:white;
+	border:1px solid var(--line);
+	border-radius:17px;
+	margin:24px 0;
+	padding:27px;
+	box-shadow:0 8px 24px #193b5510;
+	scroll-margin-top:20px
+}
+
+.head{
+	display:flex;
+	gap:15px;
+	align-items:flex-start
+}
+
+.num{
+	flex:0 0 42px;
+	height:42px;
+	border-radius:12px;
+	background:#e3f2ef;
+	color:var(--teal);
+	display:grid;
+	place-items:center;
+	font-weight:bold
+}
+
+h2{
+	color:var(--navy);
+	font-size:1.45rem;
+	line-height:1.25;
+	margin:2px 0 8px
+}
+
+.head p{
+	margin:0;color:#42566b
+}
+
+.caption{
+	font-size:.76rem;
+	font-weight:bold;
+	letter-spacing:
+	.1em;color:var(--teal);
+	margin:22px 0 9px
+}
+
+.frame{
+	height:540px;
+	width:100%;
+	border:1px solid var(--line);
+	border-radius:11px;
+	overflow:hidden;
+	background:white
+}
+
+iframe{
+	width:100%;
+	height:100%;
+	border:0;
+	display:block
+}
+
+footer{
+	background:#132b45;
+	color:#d9e5ef;
+	text-align:center;
+	padding:24px 15px;
+	font-size:.9rem
+}
+
+footer p{
+	margin:3px
+}
+
+@media(max-width:650px){
+	header{
+		padding:36px 17px
+	}
+	main{
+		padding:20px 12px 45px
+	}
+	.panel{
+		padding:18px 14px;
+		margin:17px 0
+	}
+	.num{
+		flex-basis:36px;
+		height:36px
+	}h2{
+		font-size:1.2rem
+	}
+	.frame{
+		height:480px
+	}
+	nav a{
+		font-size:.8rem;
+		padding:7px 10px
+	}
+}
+</style>
+</head>
+<body>
+<header  id="topo">
+	<div class="eyebrow">Pesquisas</div>
+	<br><img src="public/images/Pesquisa.png" width="200" height="200" alt="Logo Detetives Digitais — Fake News" class="w-full h-full object-cover">
+	<h1>Painel de Gráficos</h1>
+	<p>Pesquisas, reflexões e propostas para uma cultura digital responsável, com participação das famílias e da comunidade escolar.</p>
+	<nav aria-label="Navegação das seções">
+		<a href="index.html">Início</a>
+		<a href="#relacoes-familiares">Relações familiares</a>
+		<a href="#fake-news">Fake News</a>
+		<a href="#seguranca">Segurança Digital</a>
+		<a href="#comunidade">Escola e Comunidade</a>
+	</nav>
+</header>
+<main>
+	<div class="intro">
+		<h2>Tecnologia, informação e participação</h2>
+		<p>Confira os conteúdos apresentados em cada tema. Os gráficos e materiais incorporados são carregados diretamente das planilhas.</p>
+	</div>
+
+<div class="container-secoes">
+
+    <!-- Seção 1: Relações Familiares -->
+    <section id="relacoes-familiares">
+    <div class="secao">
+        <br><p><h2>Relações Familiares</h2> <br>Apresentação de gráficos com os resultados das pesquisas sobre: Relações familiares - Exposição de situações que mostram como a tecnologia pode contribuir para a comunicação, mas também prejudicar as relações familiares quando utilizada sem equilíbrio.</p>
+        <br><p>Clique na imagem para abrir o gráfico de Relações Familiares</p>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQBGTP6jj2SyXpUXqDDb6DBjAPascrp7MKL74URLGTUwiS93rthofbGlVn70hAd7yMyzQfVRpBEFX3S/pubhtml?gid=1116241112&single=true&widget=true&headers=false" target="_blank" class="link-grafico" style="display: block; width: 100%;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+            	<img src="public/images/Escola_grafico.png" alt="Gráfico Relações Familiares" width="250" height="250" class="w-full h-full object-cover" style="display: block;">
+            </div>
+        </a>
+
+        <!-- Item para voltar ao topo -->
+        <div style="text-align: right; margin-top: 20px;">
+        	<a href="#topo" style="
+        	display: inline-block;
+        	padding: 8px 16px;
+        	background-color: #1e3a8a;
+        	color: #ffffff;
+        	text-decoration: none;
+        	border-radius: 6px;
+        	font-family: sans-serif;
+        	font-size: 14px;
+        	font-weight: bold;"
+        	class="btn-voltar-topo">
+        	↑ Voltar ao topo
+        	</a>
+    	</div>        
+    </div>
+    </section>
+
+    <!-- Seção 2: Fake News -->
+    <section id="fake-news">
+    <div class="secao">
+        <br><p><h2>Fake News</h2> <br>Jogo interativo no qual os visitantes deverão identificar informações verdadeiras, falsas ou duvidosas, justificando suas escolhas.</p>
+        <br><p>Clique na imagem para abrir o gráfico de Fake News</p>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTnfpXRg4VDK1671-oY7TBhOE9jQHyK4aCsbKsDTDdD27AUudwrpb2rdLsVSfdsToT4D5fYHE3PVSjm/pubhtml?gid=652288570&single=true&widget=true&headers=false" target="_blank" class="link-grafico" style="display: block"; width: 100%;>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+            	<img src="public/images/Fake_News_grafico.png" alt="Gráfico Fake News" width="250" height="250" style="display: block">
+            </div>
+        </a>
+
+        <!-- Item para voltar ao topo -->
+        <div style="text-align: right; margin-top: 20px;">
+        	<a href="#topo" style="
+        	display: inline-block;
+        	padding: 8px 16px;
+        	background-color: #1e3a8a;
+        	color: #ffffff;
+        	text-decoration: none;
+        	border-radius: 6px;
+        	font-family: sans-serif;
+        	font-size: 14px;
+        	font-weight: bold;"
+        	class="btn-voltar-topo">
+        	↑ Voltar ao topo
+        	</a>
+    	</div>        
+    </div>
+    </section>
+
+    <!-- Seção 3: Segurança Digital -->
+    <section id="seguranca">
+    <div class="secao">
+        <br><p><h2>Segurança Digital</h2> <br>Demonstração de cuidados com senhas, dados pessoais, links suspeitos, golpes virtuais e exposição nas redes sociais.</p>
+       	<br><p>Clique na imagem para abrir o gráfico de Segurança Digital</p>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQI5nMoaOGXHAkBYjhviTYPW0Rzs8ROFciNju-3ffMfUs3THpjtGUZXBK5X25ETti_enec6mbwEcb-j/pubhtml?gid=841150922&single=true&widget=true&headers=false" target="_blank" class="link-grafico" style="display: block"; width: 100%;>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+            	<img src="public/images/Securanca_Digital_grafico.png" alt="Gráfico Segurança Digital" width="250" height="250" style="display: block">
+            </div>
+        </a>
+
+        <!-- Item para voltar ao topo -->
+        <div style="text-align: right; margin-top: 20px;">
+        	<a href="#topo" style="
+        	display: inline-block;
+        	padding: 8px 16px;
+        	background-color: #1e3a8a;
+        	color: #ffffff;
+        	text-decoration: none;
+        	border-radius: 6px;
+        	font-family: sans-serif;
+        	font-size: 14px;
+        	font-weight: bold;"
+        	class="btn-voltar-topo">
+        	↑ Voltar ao topo
+        	</a>
+    	</div>        
+    </div>
+    </section>
+
+    <!-- Seção 4: Escola e Comunidade -->
+    <section id="comunidade">
+    <div class="secao">
+        <br><p><h2>Escola e Comunidade</h2> <br>Apresentação de propostas para ampliar a participação das famílias, o diálogo com a escola e a atuação do Conselho Escolar na construção de uma cultura digital responsável.</p>
+        <br><p>Clique na imagem para abrir o gráfico de Escola e Comunidade</p>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vS-szkl5LmLVylXXuB2PVE5DKp1xGfVLoRl21nya-ArEW34kuu7qHwJ9iR9SB3X657Z7oifI1XYfL-N/pubhtml?gid=1807491653&single=true&widget=true&headers=false" target="_blank" class="link-grafico" style="display: block"; width: 100%;>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+            	<img src="public/images/Escola_grafico.png" alt="Gráfico Escola e Comunidade" width="250" height="250" style="display: block">
+            </div>
+        </a>
+
+        <!-- Item para voltar ao topo -->
+        <div style="text-align: right; margin-top: 20px;">
+        	<a href="#topo" style="
+        	display: inline-block;
+        	padding: 8px 16px;
+        	background-color: #1e3a8a;
+        	color: #ffffff;
+        	text-decoration: none;
+        	border-radius: 6px;
+        	font-family: sans-serif;
+        	font-size: 14px;
+        	font-weight: bold;"
+        	class="btn-voltar-topo">
+        	↑ Voltar ao topo
+        	</a>
+    	</div>    
+    </div>
+    </section>
+</div>
+</body>
+</html>

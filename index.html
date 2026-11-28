@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Código Consciente – Conectados com Responsabilidade</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="logo_principal.ico">
+
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      :root {
+        --bg: #040a18;
+        --cyan: #22d3ee;
+        --blue: #2563eb;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #e2f3ff;
+        font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .circuit-bg {
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse at 50% -10%, rgba(37, 99, 235, 0.35), transparent 55%),
+          radial-gradient(ellipse at 90% 60%, rgba(34, 211, 238, 0.12), transparent 50%),
+          linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+        background-size: auto, auto, 44px 44px, 44px 44px;
+      }
+
+      .neon-text {
+        text-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+      }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(10, 25, 55, 0.85), rgba(5, 12, 30, 0.9));
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25), 0 0 40px rgba(34, 211, 238, 0.12) inset,
+          0 0 40px rgba(37, 99, 235, 0.18);
+      }
+
+      @keyframes pulse-ring {
+        0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); }
+        70% { box-shadow: 0 0 0 16px rgba(34, 211, 238, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+      }
+
+      @keyframes float-y {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+      }
+
+      .hotspot {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        aspect-ratio: 1;
+        border-radius: 9999px;
+        background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 28%, #06132d), #040c20 80%);
+        border: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+        cursor: pointer;
+        outline: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        animation: pulse-ring 2.6s infinite;
+      }
+
+      .hotspot:hover,
+      .hotspot:focus-visible {
+        transform: translate(-50%, -50%) scale(1.08);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent), 0 0 38px 6px var(--accent);
+        animation: none;
+        z-index: 5;
+      }
+
+      .hotspot-media {
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+
+      .hotspot-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hotspot .tip {
+        position: absolute;
+        left: 50%;
+        top: calc(100% + 8px);
+        transform: translateX(-50%) translateY(-4px);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 10;
+        transition: all 0.2s ease;
+        background: #031225;
+        border: 1px solid var(--accent);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        box-shadow: 0 0 16px var(--accent);
+      }
+
+      .hotspot:hover .tip,
+      .hotspot:focus-visible .tip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .list-row {
+        transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .list-row:hover {
+        background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 80%);
+      }
+
+      .float-slow {
+        animation: float-y 5s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="circuit-bg min-h-screen">
+      <!-- HERO -->
+      <header class="px-4 pt-8 pb-6 sm:pt-12">
+        <p class="mb-2 text-center text-xs font-bold uppercase tracking-[0.35em] text-cyan-300/80">
+          Projetos Práticos de Informática
+        </p>
+        <h1 class="neon-text mx-auto max-w-3xl text-center text-3xl font-black text-white sm:text-5xl">
+          Conectados com <span class="text-cyan-300">Responsabilidade</span>
+        </h1>
+        <p class="mx-auto mt-3 max-w-xl text-center text-base text-sky-100/80 sm:text-lg">
+          Aprender, Criar e Transformar!
+        </p>
+
+        <div class="float-slow mt-6">
+          <div
+            id="logo-hero"
+            class="relative mx-auto w-full max-w-3xl"
+            style="aspect-ratio: 1000 / 680"
+          >
+            <img
+              id="logo-img"
+              src="./public/images/codigo-consciente.png"
+              alt="Código Consciente"
+              class="absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_0_40px_rgba(34,211,238,0.35)]"
+              draggable="false"
+            />
+            <div
+              id="logo-fallback"
+              class="panel absolute inset-0 hidden flex-col items-center justify-center rounded-3xl p-6 text-center"
+            >
+              <p class="text-3xl font-black italic text-white sm:text-5xl">CÓDIGO</p>
+              <p class="neon-text text-3xl font-black italic text-cyan-300 sm:text-5xl">CONSCIENTE</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-2 text-center text-sm text-cyan-200/70">
+          👆 Clique nos emblemas do logo ou use a lista abaixo
+        </p>
+      </header>
+
+      <main class="mx-auto max-w-4xl space-y-14 px-4 pb-16">
+        <!-- INTRO -->
+        <section class="panel rounded-3xl p-6 sm:p-10">
+          <h2 class="text-2xl font-extrabold text-cyan-300 sm:text-3xl">
+            Bem-vindo ao nosso espaço de inovação e conhecimento!
+          </h2>
+          <div class="mt-4 space-y-4 leading-relaxed text-sky-100/80">
+            <p>
+              A tecnologia faz parte do nosso dia a dia e está cada vez mais presente na maneira como
+              aprendemos, nos comunicamos e nos relacionamos com o mundo. Mas você já parou para pensar
+              como podemos utilizá-la de forma
+              <strong class="text-white">consciente, segura, criativa e responsável</strong>?
+            </p>
+            <p>
+              O projeto <strong class="text-white">Código Consciente</strong> nasceu com o propósito
+              de transformar o conhecimento em experiências práticas, incentivando os estudantes a
+              explorar as possibilidades da informática e desenvolver soluções digitais para situações
+              reais do cotidiano.
+            </p>
+            <p>
+              Por meio de atividades interativas, pesquisas, jogos, apresentações, e-books e ferramentas
+              digitais, os alunos assumem o papel de protagonistas da aprendizagem, colocando em prática
+              seus conhecimentos, estimulando a criatividade, o pensamento crítico, a colaboração e a
+              cidadania digital.
+            </p>
+          </div>
+        </section>
+
+        <!-- LIST BOX -->
+        <section id="projetos">
+          <div class="mb-5 text-center">
+            <h2 class="neon-text text-2xl font-extrabold text-white sm:text-3xl">
+              Conheça os projetos desenvolvidos
+            </h2>
+            <div class="mx-auto mt-3 h-1 w-24 rounded-full bg-gradient-to-r from-blue-500 to-cyan-300"></div>
+          </div>
+
+          <ul id="topics-list" class="panel overflow-hidden rounded-3xl"></ul>
+
+          <div class="mt-6 flex gap-4 rounded-2xl border border-yellow-300/40 bg-yellow-300/5 p-5">
+            <span class="text-2xl" aria-hidden="true">⚠️</span>
+            <p class="text-sm leading-relaxed text-yellow-50/90">
+              <strong class="text-yellow-200">Atenção:</strong> em cada um dos projetos consta um
+              <strong>Raio-X Digital</strong> — uma investigação sobre os hábitos tecnológicos dos
+              estudantes, utilizando pesquisas, questionários e gráficos para compreender como usamos a
+              tecnologia.
+            </p>
+          </div>
+        </section>
+
+        <!-- MISSION -->
+        <section class="panel rounded-3xl p-6 text-center sm:p-10">
+          <h2 class="text-2xl font-extrabold text-cyan-300 sm:text-3xl">Nossa missão</h2>
+          <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-sky-100/80">
+            Mais do que aprender a utilizar computadores e ferramentas digitais, queremos formar
+            estudantes capazes de pensar, criar, investigar, solucionar problemas e utilizar a
+            tecnologia com <strong class="text-white">ética, consciência e responsabilidade</strong>.
+            Aqui, o conhecimento ganha vida por meio da prática, da criatividade e do trabalho em equipe!
+          </p>
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-cyan-400/30 bg-blue-950/50 px-4 py-4 text-sm font-bold text-cyan-100">
+              Tecnologia para aprender.
+            </div>
+            <div class="rounded-xl border border-cyan-400/30 bg-blue-950/50 px-4 py-4 text-sm font-bold text-cyan-100">
+              Conhecimento para transformar.
+            </div>
+            <div class="rounded-xl border border-cyan-400/30 bg-blue-950/50 px-4 py-4 text-sm font-bold text-cyan-100">
+              Responsabilidade para conectar!
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-cyan-400/20 py-6 text-center text-sm text-sky-200/50">
+        © 2026 Código Consciente — Conectados com Responsabilidade
+      </footer>
+    </div>
+
+    <script>
+      /* ================= DADOS DOS PROJETOS ================= */
+      const LOGO_PATHS = [
+        "./public/images/codigo-consciente.png",
+        "./images/codigo-consciente.png",
+      ];
+
+      const topics = [
+        {
+          id: "seguranca",
+          number: "01",
+          title: "Segurança Digital",
+          project: "Laboratório Hacker do Bem",
+          description: "Testador de senhas, gerador seguro, simulador de golpes e quiz interativo de proteção.",
+          url: "seguranca.html",
+          accent: "#22d3ee",
+          image: "./public/images/seguranca-digital.png", // <-- CAMINHO DA IMAGEM 01
+          hotspot: { left: 20, top: 30, size: 15 },
+        },
+        {
+          id: "familiares",
+          number: "02",
+          title: "Relações familiares",
+          project: "Guia Digital para uma Internet Saudável",
+          description: "Materiais educativos que orientam estudantes e familiares sobre o uso equilibrado e responsável das tecnologias.",
+          url: "Família_Conectada.html",
+          accent: "#3b82f6",
+          image: "./public/images/logo.jpg", // <-- CAMINHO DA IMAGEM 02
+          hotspot: { left: 50, top: 17, size: 15 },
+        },
+        {
+          id: "comunidade",
+          number: "03",
+          title: "Escola e comunidade",
+          project: "Escola Inteligente – Tecnologia Aproximando Famílias e Escola",
+          description: "Ferramentas para desenvolver soluções digitais que aproximam estudantes, familiares e comunidade escolar.",
+          url: "Escola_comunidade.html",
+          accent: "#10b981",
+          image: "./public/images/logo-escola.jpg", // <-- CAMINHO DA IMAGEM 03
+          hotspot: { left: 80, top: 30, size: 15 },
+        },
+        {
+          id: "fakenews",
+          number: "04",
+          title: "Fake News",
+          project: "Detetives Digitais – Laboratório de Combate às Fake News",
+          description: "Ferramentas e técnicas de checagem de fatos para identificar notícias falsas e manipulações.",
+          url: "Radar.Fake.html",
+          accent: "#f59e0b",
+          image: "./public/images/1000409807.jpg", // <-- CAMINHO DA IMAGEM 04
+          hotspot: { left: 22, top: 73, size: 15 },
+        },
+        {
+          id: "pesquisa",
+          number: "05",
+          title: "Pesquisa",
+          project: "Raio-X Digital",
+          description: "Reflexões sobre tempo de tela, sono, foco nos estudos e uso saudável da tecnologia.",
+          url: "Pesquisa.html",
+          accent: "#ec4899",
+          image: "./public/images/Pesquisa.png", // <-- CAMINHO DA IMAGEM 05
+          hotspot: { left: 78, top: 73, size: 15 },
+        },
+      ];
+
+      /* ================= FALLBACK DO LOGO PRINCIPAL ================= */
+      const logoImg = document.getElementById("logo-img");
+      const logoFallback = document.getElementById("logo-fallback");
+      let logoIndex = 0;
+
+      logoImg.addEventListener("error", () => {
+        logoIndex++;
+        if (logoIndex < LOGO_PATHS.length) {
+          logoImg.src = LOGO_PATHS[logoIndex];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+          logoFallback.classList.add("flex");
+        }
+      });
+
+      /* ================= FUNÇÃO AUXILIAR PARA IMAGEM CIRCULAR ================= */
+      function fillCircleMedia(container, topic, fallbackClass = "text-lg font-extrabold text-white/80") {
+        if (topic.image) {
+          const img = document.createElement("img");
+          img.src = topic.image;
+          img.alt = topic.title;
+          img.className = "h-full w-full object-cover";
+          img.addEventListener("error", () => {
+            container.innerHTML = `<span class="${fallbackClass}">${topic.number}</span>`;
+          });
+          container.appendChild(img);
+        } else {
+          container.innerHTML = `<span class="${fallbackClass}">${topic.number}</span>`;
+        }
+      }
+
+      /* ================= RENDERIZAÇÃO DOS HOTSPOTS E PROJETOS ================= */
+      const logoHero = document.getElementById("logo-hero");
+      const topicsList = document.getElementById("topics-list");
+
+      function configureLink(anchor, url) {
+        if (url && url !== "#") {
+          anchor.href = url;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+        } else {
+          anchor.href = "#";
+          anchor.addEventListener("click", (e) => e.preventDefault());
+        }
+      }
+
+      topics.forEach((topic) => {
+        // 1. Círculo interativo (hotspot) com imagem dentro
+        const spot = document.createElement("a");
+        configureLink(spot, topic.url);
+        spot.className = "hotspot";
+        spot.style.left = topic.hotspot.left + "%";
+        spot.style.top = topic.hotspot.top + "%";
+        spot.style.width = topic.hotspot.size + "%";
+        spot.style.setProperty("--accent", topic.accent);
+        spot.setAttribute("aria-label", `${topic.number} - ${topic.title}`);
+
+        const media = document.createElement("span");
+        media.className = "hotspot-media";
+        fillCircleMedia(media, topic, "text-base sm:text-xl font-black text-white/80");
+        spot.appendChild(media);
+
+        const tip = document.createElement("span");
+        tip.className = "tip";
+        tip.textContent = `${topic.number} - ${topic.title}`;
+        spot.appendChild(tip);
+
+        logoHero.appendChild(spot);
+
+        // 2. Linha na lista de projetos
+        const li = document.createElement("li");
+        li.className = "list-row group border-t border-cyan-400/20 first:border-t-0";
+        li.style.setProperty("--accent", topic.accent);
+
+        li.innerHTML = `
+          <div class="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:gap-5 sm:px-6">
+            <div class="flex items-center gap-4 sm:flex-1">
+              <svg viewBox="0 0 24 24" class="hidden h-6 w-6 shrink-0 text-cyan-200/80 sm:block" fill="currentColor" aria-hidden="true">
+                <path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Zm-5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 8h-8v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1Z" />
+              </svg>
+              <div
+                class="shrink-0 rounded-full p-[3px] transition-transform duration-300 group-hover:scale-110"
+                style="box-shadow: 0 0 0 2px ${topic.accent}, 0 0 22px ${topic.accent}88"
+              >
+                <div
+                  class="badge-box grid select-none place-items-center overflow-hidden rounded-full font-extrabold text-white"
+                  style="width: 64px; height: 64px; background: radial-gradient(circle at 30% 30%, ${topic.accent}55, #06132d 75%)"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-lg font-bold text-white sm:text-xl">${topic.number} - ${topic.title}</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider" style="color: ${topic.accent}">${topic.project}</p>
+                <p class="mt-1 text-sm leading-relaxed text-sky-100/70">${topic.description}</p>
+              </div>
+            </div>
+
+            <a
+              class="access-btn inline-flex shrink-0 items-center justify-center gap-2 self-stretch rounded-xl border px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:scale-105 hover:brightness-125 focus-visible:outline-2 sm:self-auto"
+              style="border-color: ${topic.accent}; background: linear-gradient(135deg, ${topic.accent}33, #0b1d46); box-shadow: 0 0 18px ${topic.accent}55"
+            >
+              Acessar
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        `;
+
+        const badgeBox = li.querySelector(".badge-box");
+        fillCircleMedia(badgeBox, topic);
+
+        const accessBtn = li.querySelector(".access-btn");
+        configureLink(accessBtn, topic.url);
+
+        topicsList.appendChild(li);
+      });
+    </script>
+  </body>
+</html>

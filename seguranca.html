@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório Hacker do Bem – Você está protegido na internet?</title>
+<meta name="description" content="Laboratório Hacker do Bem: teste senhas, aprenda a identificar golpes e phishing, faça o quiz de segurança digital e proteja seus dados. Nada é salvo.">
+<meta name="theme-color" content="#12315c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 10 160 200'%3E%3Crect x='40' y='90' width='120' height='110' rx='28' fill='white' stroke='%2312315c' stroke-width='10'/%3E%3Cpath d='M60 100V62a40 40 0 0 1 80 0v38' fill='none' stroke='%231bb5c8' stroke-width='10'/%3E%3Cpath d='M60 100C60 128 140 128 140 160M140 100C140 128 60 128 60 160' fill='none' stroke='%231bb5c8' stroke-width='9'/%3E%3Ccircle cx='100' cy='152' r='11' fill='%2312315c'/%3E%3Cpath d='M94 156h12l4 28H90z' fill='%2312315c'/%3E%3C/svg%3E">
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+/* ================= TEMAS ================= */
+:root, [data-theme="light"] {
+  --head:#12315c; --primary:#12315c; --on-primary:#fff; --teal:#1bb5c8;
+  --bg:#f7fafb; --surface:#fff; --soft:#f7fafb; --line:#dbe5ea;
+  --text:#1d2b3a; --muted:#5b6b7a;
+  --bad:#c0392b; --ok:#0f7d54; --warn:#8a6a00;
+  --bad-bg:#fdf3f2; --bad-bd:#e3b5b0; --ok-bg:#f1faf6; --ok-bd:#a9dcc6; --warn-bg:#fffaec; --warn-bd:#ecd9a0;
+  --danger-solid:#c0392b; --danger-on:#fff; --ok-solid:#0f7d54; --ok-on:#fff;
+  --lv0:#dc2626; --lv1:#ea580c; --lv2:#ca8a04; --lv3:#0284c7; --lv4:#0f7d54;
+  --hero:linear-gradient(135deg,#12315c 0%,#173d73 50%,#0f5f78 100%);
+  --footer:#12315c;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --head:#a8c5e8; --primary:#2b5fa3; --on-primary:#fff; --teal:#2dd4bf;
+  --bg:#0f172a; --surface:#172033; --soft:#0f172a; --line:#2b3a52;
+  --text:#e2e8f0; --muted:#94a3b8;
+  --bad:#f87171; --ok:#34d399; --warn:#fbbf24;
+  --bad-bg:#451a1a; --bad-bd:#991b1b; --ok-bg:#064e3b; --ok-bd:#065f46; --warn-bg:#422006; --warn-bd:#854d0e;
+  --danger-solid:#b91c1c; --danger-on:#fff; --ok-solid:#047857; --ok-on:#fff;
+  --lv0:#f87171; --lv1:#fb923c; --lv2:#facc15; --lv3:#38bdf8; --lv4:#34d399;
+  --hero:linear-gradient(135deg,#0b1a33 0%,#122b52 50%,#0b4357 100%);
+  --footer:#0b1220;
+  color-scheme: dark;
+}
+[data-theme="contrast"] {
+  --head:#f4ffff; --primary:#00e5e5; --on-primary:#00252a; --teal:#00f0f0;
+  --bg:#001313; --surface:#0b1b23; --soft:#06151b; --line:#47717a;
+  --text:#ffffff; --muted:#c0d5d9;
+  --bad:#ff8a80; --ok:#5cffb0; --warn:#ffe066;
+  --bad-bg:#2a0a0a; --bad-bd:#ff8a80; --ok-bg:#052a1a; --ok-bd:#5cffb0; --warn-bg:#2a2400; --warn-bd:#ffe066;
+  --danger-solid:#ff8a80; --danger-on:#2a0000; --ok-solid:#5cffb0; --ok-on:#00331c;
+  --lv0:#ff8a80; --lv1:#ffb74d; --lv2:#ffe066; --lv3:#4fc3f7; --lv4:#5cffb0;
+  --hero:linear-gradient(135deg,#061a22 0%,#073541 55%,#005b69 100%);
+  --footer:#03151b;
+  color-scheme: dark;
+}
+
+/* ================= BASE ================= */
+html { scroll-behavior: smooth; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Montserrat","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  line-height: 1.55; transition: background .3s, color .3s;
+}
+section[id], header[id] { scroll-margin-top: 80px; }
+p { margin: 0 0 .6rem; }
+p:last-child { margin-bottom: 0; }
+.ico { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: -.16em; }
+.ico-lg { width: 1.7rem; height: 1.7rem; }
+.ico-xl { width: 2.6rem; height: 2.6rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+[data-theme="contrast"] :focus-visible { outline: 3px solid #00ffff !important; outline-offset: 3px; }
+.mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@keyframes pop { 0% { transform: scale(.96); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.pop { animation: pop .25s ease-out; }
+.shake { animation: shake .35s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pop, .shake, .intro-logo { animation: none !important; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ================= COMPONENTES ================= */
+.wrap { max-width: 48rem; margin: 0 auto; padding: 3.5rem 1rem; }
+.sec-head { text-align: center; margin-bottom: 2rem; }
+.badge { display: inline-block; border-radius: 999px; background: color-mix(in srgb, var(--teal) 16%, transparent); padding: .25rem .85rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--head); }
+.sec-head h2 { margin: .5rem 0 0; font-size: 1.65rem; font-weight: 800; color: var(--head); display: flex; align-items: center; justify-content: center; gap: .55rem; flex-wrap: wrap; }
+.sec-head p { max-width: 40rem; margin: .5rem auto 0; font-size: .95rem; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.card + .card { margin-top: 1.5rem; }
+.card h3.t { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: 1.1rem; font-weight: 800; color: var(--head); }
+.card .hint { font-size: .88rem; color: var(--muted); }
+.divider { margin: 1.75rem 0 1.25rem; border: 0; border-top: 1px solid var(--line); }
+.lbl { display: block; font-weight: 700; font-size: .88rem; margin-bottom: .5rem; color: var(--head); }
+.small { font-size: .8rem; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font: inherit; font-weight: 700; font-size: .82rem; cursor: pointer; border-radius: .75rem; padding: .6rem 1rem; border: 1px solid var(--line); background: var(--surface); color: var(--head); transition: all .2s; text-decoration: none; }
+.btn:hover:not(:disabled) { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 12%, var(--surface)); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 82%, #000); border-color: color-mix(in srgb, var(--primary) 82%, #000); }
+.btn-teal { background: var(--teal); border-color: var(--teal); color: #052c36; }
+.btn-teal:hover:not(:disabled) { filter: brightness(1.08); background: var(--teal); }
+.btn-bad { background: var(--danger-solid); border-color: var(--danger-solid); color: var(--danger-on); }
+.btn-bad:hover:not(:disabled) { background: var(--danger-solid); filter: brightness(1.1); }
+.btn-ok { background: var(--ok-solid); border-color: var(--ok-solid); color: var(--ok-on); }
+.btn-ok:hover:not(:disabled) { background: var(--ok-solid); filter: brightness(1.1); }
+.btn-lg { font-size: 1rem; padding: .85rem 2rem; }
+.btn-block { display: flex; width: 100%; }
+
+.input { width: 100%; font: inherit; font-size: .95rem; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--soft); color: var(--text); transition: border-color .2s; }
+.input:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 25%, transparent); }
+.input::placeholder { color: var(--muted); opacity: .8; }
+.input-row { display: flex; gap: .5rem; }
+input[type=range] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+input[type=checkbox], input[type=radio] { accent-color: var(--teal); width: 1rem; height: 1rem; flex-shrink: 0; }
+
+.box { border: 1px solid var(--line); border-radius: .75rem; padding: .8rem 1rem; margin: .8rem 0; font-size: .9rem; }
+.box h3 { display: flex; align-items: center; gap: .45rem; margin: 0 0 .4rem; font-size: .95rem; font-weight: 800; color: var(--head); }
+.box.bad { background: var(--bad-bg); border-color: var(--bad-bd); }
+.box.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+.box.warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+.box.bad h3 { color: var(--bad); } .box.ok h3 { color: var(--ok); } .box.warn h3 { color: var(--warn); }
+.bul { list-style: disc; padding-left: 1.25rem; margin: 0; }
+.bul li { margin-bottom: .3rem; }
+
+.meter { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin: .5rem 0; }
+.meter > div { height: 100%; width: 0; background: var(--teal); border-radius: 5px; transition: width .4s ease-out; }
+.sbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: .5rem 0 .9rem; }
+.sbar span { height: 8px; border-radius: 4px; background: var(--line); transition: background .3s; }
+.level { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; }
+.level .v { font-size: 1.2rem; font-weight: 800; }
+.crit { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.crit li { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem; margin-bottom: .3rem; color: var(--muted); }
+.crit li.y { color: var(--ok); } .crit li.n { color: var(--bad); }
+
+.slide { border: 1px solid var(--line); border-radius: .75rem; padding: 1.1rem 1.25rem; min-height: 12rem; background: var(--soft); }
+.slide h4 { margin: 0 0 .5rem; color: var(--head); font-size: 1.05rem; font-weight: 800; }
+.slide-nav { display: flex; justify-content: space-between; align-items: center; margin-top: .75rem; font-size: .85rem; color: var(--muted); gap: .5rem; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: .75rem; background: var(--soft); padding: .25rem; gap: .25rem; }
+.seg button { font: inherit; font-size: .75rem; font-weight: 700; border: 0; border-radius: .5rem; padding: .4rem .75rem; cursor: pointer; background: transparent; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.gen-out { display: flex; flex-direction: column; gap: .75rem; border: 1px solid var(--line); background: var(--soft); border-radius: .75rem; padding: 1rem; margin-top: 1.1rem; }
+@media (min-width: 640px) { .gen-out { flex-direction: row; align-items: center; justify-content: space-between; } }
+.gen-out code { word-break: break-all; font-size: 1.05rem; color: var(--head); }
+.opt { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); background: var(--soft); border-radius: .75rem; padding: .5rem .75rem; font-size: .78rem; font-weight: 600; cursor: pointer; transition: border-color .2s; }
+.opt:hover { border-color: var(--teal); }
+.opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-top: 1rem; }
+@media (min-width: 640px) { .opt-grid { grid-template-columns: repeat(3, 1fr); } }
+.tag { font-family: "JetBrains Mono", ui-monospace, monospace; background: var(--primary); color: var(--on-primary); border-radius: .4rem; padding: .1rem .5rem; font-size: .75rem; }
+
+.ex { display: flex; gap: .75rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--line); border-radius: .75rem; padding: .65rem .85rem; margin-bottom: .5rem; background: var(--soft); }
+.ex code { font-size: .88rem; color: var(--head); word-break: break-all; }
+.ex small { display: block; color: var(--muted); font-size: .78rem; margin-top: .15rem; }
+.ex.weak { border-left: 4px solid var(--bad); } .ex.strong { border-left: 4px solid var(--ok); }
+.ex .btn { padding: .4rem .8rem; font-size: .75rem; }
+.grp { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin: 1rem 0 .5rem; }
+.grp.weak { color: var(--bad); } .grp.strong { color: var(--ok); }
+
+.chip { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.chip.bad { color: var(--bad); border-color: var(--bad-bd); background: var(--bad-bg); }
+.chip.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.svc { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: .75rem; padding: .55rem .85rem; margin-bottom: .4rem; font-size: .9rem; background: var(--soft); }
+.svc span.n { display: flex; align-items: center; gap: .5rem; }
+.radios { display: flex; gap: 1rem; flex-wrap: wrap; margin: .6rem 0; font-size: .9rem; }
+.radios label { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
+
+.msg { border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; background: var(--soft); margin: .9rem 0; }
+.msg-head { font-size: .78rem; color: var(--muted); font-weight: 700; margin-bottom: .45rem; }
+.ctx { font-size: .82rem; color: var(--muted); font-style: italic; margin-top: .75rem; }
+.fakelink { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .85rem; color: #2f7bd6; text-decoration: underline; word-break: break-all; cursor: not-allowed; }
+[data-theme="light"] .fakelink { color: #1a5fb4; }
+[data-theme="contrast"] .fakelink { color: #4fc3f7; }
+.topline { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: .6rem; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.stat { font-size: 2rem; font-weight: 800; color: var(--head); text-align: center; }
+
+.browser { border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; margin: .75rem 0; background: var(--soft); }
+.urlbar { background: color-mix(in srgb, var(--line) 55%, var(--surface)); padding: .5rem .7rem; border-bottom: 1px solid var(--line); font-size: .8rem; font-family: "JetBrains Mono", ui-monospace, monospace; word-break: break-all; display: flex; align-items: center; gap: .5rem; }
+.page { padding: 1rem; background: var(--surface); }
+.page .fld { width: 100%; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .5rem; margin: .3rem 0; background: var(--soft); color: var(--muted); font-size: .82rem; }
+.hot { font: inherit; background: none; border: 0; border-bottom: 2px dashed var(--teal); padding: .1rem 0; margin: .15rem 0; cursor: pointer; text-align: left; color: inherit; border-radius: 0; transition: all .2s; text-align: left; }
+.hot:hover:not(:disabled) { background: color-mix(in srgb, var(--teal) 12%, transparent); }
+.hot.found { border-bottom: 2px solid var(--bad); background: var(--bad-bg); color: var(--bad); cursor: default; }
+.hot.decoy { border-bottom: 2px solid var(--ok); background: var(--ok-bg); color: var(--ok); cursor: default; }
+
+.dash { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1rem; }
+.dash .box { margin: 0; display: flex; flex-direction: column; }
+.dash .box ul { margin-bottom: .5rem; font-size: .85rem; }
+.chk { display: flex; gap: .55rem; align-items: flex-start; font-size: .84rem; margin-top: .45rem; cursor: pointer; font-weight: 600; }
+.chk input { margin-top: .2rem; }
+
+.pbtn { display: block; width: 100%; text-align: left; font: inherit; font-weight: 600; font-size: .9rem; margin-bottom: .6rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--soft); color: var(--text); cursor: pointer; transition: all .2s; }
+.pbtn:hover:not(:disabled) { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 10%, var(--soft)); }
+.pbtn:disabled { cursor: default; }
+.pbtn.right { border-color: var(--ok); background: var(--ok-bg); }
+.pbtn.wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+.row-res { margin-bottom: 1rem; }
+.row-res .top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 700; color: var(--head); }
+.row-res .top span:first-child { display: flex; align-items: center; gap: .45rem; }
+
+/* ===== NAV ===== */
+.nav { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav-in { display: flex; align-items: center; gap: .75rem; max-width: 66rem; margin: 0 auto; padding: .5rem 1rem; }
+.nav-brand { display: flex; align-items: center; gap: .5rem; color: var(--head); text-decoration: none; flex-shrink: 0; font-weight: 800; font-size: .85rem; line-height: 1.05; }
+.nav-brand small { display: block; font-size: .6rem; letter-spacing: .2em; color: var(--teal); font-weight: 700; }
+.nav-links { display: flex; flex: 1; gap: .15rem; overflow-x: auto; list-style: none; margin: 0; padding: 0; scrollbar-width: thin; }
+.nav-links a { display: flex; align-items: center; gap: .35rem; white-space: nowrap; border-radius: .6rem; padding: .5rem .7rem; font-size: .8rem; font-weight: 600; color: var(--head); text-decoration: none; }
+.nav-links a:hover { background: color-mix(in srgb, var(--teal) 16%, transparent); }
+.tbtn { display: inline-flex; align-items: center; gap: .4rem; flex-shrink: 0; font: inherit; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; border: 2px solid var(--line); background: var(--soft); color: var(--head); border-radius: .6rem; padding: .45rem .65rem; transition: all .2s; }
+.tbtn:hover:not(:disabled) { border-color: var(--teal); }
+.tbtn:disabled { opacity: .45; cursor: default; }
+.tbtn[aria-pressed="true"].contrast { background: #00ffff; border-color: #00ffff; color: #001313; box-shadow: 0 0 16px rgba(0,255,255,.35); }
+@media (max-width: 720px) { .nav-in { flex-wrap: wrap; } .nav-links { order: 3; flex-basis: 100%; } .nav-brand .txt { display: none; } .nav-in .spacer { flex: 1; } }
+
+/* ===== HERO ===== */
+.hero { background: var(--hero); color: #fff; padding: 3.5rem 1rem 4rem; text-align: center; }
+.hero:focus { outline: none; }
+.hero-logo { margin: 0 auto; display: grid; place-items: center; width: 7rem; height: 7rem; border-radius: 1.5rem; background: var(--surface); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+.hero .eyebrow { margin: 1.5rem 0 0; font-size: .85rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: #5fe0ee; }
+.hero h1 { margin: .5rem 0 0; font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; line-height: 1.15; }
+.hero .q { margin: .75rem 0 0; font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 600; color: rgba(255,255,255,.92); }
+.hero .desc { max-width: 36rem; margin: 1rem auto 0; font-size: .95rem; color: rgba(255,255,255,.8); }
+.tiles { display: grid; gap: .75rem; max-width: 64rem; margin: 3rem auto 0; text-align: left; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.tile { display: block; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.1); border-radius: 1rem; padding: 1rem; color: #fff; text-decoration: none; backdrop-filter: blur(4px); transition: background .2s, transform .2s; }
+.tile:hover { background: rgba(255,255,255,.2); transform: translateY(-2px); }
+.tile .ico { color: #5fe0ee; }
+.tile h2 { margin: .4rem 0 0; font-size: 1rem; font-weight: 700; }
+.tile p { margin: .25rem 0 0; font-size: .78rem; color: rgba(255,255,255,.78); }
+
+/* ===== INTRO ===== */
+#intro { position: fixed; inset: 0; z-index: 9999; background: var(--bg); overflow-y: auto; padding: 1.75rem 1rem 2.25rem; transition: opacity .6s ease, visibility .6s ease; }
+#intro.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-container { max-width: 46rem; margin: 0 auto; text-align: center; }
+.intro-logo { width: 60px; height: 75px; display: block; margin: 0 auto .5rem; animation: float 3s ease-in-out infinite; }
+.intro-title { font-size: 1.75rem; font-weight: 800; color: var(--head); margin: 0 0 .15rem; letter-spacing: -.02em; }
+.intro-subtitle { font-size: .88rem; color: var(--teal); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 1rem; }
+.intro-body { font-size: .85rem; line-height: 1.5; text-align: left; background: color-mix(in srgb, var(--line) 25%, transparent); border: 1px solid var(--line); border-radius: .85rem; padding: 1rem 1.2rem; margin-bottom: 1.1rem; }
+.intro-body h2 { font-size: .95rem; color: var(--head); margin: .9rem 0 .4rem; font-weight: 800; }
+.intro-body strong { color: var(--head); }
+.intro-challenges { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; margin: .5rem 0 .8rem; }
+.intro-card { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; padding: .65rem .8rem; }
+.intro-card strong { display: flex; align-items: center; gap: .4rem; font-size: .84rem; margin-bottom: .2rem; }
+.intro-card span { font-size: .77rem; color: var(--muted); display: block; line-height: 1.35; }
+.intro-note { font-size: .8rem; color: var(--head); background: color-mix(in srgb, var(--teal) 12%, transparent); border-left: 3px solid var(--teal); padding: .5rem .8rem; border-radius: 0 .5rem .5rem 0; margin: .7rem 0; }
+.intro-cta { text-align: center; margin-top: .7rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.intro-cta strong { display: block; font-size: .88rem; margin-bottom: .25rem; }
+@media (max-width: 620px) { .intro-challenges { grid-template-columns: 1fr; } .dash { grid-template-columns: 1fr; } .btn-enter { width: 100%; } }
+
+/* ===== CTA / FOOTER ===== */
+.cta { text-align: center; background: var(--hero); color: #fff; border-radius: 1.25rem; padding: 2.25rem 1.25rem; }
+.cta h2 { margin: .6rem 0 0; font-size: 1.5rem; font-weight: 800; }
+.cta p { max-width: 32rem; margin: .6rem auto 1.4rem; font-size: .92rem; color: rgba(255,255,255,.85); }
+.cta .ico-xl { color: #5fe0ee; }
+.footer { background: var(--footer); color: rgba(255,255,255,.78); padding: 2rem 1rem; text-align: center; font-size: .78rem; border-top: 1px solid var(--line); }
+.footer p { margin: 0 0 .4rem; }
+.footer strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ================= SPRITE DE ÍCONES (desenhados em SVG) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="logo" viewBox="20 10 160 200">
+      <rect x="40" y="90" width="120" height="110" rx="28" style="fill:var(--surface);stroke:var(--head)" stroke-width="10"/>
+      <path d="M60 100V62a40 40 0 0 1 80 0v38" fill="none" style="stroke:var(--teal)" stroke-width="10"/>
+      <path d="M60 100C60 128 140 128 140 160M140 100C140 128 60 128 60 160" fill="none" style="stroke:var(--teal)" stroke-width="9"/>
+      <circle cx="100" cy="152" r="11" style="fill:var(--head)"/>
+      <path d="M94 156h12l4 28H90z" style="fill:var(--head)"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.6"/><path d="M12 5.6V15a4.5 4.5 0 0 1-9 0v-2M.8 14.6 3 12.4l2.2 2.2"/><path d="M16 9h6M16 13h6M16 17h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 5 5 9-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18v.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 19C6 19 2 12 2 12a18 18 0 0 1 5-5.9M9.9 5.2A9 9 0 0 1 12 5c6 0 10 7 10 7a18 18 0 0 1-2.2 3.2M14.1 14.1a3 3 0 0 1-4.2-4.2M2 2l20 20"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 10 18.7l1-1"/></symbol>
+    <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M14 10h4M14 14h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.5 4 6"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 12h6M9 16h4"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= TELA DE INTRODUÇÃO ================= -->
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-heading">
+  <div class="intro-container">
+    <svg class="intro-logo" role="img" aria-label="Logo Secure Digital"><use href="#logo"/></svg>
+    <h2 id="intro-heading" class="intro-title">Hacker do Bem</h2>
+    <div class="intro-subtitle">Aprenda a proteger seus dados!</div>
+
+    <div class="intro-body">
+      <p><strong>Sua segurança digital começa com uma escolha: proteger-se!</strong></p>
+      <p>Você já parou para pensar em quantas informações pessoais compartilha na internet todos os dias? Senhas, fotos, mensagens e dados pessoais fazem parte da nossa vida digital. Mas será que estamos realmente protegidos?</p>
+      <p>Em um mundo cada vez mais conectado, saber utilizar a tecnologia também significa conhecer seus riscos e aprender a se proteger contra golpes, fraudes e ameaças virtuais.</p>
+      <p>Pensando nisso, nasceu o projeto <strong>Hacker do Bem – Aprenda a Proteger seus Dados!</strong>, uma iniciativa educativa que transforma o conhecimento sobre segurança digital em experiências práticas, interativas e divertidas.</p>
+      <p>Aqui, você será convidado a entrar em um verdadeiro laboratório de segurança digital, onde poderá testar seus conhecimentos, analisar situações suspeitas, descobrir como criar senhas mais seguras e aprender a proteger suas informações pessoais.</p>
+
+      <h2>Prepare-se para colocar seus conhecimentos à prova!</h2>
+      <p>No nosso laboratório, você encontrará três grandes desafios:</p>
+      <div class="intro-challenges">
+        <div class="intro-card">
+          <strong><svg class="ico"><use href="#i-key"/></svg> Teste de Senhas</strong>
+          <span>Descubra o que torna uma senha forte ou fraca, conheça exemplos e aprenda por que é importante utilizar senhas diferentes em cada serviço.</span>
+        </div>
+        <div class="intro-card">
+          <strong><svg class="ico"><use href="#i-hook"/></svg> Identifique o Golpe!</strong>
+          <span>Analise mensagens fictícias, investigue links suspeitos e aprenda a reconhecer tentativas de golpes virtuais e phishing.</span>
+        </div>
+        <div class="intro-card">
+          <strong><svg class="ico"><use href="#i-shield"/></svg> Proteja seus Dados</strong>
+          <span>Conheça boas práticas para preservar sua privacidade, proteger informações pessoais e utilizar a internet com mais segurança.</span>
+        </div>
+      </div>
+
+      <h2>Nossa missão: formar cidadãos digitais conscientes!</h2>
+      <p>Mais do que conhecer ferramentas e tecnologias, queremos mostrar que a segurança na internet depende das nossas atitudes. Pensar antes de clicar, desconfiar de mensagens suspeitas, criar senhas seguras e proteger informações pessoais são hábitos fundamentais para uma vida digital mais tranquila.</p>
+      <div class="intro-note"><strong>Importante:</strong> todas as demonstrações utilizam exclusivamente senhas fictícias. Nenhuma senha real ou informação pessoal dos visitantes será coletada ou armazenada.</div>
+
+      <div class="intro-cta">
+        <strong>Pense antes de clicar. Proteja antes de compartilhar. Segurança digital é responsabilidade de todos!</strong>
+        <p style="margin:0">Você está protegido na internet? Entre no Laboratório Hacker do Bem, participe dos desafios e descubra como se tornar um verdadeiro agente da segurança digital.</p>
+      </div>
+    </div>
+
+    <button id="enterBtn" type="button" class="btn btn-primary btn-lg btn-enter">Adentrar ao laboratório <svg class="ico"><use href="#i-right"/></svg></button>
+  </div>
+</div>
+
+<!-- ================= APLICAÇÃO (página única) ================= -->
+<div id="app" inert>
+
+  <nav class="nav" aria-label="Navegação principal">
+    <div class="nav-in">
+      <a href="#topo" class="nav-brand" aria-label="Ir para o topo">
+        <svg style="height:2rem;width:1.6rem" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="txt">HACKER DO BEM<small>LABORATÓRIO</small></span>
+      </a>
+      <span class="spacer" style="flex:1;display:none"></span>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="#senhas"><svg class="ico"><use href="#i-key"/></svg> Senhas</a></li>
+        <li><a href="#golpes"><svg class="ico"><use href="#i-hook"/></svg> Golpes</a></li>
+        <li><a href="#protecao"><svg class="ico"><use href="#i-shield"/></svg> Proteção</a></li>
+        <li><a href="#quiz"><svg class="ico"><use href="#i-bulb"/></svg> Quiz</a></li>
+        <li><a href="#resultado"><svg class="ico"><use href="#i-chart"/></svg> Resultado</a></li>
+        <li><a href="#opiniao"><svg class="ico"><use href="#i-clipboard"/></svg> Opinião</a></li>
+      </ul>
+      <button id="btnDark" type="button" class="tbtn" aria-pressed="false" title="Alternar modo escuro">
+        <span id="darkIcon"></span><span id="darkLabel" class="hidden sm:inline">Escuro</span>
+      </button>
+      <button id="btnContrast" type="button" class="tbtn contrast" aria-pressed="false" title="Ativar ou desativar o tema de alto contraste">
+        <svg class="ico"><use href="#i-contrast"/></svg><span class="hidden sm:inline">Alto contraste <span id="contrastState">OFF</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <header id="topo" class="hero" tabindex="-1">
+    <div style="max-width:48rem;margin:0 auto">
+      <div class="hero-logo"><svg style="height:5rem;width:4rem" role="img" aria-label="Logo Secure Digital"><use href="#logo"/></svg></div>
+      <p class="eyebrow">Segurança Digital</p>
+      <h1>Laboratório Hacker do Bem</h1>
+      <p class="q">Você está protegido na internet?</p>
+      <p class="desc">Aprenda como os golpistas agem para se defender melhor: teste senhas, desafie-se em simulações de golpes, responda ao quiz e monte o seu escudo de proteção. Tudo com dados fictícios, e nada é salvo.</p>
+      <a href="#senhas" class="btn btn-teal btn-lg" style="margin-top:1.75rem">Começar o laboratório <svg class="ico"><use href="#i-down"/></svg></a>
+    </div>
+    <div class="tiles">
+      <a href="#senhas" class="tile"><svg class="ico ico-lg"><use href="#i-key"/></svg><h2>Testador de senhas</h2><p>Veja a força e o tempo para quebrar uma senha.</p></a>
+      <a href="#golpes" class="tile"><svg class="ico ico-lg"><use href="#i-hook"/></svg><h2>Simulador de golpes</h2><p>Treine o olhar contra mensagens e links falsos.</p></a>
+      <a href="#protecao" class="tile"><svg class="ico ico-lg"><use href="#i-shield"/></svg><h2>Painel de proteção</h2><p>Orientações práticas para proteger seus dados.</p></a>
+      <a href="#quiz" class="tile"><svg class="ico ico-lg"><use href="#i-bulb"/></svg><h2>Quiz de segurança</h2><p>12 perguntas para testar seu conhecimento.</p></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =============== ATIVIDADE 1: SENHAS =============== -->
+    <section id="senhas" class="wrap" aria-labelledby="h-senhas">
+      <div class="sec-head">
+        <span class="badge">Atividade 1</span>
+        <h2 id="h-senhas"><svg class="ico ico-lg"><use href="#i-key"/></svg> Senhas</h2>
+        <p>Aprenda o que faz uma senha ser segura, teste uma senha fictícia e gere exemplos fortes.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="t"><svg class="ico"><use href="#i-lock"/></svg> Como é uma senha segura?</h3>
+        <div class="slide" id="slide" aria-live="polite"></div>
+        <div class="slide-nav">
+          <button type="button" id="prev" class="btn"><svg class="ico"><use href="#i-left"/></svg> Anterior</button>
+          <span id="slideCount"></span>
+          <button type="button" id="next" class="btn btn-primary">Próximo <svg class="ico"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card" id="pwTester">
+        <h3 class="t"><svg class="ico"><use href="#i-shield"/></svg> Testador de senhas</h3>
+        <label for="pwInput" class="lbl">Digite uma senha fictícia para testar (não use suas senhas reais):</label>
+        <div class="input-row">
+          <input id="pwInput" class="input mono" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ex.: MinhaSenha@2026" aria-describedby="pwHelp">
+          <button type="button" id="pwToggle" class="btn" aria-label="Mostrar senha" title="Mostrar ou ocultar senha"></button>
+        </div>
+        <p id="pwHelp" class="small" style="margin-top:.4rem">Nenhuma informação digitada sai do seu navegador.</p>
+
+        <div id="pwOut" hidden aria-live="polite" class="pop" style="margin-top:1rem">
+          <div class="level">
+            <span class="small" style="font-weight:600">Nível de segurança</span>
+            <span class="v" id="pwLevel"></span>
+          </div>
+          <div class="small" style="margin-top:.15rem">Tempo estimado para quebrar: <strong id="pwTime" style="color:var(--head)"></strong></div>
+          <div class="sbar" id="pwBar"><span></span><span></span><span></span><span></span><span></span></div>
+          <ul class="crit" id="pwCrit"></ul>
+          <div class="box" id="pwMsg"></div>
+          <!-- Verificação Have I Been Pwned – Pwned Passwords (k-anonimato) -->
+          <div id="hibpBox" class="box" style="margin-top:.9rem">
+            <h3><svg class="ico"><use href="#i-db"/></svg> Verificação de vazamento – Have I Been Pwned</h3>
+            <p class="small" style="margin-bottom:.5rem">Consulte gratuitamente se esta senha fictícia já apareceu em vazamentos reais. Usamos o modelo <strong>k-anonimato</strong>: sua senha nunca sai do navegador em texto — apenas os 5 primeiros caracteres do hash SHA-1 são enviados. Fonte oficial: <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer" style="color:var(--head);text-decoration:underline">haveibeenpwned.com/Passwords</a>.</p>
+            <button type="button" id="hibpBtn" class="btn btn-primary" style="font-size:.78rem;padding:.5rem .85rem"><svg class="ico"><use href="#i-db"/></svg> Verificar vazamento com Have I Been Pwned</button>
+            <div id="hibpResult" class="small" style="margin-top:.6rem;color:var(--muted)">Clique em verificar para consultar. Nenhum dado é salvo.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Exemplo prático</span>
+        <h3 class="t" style="margin-top:.5rem"><svg class="ico"><use href="#i-dice"/></svg> Gerador de senhas fortes</h3>
+        <p class="hint">Veja como é a estrutura de uma senha difícil de adivinhar ou de quebrar por força bruta.</p>
+        <div style="margin-top:.75rem">
+          <div class="seg" role="group" aria-label="Tipo de senha">
+            <button type="button" id="gModeRandom" aria-pressed="true">Aleatória</button>
+            <button type="button" id="gModePhrase" aria-pressed="false">Frase-senha</button>
+          </div>
+        </div>
+        <div class="gen-out">
+          <code id="genOut" class="mono" aria-live="polite"></code>
+          <div style="display:flex;gap:.5rem;flex-shrink:0">
+            <button type="button" id="genNew" class="btn"><svg class="ico"><use href="#i-refresh"/></svg> Gerar nova</button>
+            <button type="button" id="genCopy" class="btn btn-teal"><svg class="ico"><use href="#i-copy"/></svg> Copiar</button>
+          </div>
+        </div>
+
+        <div id="genRandomOpts" style="margin-top:1.1rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:700;margin-bottom:.4rem">
+            <label for="gLen">Tamanho da senha</label><span class="tag" id="gLenVal">16 caracteres</span>
+          </div>
+          <input type="range" id="gLen" min="8" max="32" value="16">
+          <div style="display:flex;justify-content:space-between" class="small"><span>8 (mínimo)</span><span>16 (recomendado)</span><span>32 (máximo)</span></div>
+          <div class="opt-grid">
+            <label class="opt"><input type="checkbox" id="gUpper" checked> Maiúsculas (A-Z)</label>
+            <label class="opt"><input type="checkbox" id="gLower" checked> Minúsculas (a-z)</label>
+            <label class="opt"><input type="checkbox" id="gNum" checked> Números (0-9)</label>
+            <label class="opt"><input type="checkbox" id="gSym" checked> Símbolos (!@#$)</label>
+            <label class="opt"><input type="checkbox" id="gAmb"> Evitar ambíguos (0/O, 1/l)</label>
+          </div>
+        </div>
+        <div id="genPhraseOpts" hidden style="margin-top:1.1rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:700;margin-bottom:.4rem">
+            <label for="gWords">Quantidade de palavras</label><span class="tag" id="gWordsVal">4 palavras + número e símbolo</span>
+          </div>
+          <input type="range" id="gWords" min="3" max="6" value="4">
+          <p class="small" style="margin-top:.6rem"><strong>Dica:</strong> frases-senha combinam palavras aleatórias longas. São muito mais fáceis de memorizar e extremamente difíceis de quebrar.</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:1.1rem;padding-top:.9rem" class="small">
+          <span><svg class="ico"><use href="#i-lock"/></svg> Gerada localmente via <code class="mono" style="color:var(--head)">crypto.getRandomValues</code>. Nada é salvo.</span>
+          <button type="button" id="genUse" class="btn" style="padding:.4rem .8rem;font-size:.75rem">Testar esta senha no testador <svg class="ico"><use href="#i-up"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="t"><svg class="ico"><use href="#i-clipboard"/></svg> Exemplos de senhas fracas e fortes</h3>
+        <p class="hint">Clique em “Testar” para enviar o exemplo ao testador acima.</p>
+        <div id="examples"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="t"><svg class="ico"><use href="#i-users"/></svg> Por que usar senhas diferentes?</h3>
+        <p class="hint">Quando um site vaza dados, criminosos testam o mesmo e-mail e senha em outros serviços. Veja a diferença:</p>
+        <div class="radios">
+          <label><input type="radio" name="modo" value="same" checked> Mesma senha em tudo</label>
+          <label><input type="radio" name="modo" value="diff"> Uma senha diferente para cada serviço</label>
+        </div>
+        <div id="svcList"></div>
+        <button type="button" id="leakBtn" class="btn btn-primary" style="margin-top:.5rem"><svg class="ico"><use href="#i-alert"/></svg> Simular vazamento na Loja online</button>
+        <div class="box" id="leakMsg" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =============== ATIVIDADE 2: GOLPES =============== -->
+    <section id="golpes" class="wrap" aria-labelledby="h-golpes" style="padding-top:1rem">
+      <div class="sec-head">
+        <span class="badge">Atividade 2</span>
+        <h2 id="h-golpes"><svg class="ico ico-lg"><use href="#i-hook"/></svg> Golpes e phishing</h2>
+        <p>Todas as mensagens são fictícias e os links não funcionam. Decida se cada uma é golpe ou legítima.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="t"><svg class="ico"><use href="#i-flag"/></svg> Identifique o golpe!</h3>
+        <div id="scamBox" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="t"><svg class="ico"><use href="#i-globe"/></svg> Simulação de phishing: encontre os sinais</h3>
+        <p class="hint">Esta é uma página falsa de banco. Clique nos trechos que você acha suspeitos. Há 4 sinais de golpe e 1 item normal.</p>
+        <div class="browser">
+          <div class="urlbar"><svg class="ico" style="color:var(--bad)"><use href="#i-lock"/></svg><button type="button" class="hot" data-i="0">https://bancoexemplo.seguranca-acesso.example/entrar</button></div>
+          <div class="page">
+            <p><button type="button" class="hot" data-i="1"><strong>ATENÇÃO! Sua conta será encerrada em 1 hora!</strong></button></p>
+            <p><button type="button" class="hot" data-i="2">Atualise seus dados para continuar usando o serviso.</button></p>
+            <div class="fld">CPF (campo fictício)</div>
+            <div class="fld">Senha do cartão (campo fictício)</div>
+            <div class="fld">Código recebido por SMS (campo fictício)</div>
+            <p style="margin-top:.5rem"><button type="button" class="hot" data-i="3">Informe a senha do cartão e o código recebido por SMS para confirmar.</button></p>
+            <p class="small" style="margin-top:.7rem"><button type="button" class="hot" data-i="4">Central de ajuda · Política de privacidade</button></p>
+          </div>
+        </div>
+        <p class="small" id="pProg" aria-live="polite" style="font-weight:700">Sinais de golpe encontrados: 0 de 4</p>
+        <ul id="pList" class="bul" style="font-size:.88rem;margin-top:.5rem"></ul>
+        <button type="button" id="resetPhishing" class="btn" style="margin-top:.75rem"><svg class="ico"><use href="#i-refresh"/></svg> Reiniciar simulação</button>
+      </div>
+
+      <div class="card">
+        <h3 class="t"><svg class="ico"><use href="#i-alert"/></svg> Como identificar golpes online</h3>
+        <div class="box" style="margin:.5rem 0 0">
+          <ul class="bul">
+            <li><strong>Urgência ou ameaça:</strong> “última chance”, “conta bloqueada”, “prazo de 1 hora”.</li>
+            <li><strong>Link estranho:</strong> o domínio verdadeiro é o trecho antes da primeira “/”, no final do endereço. Em <em>banco.seguranca.example/entrar</em>, o site é <em>seguranca.example</em>, e não “banco”.</li>
+            <li><strong>Pedido de dados sensíveis:</strong> senhas, códigos de verificação ou dados completos do cartão.</li>
+            <li><strong>Promessas boas demais:</strong> prêmios que você não pediu, dinheiro fácil.</li>
+            <li><strong>Pedido de dinheiro ou Pix</strong> por alguém com “número novo”.</li>
+            <li><strong>Erros de português</strong>, remetente desconhecido ou endereço de e-mail diferente do oficial.</li>
+            <li><strong>O que fazer:</strong> não clique, não responda, confirme por um canal oficial (app ou site digitado por você) e denuncie ou apague.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== ATIVIDADE 3: PROTEÇÃO =============== -->
+    <section id="protecao" class="wrap" aria-labelledby="h-protecao" style="padding-top:1rem">
+      <div class="sec-head">
+        <span class="badge">Atividade 3</span>
+        <h2 id="h-protecao"><svg class="ico ico-lg"><use href="#i-shield"/></svg> Painel de proteção de dados</h2>
+        <p>Leia as orientações e marque o que você já faz. A marcação não é salva (privacidade total).</p>
+      </div>
+      <div class="card">
+        <div class="box" style="margin-top:0">
+          <h3>Seu nível de proteção: <span id="dText">0 de 12 práticas</span></h3>
+          <div class="meter"><div id="dMeter"></div></div>
+          <p id="dMsg" class="small" aria-live="polite"></p>
+        </div>
+        <div class="dash" id="dash"></div>
+      </div>
+    </section>
+
+    <!-- =============== ATIVIDADE 4: QUIZ =============== -->
+    <section id="quiz" class="wrap" aria-labelledby="h-quiz" style="padding-top:1rem">
+      <div class="sec-head">
+        <span class="badge">Atividade 4</span>
+        <h2 id="h-quiz"><svg class="ico ico-lg"><use href="#i-bulb"/></svg> Quiz de segurança digital</h2>
+        <p>12 perguntas rápidas, com explicação a cada resposta.</p>
+      </div>
+      <div class="card">
+        <div class="meter" style="height:6px"><div id="quizBar"></div></div>
+        <div class="topline"><span id="qProg" aria-live="polite"></span><span id="qHits"></span></div>
+        <div id="quizBox" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =============== RESULTADO =============== -->
+    <section id="resultado" class="wrap" aria-labelledby="h-res" style="padding-top:1rem">
+      <div class="sec-head">
+        <span class="badge">Seu resultado</span>
+        <h2 id="h-res"><svg class="ico ico-lg"><use href="#i-chart"/></svg> Você está protegido na internet?</h2>
+        <p>Seu desempenho nas atividades deste laboratório (somente nesta visita; nada é guardado).</p>
+      </div>
+      <div class="card" id="resultCard" aria-live="polite"></div>
+    </section>
+
+    <!-- =============== OPINIÃO (FORMULÁRIO) =============== -->
+    <section id="opiniao" class="wrap" aria-labelledby="h-op" style="padding-top:1rem">
+      <div class="cta">
+        <svg class="ico ico-xl"><use href="#i-clipboard"/></svg>
+        <h2 id="h-op">Sua opinião é muito importante!</h2>
+        <p>Você concluiu o Laboratório Hacker do Bem? Conte para nós o que achou da experiência e ajude a melhorar este projeto educativo.</p>
+        <a class="btn btn-teal btn-lg" href="https://forms.gle/9VchRrkdQrdeCdXZA" target="_blank" rel="noopener noreferrer">
+          Leia o QR Code com a câmera do celular e responda ao formulário <svg class="ico"><use href="#i-send"/></svg>
+          <img src="public/images/seguranca-digital.svg" alt="QR Code para acessar o formulário" class="w-56 h-56 sm:w-64 sm:h-64 object-contain" />
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div style="max-width:42rem;margin:0 auto">
+      <p><strong>© Laboratório Hacker do Bem · Secure Digital</strong></p>
+      <p>Projeto educativo. Todas as mensagens, links, páginas e senhas exibidos são fictícios. Este site não usa cookies nem armazenamento local, e nenhuma informação é salva ou enviada.</p>
+      <p>As estimativas são apenas ilustrativas; nenhuma ferramenta garante segurança absoluta.</p>
+    </div>
+  </footer>
+</div>
+
+<noscript><p style="padding:2rem;text-align:center">Ative o JavaScript para usar o Laboratório Hacker do Bem.</p></noscript>
+
+<script>
+(function () {
+'use strict';
+
+/* ================= UTILITÁRIOS ================= */
+const $ = id => document.getElementById(id);
+const ic = (n, c) => '<svg class="ico ' + (c || '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+/* Estado geral usado no painel de resultado (nada é salvo) */
+const S = { pw: null, scam: null, protect: 0, protectDone: 0, protectTotal: 12, quiz: null };
+
+/* ================= TEMAS ================= */
+const root = document.documentElement;
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+let dark = mq.matches, contrast = false;
+function applyTheme() {
+  root.setAttribute('data-theme', contrast ? 'contrast' : (dark ? 'dark' : 'light'));
+  $('btnContrast').setAttribute('aria-pressed', String(contrast));
+  $('contrastState').textContent = contrast ? 'ON' : 'OFF';
+  $('btnDark').setAttribute('aria-pressed', String(dark));
+  $('btnDark').disabled = contrast;
+  $('darkIcon').innerHTML = dark ? ic('sun') : ic('moon');
+  $('darkLabel').textContent = dark ? 'Claro' : 'Escuro';
+}
+$('btnDark').addEventListener('click', () => { dark = !dark; applyTheme(); });
+$('btnContrast').addEventListener('click', () => { contrast = !contrast; applyTheme(); });
+if (mq.addEventListener) mq.addEventListener('change', e => { dark = e.matches; applyTheme(); });
+applyTheme();
+
+/* ================= TELA DE INTRODUÇÃO ================= */
+const intro = $('intro'), app = $('app');
+document.body.style.overflow = 'hidden';
+$('enterBtn').focus();
+$('enterBtn').addEventListener('click', () => {
+  intro.classList.add('fade-out');
+  setTimeout(() => {
+    intro.hidden = true;
+    app.inert = false;
+    app.removeAttribute('inert');
+    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
+    $('topo').focus({ preventScroll: true });
+  }, 600);
+});
+
+/* =========================================================
+   ATIVIDADE 1 – SENHAS
+========================================================= */
+const slides = [
+  { t: '1. Tamanho', p: 'O tamanho é o fator que mais pesa. Cada caractere extra multiplica o trabalho de quem tenta descobrir a senha.', l: ['Mínimo de 12 caracteres.', 'O ideal é 16 ou mais.'] },
+  { t: '2. Variedade', p: 'Misturar tipos de caracteres aumenta as combinações possíveis.', l: ['Letras maiúsculas e minúsculas.', 'Números.', 'Símbolos, como ! ? # % &.'] },
+  { t: '3. Imprevisibilidade', p: 'Criminosos testam primeiro o que é comum. Evite o que for fácil de adivinhar.', l: ['Nomes, apelidos, times e datas de nascimento.', 'Sequências como 123456 ou abcd.', 'Padrões de teclado como qwerty.', 'Trocas óbvias, como “a” por “@”.'] },
+  { t: '4. Unicidade', p: 'Use uma senha diferente para cada serviço. Se uma vazar, as outras contas continuam seguras.', l: ['Nunca reutilize a senha do e-mail.', 'Guarde as senhas em um gerenciador.'] },
+  { t: '5. Fácil de lembrar, difícil de adivinhar', p: 'Uma frase-senha com palavras aleatórias é longa, forte e simples de memorizar.', l: ['Exemplo: cavalo-bateria-grampo-nuvem-81', 'Ative a verificação em duas etapas sempre que possível.'] }
+];
+let si = 0;
+function showSlide() {
+  const s = slides[si];
+  $('slide').innerHTML = '<h4>' + esc(s.t) + '</h4><p>' + esc(s.p) + '</p><ul class="bul">' + s.l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  $('slideCount').textContent = (si + 1) + ' / ' + slides.length;
+  $('prev').disabled = si === 0;
+  $('next').disabled = si === slides.length - 1;
+}
+$('prev').addEventListener('click', () => { if (si > 0) { si--; showSlide(); } });
+$('next').addEventListener('click', () => { if (si < slides.length - 1) { si++; showSlide(); } });
+showSlide();
+
+/* ---------- Avaliação de senha ---------- */
+const commonPw = new Set(['123456', '1234567', '12345678', '123456789', '1234567890', '12345', '111111', '000000', '123123', '654321',
+  'abc123', 'password', 'senha', 'senha123', 'qwerty', 'qwerty123', '1q2w3e4r', 'admin', 'admin123', 'brasil', 'brasil123', 'iloveyou',
+  'teamo', 'amor', 'minhasenha', 'letmein', 'welcome', 'monkey', 'dragon', 'flamengo', 'corinthians', 'palmeiras']);
+const commonWords = ['senha', 'password', 'admin', 'brasil', 'amor', 'flamengo', 'corinthians', 'palmeiras', 'vasco', 'gremio', 'saopaulo',
+  'santos', 'cruzeiro', 'botafogo', 'qwerty', 'iloveyou', 'teamo', 'minhasenha', 'deus', 'jesus', 'familia', 'princesa', 'gabriel', 'maria',
+  'felipe', 'lucas', 'pedro', 'joao', 'login', 'welcome', 'letmein', 'dragon', 'monkey', 'futebol'];
+const kbRows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890'];
+const leet = { '@': 'a', '4': 'a', '3': 'e', '1': 'i', '!': 'i', '0': 'o', '$': 's', '5': 's', '7': 't' };
+const normalize = s => s.toLowerCase().split('').map(c => leet[c] || c).join('');
+
+function hasSeq(s) {
+  for (const step of [1, -1]) {
+    let run = 1;
+    for (let i = 1; i < s.length; i++) {
+      run = (s.charCodeAt(i) - s.charCodeAt(i - 1) === step) ? run + 1 : 1;
+      if (run >= 3) return true;
+    }
+  }
+  return false;
+}
+function hasKb(s) {
+  for (const row of kbRows) {
+    for (const r of [row, row.split('').reverse().join('')]) {
+      for (let i = 0; i + 4 <= r.length; i++) if (s.includes(r.slice(i, i + 4))) return true;
+    }
+  }
+  return false;
+}
+
+const levels = [
+  { name: 'Muito fraca', time: 'Menos de 1 segundo', msg: 'Seria descoberta quase instantaneamente. Não use uma senha assim.' },
+  { name: 'Fraca', time: 'Alguns minutos', msg: 'Fácil de adivinhar ou de quebrar. Aumente o tamanho e evite padrões previsíveis.' },
+  { name: 'Razoável', time: 'Alguns dias', msg: 'Está no caminho, mas ainda pode melhorar. Aumente o tamanho e evite palavras comuns.' },
+  { name: 'Forte', time: 'Vários anos', msg: 'Boa senha. Para ficar excelente, use mais caracteres e mantenha-a única para cada serviço.' },
+  { name: 'Muito forte', time: 'Séculos', msg: 'Excelente! Longa, variada e imprevisível. Lembre-se de usá-la em apenas um serviço.' }
+];
+
+function evaluate(p) {
+  const n = Array.from(p).length;
+  const lower = p.toLowerCase(), norm = normalize(p);
+  const hasLow = /[a-zà-ÿ]/.test(p), hasUp = /[A-ZÀ-Þ]/.test(p);
+  const hasDig = /\d/.test(p), hasSym = /[^A-Za-z0-9À-ÿ]/.test(p);
+  const word = commonWords.some(w => norm.includes(w));
+  const isCommon = commonPw.has(lower) || commonPw.has(norm);
+  const seq = hasSeq(lower), kb = hasKb(lower), rep = /(.)\1\1/.test(p), year = /(19|20)\d{2}/.test(p);
+  const patterns = [word, seq, kb, rep, year].filter(Boolean).length;
+  const classes = (hasLow ? 1 : 0) + (hasUp ? 1 : 0) + (hasDig ? 1 : 0) + (hasSym ? 1 : 0);
+
+  let score = Math.min(n, 20) / 20 * 50 + classes * 7.5 + Math.max(0, 20 - 10 * patterns);
+  if (n < 8) score = Math.min(score, 30);
+  if (word) score = Math.min(score, 40);
+  if (isCommon) score = Math.min(score, 10);
+
+  const idx = score < 25 ? 0 : score < 45 ? 1 : score < 65 ? 2 : score < 85 ? 3 : 4;
+  const crit = [
+    ['12 caracteres ou mais', n >= 12],
+    ['Letras maiúsculas e minúsculas', hasLow && hasUp],
+    ['Pelo menos um número', hasDig],
+    ['Pelo menos um símbolo', hasSym],
+    ['Sem sequências, repetições, datas ou padrões de teclado', !(seq || kb || rep || year)],
+    ['Sem palavras comuns nem senhas conhecidas', !(word || isCommon)]
+  ];
+  return { idx, crit };
+}
+
+const pwInput = $('pwInput');
+function setShow(show) {
+  pwInput.type = show ? 'text' : 'password';
+  $('pwToggle').innerHTML = show ? ic('eyeoff') : ic('eye');
+  $('pwToggle').setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+}
+setShow(false);
+$('pwToggle').addEventListener('click', () => setShow(pwInput.type === 'password'));
+
+function renderPw() {
+  const p = pwInput.value;
+  if (!p) { $('pwOut').hidden = true; S.pw = null; renderResult(); return; }
+  const r = evaluate(p), lv = levels[r.idx], col = 'var(--lv' + r.idx + ')';
+  $('pwOut').hidden = false;
+  $('pwLevel').textContent = lv.name;
+  $('pwLevel').style.color = col;
+  $('pwTime').textContent = lv.time;
+  Array.from($('pwBar').children).forEach((s, i) => { s.style.background = i <= r.idx ? col : ''; });
+  $('pwCrit').innerHTML = r.crit.map(([t, ok]) => '<li class="' + (ok ? 'y' : 'n') + '">' + ic(ok ? 'check' : 'x') + '<span>' + esc(t) + '</span></li>').join('');
+  $('pwMsg').className = 'box ' + (r.idx <= 1 ? 'bad' : r.idx === 2 ? 'warn' : 'ok');
+  $('pwMsg').textContent = lv.msg;
+  S.pw = r.idx;
+  renderResult();
+  // Reseta o status do Have I Been Pwned ao digitar nova senha
+  if ($('hibpBox')) {
+    $('hibpBox').className = 'box';
+    $('hibpResult').innerHTML = 'Clique em verificar para consultar. Nenhum dado é salvo.';
+    $('hibpBtn').disabled = false;
+    $('hibpBtn').innerHTML = ic('db') + ' Verificar vazamento com Have I Been Pwned';
+  }
+}
+pwInput.addEventListener('input', renderPw);
+
+/* ---------- Have I Been Pwned – Pwned Passwords (k-anonimato) ---------- */
+async function sha1Hex(str){
+  const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+async function checkHibp(){
+  const p = pwInput.value;
+  if(!p){ $('hibpResult').textContent = 'Digite uma senha fictícia acima antes de verificar.'; return; }
+  const btn = $('hibpBtn');
+  btn.disabled = true;
+  btn.innerHTML = ic('refresh') + ' Verificando...';
+  $('hibpResult').innerHTML = '<span class="small">Consultando <strong>Have I Been Pwned – Pwned Passwords</strong> via k-anonimato… Apenas os 5 primeiros caracteres do hash SHA-1 são enviados, nunca a senha.</span>';
+  $('hibpBox').className = 'box';
+  try{
+    const hash = await sha1Hex(p);
+    const prefix = hash.slice(0,5), suffix = hash.slice(5);
+    const resp = await fetch('https://api.pwnedpasswords.com/range/' + prefix, { headers: { 'Add-Padding': 'true' } });
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    const text = await resp.text();
+    let count = 0;
+    for(const line of text.split('\n')){
+      const parts = line.trim().split(':');
+      if(parts[0] && parts[0].toUpperCase() === suffix){ count = parseInt((parts[1]||'').replace(/\D/g,''),10)||0; break; }
+    }
+    if(count>0){
+      $('hibpBox').className = 'box bad';
+      $('hibpResult').innerHTML = '<h3>' + ic('alert') + ' Esta senha já vazou!</h3><p>Esta senha apareceu <strong>' + count.toLocaleString('pt-BR') + ' vez(es)</strong> em vazamentos reais indexados pelo <strong>Have I Been Pwned</strong>. Troque imediatamente e nunca a reutilize.</p><p class="small" style="margin-top:.4rem">Fonte: <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer" style="color:var(--head);text-decoration:underline">haveibeenpwned.com/Passwords</a> — consulta por k-anonimato, sem envio da senha.</p>';
+    } else {
+      $('hibpBox').className = 'box ok';
+      $('hibpResult').innerHTML = '<h3>' + ic('check') + ' Nenhum vazamento encontrado</h3><p>Esta senha <strong>não foi encontrada</strong> nos mais de 850 milhões de registros analisados pelo <strong>Have I Been Pwned</strong>. Isso é um bom sinal, mas não garante segurança absoluta.</p><p class="small" style="margin-top:.4rem">Fonte: <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer" style="color:var(--head);text-decoration:underline">haveibeenpwned.com/Passwords</a></p>';
+    }
+  } catch(err){
+    $('hibpBox').className = 'box warn';
+    $('hibpResult').innerHTML = '<h3>' + ic('alert') + ' Não foi possível consultar agora</h3><p class="small">Falha ao consultar o Have I Been Pwned. Verifique sua conexão ou tente novamente em instantes. Sua senha não foi enviada em texto: usamos k-anonimato (apenas prefixo do hash SHA-1).</p><p class="small" style="margin-top:.3rem">Detalhe: ' + esc(err.message) + '</p>';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = ic('db') + ' Verificar novamente com Have I Been Pwned';
+  }
+}
+if ($('hibpBtn')) $('hibpBtn').addEventListener('click', checkHibp);
+
+function sendToTester(pw) {
+  pwInput.value = pw;
+  setShow(true);
+  renderPw();
+  $('pwTester').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  pwInput.focus({ preventScroll: true });
+}
+
+/* ---------- Gerador de senhas ---------- */
+const CHARSETS = { upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower: 'abcdefghijklmnopqrstuvwxyz', numbers: '0123456789', symbols: '!@#$%&*_-+=?' };
+const AMBIG = /[0O1lI]/g;
+const WORDS = ['Abacaxi', 'Foguete', 'Girassol', 'Montanha', 'Telescopio', 'Oceano', 'Tartaruga', 'Cachoeira', 'Bussola', 'Relampago',
+  'Floresta', 'Planeta', 'Horizonte', 'Castelo', 'Cometa', 'Golfinho', 'Vulcao', 'Labirinto', 'Diamante', 'Esmeralda',
+  'Pinguim', 'Orquidea', 'Safira', 'Trovao', 'Coruja', 'Jardim', 'Nebulosa', 'Canguru', 'Piramide', 'Alvorada'];
+
+/* Aleatório criptográfico sem viés de módulo */
+function rnd(max) {
+  const lim = Math.floor(0x100000000 / max) * max;
+  const a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while (a[0] >= lim);
+  return a[0] % max;
+}
+
+let gMode = 'random', gPw = '';
+function genPassword() {
+  let pw = '';
+  if (gMode === 'phrase') {
+    const n = +$('gWords').value, chosen = [];
+    for (let i = 0; i < n; i++) chosen.push(WORDS[rnd(WORDS.length)]);
+    const syms = '!@#$%&*';
+    pw = chosen.join('-') + '-' + (rnd(90) + 10) + syms[rnd(syms.length)];
+  } else {
+    const pools = [];
+    if ($('gUpper').checked) pools.push(CHARSETS.upper);
+    if ($('gLower').checked) pools.push(CHARSETS.lower);
+    if ($('gNum').checked) pools.push(CHARSETS.numbers);
+    if ($('gSym').checked) pools.push(CHARSETS.symbols);
+    const amb = $('gAmb').checked;
+    const clean = pools.map(p => amb ? p.replace(AMBIG, '') : p).filter(p => p.length);
+    if (clean.length) {
+      const all = clean.join(''), len = +$('gLen').value, out = [];
+      clean.forEach(p => out.push(p[rnd(p.length)]));
+      while (out.length < len) out.push(all[rnd(all.length)]);
+      for (let i = out.length - 1; i > 0; i--) { const j = rnd(i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+      pw = out.join('');
+    }
+  }
+  gPw = pw;
+  const o = $('genOut');
+  o.textContent = pw;
+  o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop');
+  resetCopyBtn();
+}
+function resetCopyBtn() { $('genCopy').innerHTML = ic('copy') + ' Copiar'; }
+
+function setMode(m) {
+  gMode = m;
+  $('gModeRandom').setAttribute('aria-pressed', String(m === 'random'));
+  $('gModePhrase').setAttribute('aria-pressed', String(m === 'phrase'));
+  $('genRandomOpts').hidden = m !== 'random';
+  $('genPhraseOpts').hidden = m !== 'phrase';
+  genPassword();
+}
+$('gModeRandom').addEventListener('click', () => setMode('random'));
+$('gModePhrase').addEventListener('click', () => setMode('phrase'));
+$('genNew').addEventListener('click', genPassword);
+$('gLen').addEventListener('input', () => { $('gLenVal').textContent = $('gLen').value + ' caracteres'; genPassword(); });
+$('gWords').addEventListener('input', () => { $('gWordsVal').textContent = $('gWords').value + ' palavras + número e símbolo'; genPassword(); });
+['gUpper', 'gLower', 'gNum', 'gSym'].forEach(id => $(id).addEventListener('change', e => {
+  if (!['gUpper', 'gLower', 'gNum', 'gSym'].some(i => $(i).checked)) e.target.checked = true; /* mantém ao menos uma opção */
+  genPassword();
+}));
+$('gAmb').addEventListener('change', genPassword);
+$('genCopy').addEventListener('click', async () => {
+  if (!gPw) return;
+  let ok = false;
+  try { await navigator.clipboard.writeText(gPw); ok = true; }
+  catch (e) {
+    try {
+      const t = document.createElement('textarea');
+      t.value = gPw; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(t);
+    } catch (e2) { ok = false; }
+  }
+  $('genCopy').innerHTML = ic(ok ? 'check' : 'alert') + (ok ? ' Copiada!' : ' Copie manualmente');
+  setTimeout(resetCopyBtn, 2000);
+});
+$('genUse').addEventListener('click', () => { if (gPw) sendToTester(gPw); });
+genPassword();
+
+/* ---------- Exemplos fracos e fortes ---------- */
+const examples = [
+  { w: true, p: '123456', d: 'Sequência numérica. É uma das senhas mais usadas e vazadas do mundo.' },
+  { w: true, p: 'senha123', d: 'Palavra comum seguida de números previsíveis.' },
+  { w: true, p: 'flamengo2020', d: 'Time de futebol + ano. Está nas primeiras tentativas de qualquer ataque.' },
+  { w: true, p: 'Maria@1990', d: 'Nome + data de nascimento, com troca óbvia de símbolo.' },
+  { w: true, p: 'qwerty', d: 'Padrão de teclado, curto e muito conhecido.' },
+  { w: false, p: 'cavalo-bateria-grampo-nuvem-81', d: 'Frase-senha longa com palavras aleatórias. Forte e fácil de lembrar.' },
+  { w: false, p: '7k#Qm2!vXr9$Lp4z', d: 'Aleatória, com 16 caracteres variados. Ideal para guardar em um gerenciador.' },
+  { w: false, p: 'tijolo.violao.Orquidea.47!', d: 'Palavras sem relação entre si, com maiúscula, número e símbolos.' }
+];
+const exBox = $('examples');
+[['weak', 'Senhas fracas', 'x'], ['strong', 'Senhas fortes', 'check']].forEach(([k, title, icn]) => {
+  exBox.appendChild(el('div', 'grp ' + k, ic(icn) + ' ' + title));
+  examples.filter(e => e.w === (k === 'weak')).forEach(e => {
+    const row = el('div', 'ex ' + k);
+    row.appendChild(el('div', null, '<code class="mono">' + esc(e.p) + '</code><small>' + esc(e.d) + '</small>'));
+    const b = el('button', 'btn', 'Testar ' + ic('up')); b.type = 'button';
+    b.addEventListener('click', () => sendToTester(e.p));
+    row.appendChild(b);
+    exBox.appendChild(row);
+  });
+});
+
+/* ---------- Senhas diferentes: simulação de vazamento ---------- */
+const services = [['E-mail pessoal', 'mail'], ['Rede social', 'users'], ['Banco', 'bank'], ['Loja online', 'cart'], ['Streaming de vídeo', 'play']];
+const svcList = $('svcList'), leakMsg = $('leakMsg');
+const mode = () => document.querySelector('input[name=modo]:checked').value;
+function renderSvc(state) {
+  svcList.innerHTML = '';
+  services.forEach(([s, icn]) => {
+    let chip;
+    if (!state) chip = '<span class="chip">' + ic('lock') + ' Protegido</span>';
+    else if (s === 'Loja online') chip = '<span class="chip bad">' + ic('alert') + ' Vazou</span>';
+    else if (state === 'same') chip = '<span class="chip bad">' + ic('x') + ' Comprometido</span>';
+    else chip = '<span class="chip ok">' + ic('check') + ' Seguro</span>';
+    svcList.appendChild(el('div', 'svc', '<span class="n">' + ic(icn) + esc(s) + '</span>' + chip));
+  });
+}
+renderSvc(null);
+document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => { renderSvc(null); leakMsg.hidden = true; }));
+$('leakBtn').addEventListener('click', () => {
+  const m = mode();
+  renderSvc(m);
+  leakMsg.hidden = false;
+  if (m === 'same') {
+    leakMsg.className = 'box bad';
+    leakMsg.textContent = 'A loja foi atacada e a senha vazou. Os criminosos testaram o mesmo e-mail e senha nos outros serviços, e todos foram invadidos. Quem entra no e-mail ainda consegue redefinir as demais senhas.';
+  } else {
+    leakMsg.className = 'box ok';
+    leakMsg.textContent = 'A loja foi atacada, mas a senha vazada só funciona nela. Basta trocar essa senha: e-mail, banco e demais contas continuam protegidos.';
+  }
+});
+
+/* =========================================================
+   ATIVIDADE 2 – GOLPES
+========================================================= */
+const SCAMS = [
+  { canal: 'SMS', de: '+55 11 98231-0092', txt: 'CAIXA INFORMA: Compra aprovada R$ 2.490,00. Caso nao reconheca cancele agora: http://caixa-atendimento-seguro.xyz', golpe: true,
+    motivo: 'Bancos não enviam links suspeitos (.xyz) por números comuns pedindo cancelamento urgente.' },
+  { canal: 'WhatsApp', de: 'Número desconhecido (foto de familiar)', ctx: 'A foto do perfil é a do seu filho, mas o número não está salvo.', txt: 'Oi mãe, troquei de número! Meu celular caiu na água e preciso pagar um boleto urgente hoje, consegue fazer um Pix?', golpe: true,
+    motivo: 'Golpe clássico do “novo número”! Sempre ligue para o número antigo ou faça chamada de vídeo antes de transferir dinheiro.',
+    sinais: ['Número novo + pedido de dinheiro.', 'Urgência e promessa de resolver depois.', 'Evita ligação ou áudio.'] },
+  { canal: 'E-mail', de: 'nao-responda@github.com', txt: 'Você ativou a autenticação em dois fatores (2FA) na sua conta. Guarde seus códigos de recuperação em local seguro.', golpe: false,
+    motivo: 'É um aviso informativo padrão, sem pedir senhas, códigos ou cliques em links suspeitos.' },
+  { canal: 'E-mail', de: 'suporte@receita-federal-regulariza.com', txt: 'URGENTE: Seu CPF será bloqueado em 2 horas por pendência no IR. Clique aqui e pague a taxa via Pix para evitar multa.', golpe: true,
+    motivo: 'A Receita Federal não envia cobranças via Pix por e-mail nem usa domínios falsos.' },
+  { canal: 'SMS', de: 'Correios', ctx: 'Você não está esperando nenhuma encomenda.', txt: 'Seu objeto foi taxado na alfândega. Libere a entrega em: https://rastreio-correios-taxa.online/pagar', golpe: true,
+    motivo: 'O site oficial dos Correios termina em correios.com.br, nunca em .online.',
+    sinais: ['Encomenda que você não esperava.', 'Pede um pequeno pagamento, golpe muito comum.', 'Domínio estranho, diferente do site oficial.'] },
+  { canal: 'Aplicativo do banco', de: 'Notificação oficial no app', txt: 'Transferência Pix de R$ 45,00 enviada para Padaria Central às 08:15.', golpe: false,
+    motivo: 'Notificação interna do próprio app bancário, confirmando uma operação recente.' },
+  { canal: 'WhatsApp', de: 'Promoção Relâmpago', txt: 'Parabéns! Você ganhou um vale-compras de R$ 500! Responda a enquete e compartilhe com 10 amigos para resgatar.', golpe: true,
+    motivo: 'Promoções que exigem compartilhamento em massa servem para roubar dados e espalhar links maliciosos.' },
+  { canal: 'E-mail', de: 'pedidos@lojaexemplo.example', ctx: 'Você fez uma compra hoje pelo aplicativo da Loja Exemplo.', txt: 'Olá! Recebemos seu pedido nº 48213. A entrega está prevista para até 3 dias úteis. Você pode acompanhar o pedido na área “Meus pedidos” do aplicativo.', golpe: false,
+    motivo: 'Você realmente fez a compra e a mensagem não pede nada.',
+    sinais: ['Você realmente fez a compra.', 'Não tem urgência nem pede dados ou pagamento.', 'Orienta a usar o aplicativo, sem link suspeito.'] },
+  { canal: 'E-mail', de: 'suporte@exemplo-ti.example', ctx: 'O e-mail diz ser do suporte de TI da sua empresa, mas o endereço é diferente do usual.', txt: 'Sua senha expira hoje. Para mantê-la, responda este e-mail informando sua senha atual. Caso contrário, sua conta será desativada.', golpe: true,
+    motivo: 'Nenhum suporte legítimo pede a sua senha.',
+    sinais: ['Nenhum suporte legítimo pede sua senha.', 'Urgência e ameaça de desativação.', 'Remetente com endereço diferente do oficial.'] },
+  { canal: 'SMS', de: 'Loja Exemplo', ctx: 'Você acabou de tentar entrar na sua conta da Loja Exemplo.', txt: 'Seu código de verificação da Loja Exemplo é 482913. Não compartilhe este código com ninguém.', golpe: false,
+    motivo: 'Você mesmo pediu o código agora e a mensagem reforça que ele não deve ser compartilhado.',
+    sinais: ['Você mesmo pediu o código agora.', 'Não tem link nem pede nada além de digitá-lo no app.', 'Reforça que o código não deve ser compartilhado.'] }
+];
+let sc = { idx: 0, hits: 0, fb: null, done: false };
+
+function renderScam() {
+  const box = $('scamBox');
+  box.innerHTML = '';
+  if (sc.done) {
+    const pct = Math.round(sc.hits / SCAMS.length * 100);
+    const cls = pct >= 80 ? 'ok' : pct >= 50 ? 'warn' : 'bad';
+    const txt = pct >= 80 ? 'Ótimo olho! Continue desconfiando de urgência, links estranhos e pedidos de dinheiro ou códigos.'
+      : pct >= 50 ? 'Bom começo. Releia os sinais de golpe abaixo e tente novamente.'
+      : 'Atenção: golpistas contam com a pressa. Releia os sinais abaixo e tente novamente.';
+    box.appendChild(el('div', 'pop', '<p class="stat">' + sc.hits + ' de ' + SCAMS.length + ' acertos</p><div class="box ' + cls + '"><h3>' + ic(cls === 'bad' ? 'alert' : 'check') + ' Simulador concluído</h3><p>' + txt + ' Seu resultado já foi somado ao painel final.</p></div>'));
+    const b = el('button', 'btn', ic('refresh') + ' Jogar novamente'); b.type = 'button';
+    b.addEventListener('click', () => { sc = { idx: 0, hits: 0, fb: null, done: false }; S.scam = null; renderScam(); renderResult(); });
+    box.appendChild(b);
+    return;
+  }
+  const m = SCAMS[sc.idx];
+  const linked = esc(m.txt).replace(/https?:\/\/\S+/g, u => '<span class="fakelink" title="Link fictício">' + u + '</span>');
+  box.innerHTML =
+    '<div class="topline"><span>Mensagem ' + (sc.idx + 1) + ' de ' + SCAMS.length + '</span><span class="chip">' + ic('chat') + esc(m.canal) + '</span></div>' +
+    '<div class="meter" style="height:6px"><div style="width:' + (sc.idx / SCAMS.length * 100) + '%"></div></div>' +
+    '<div class="msg"><div class="msg-head">' + esc(m.canal) + ' · De: ' + esc(m.de) + '</div><p>“' + linked + '”</p>' +
+    (m.ctx ? '<p class="ctx">Contexto: ' + esc(m.ctx) + '</p>' : '') + '</div>';
+  const area = el('div');
+  box.appendChild(area);
+  if (!sc.fb) {
+    area.className = 'choices';
+    const bG = el('button', 'btn btn-bad', ic('flag') + ' É golpe!'), bL = el('button', 'btn btn-ok', ic('check') + ' É legítima');
+    bG.type = bL.type = 'button';
+    [[bG, true], [bL, false]].forEach(([b, says]) => b.addEventListener('click', () => {
+      const right = says === m.golpe;
+      if (right) sc.hits++;
+      sc.fb = { right };
+      if (sc.idx === SCAMS.length - 1) { S.scam = Math.round(sc.hits / SCAMS.length * 100); renderResult(); }
+      renderScam();
+      const nx = $('scamNext'); if (nx) nx.focus({ preventScroll: true });
+    }));
+    area.appendChild(bG); area.appendChild(bL);
+  } else {
+    const right = sc.fb.right;
+    area.className = 'box pop ' + (right ? 'ok' : 'bad');
+    area.style.margin = '.8rem 0 0';
+    area.innerHTML = '<h3>' + ic(right ? 'target' : 'alert') + (right ? 'Correto! ' : 'Não foi dessa vez. ') + (m.golpe ? 'Esta mensagem é um golpe.' : 'Esta mensagem é legítima.') + '</h3><p>' + esc(m.motivo) + '</p>' +
+      (m.sinais ? '<ul class="bul" style="margin-top:.4rem">' + m.sinais.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '');
+    const last = sc.idx === SCAMS.length - 1;
+    const nx = el('button', 'btn btn-primary', (last ? 'Ver resultado' : 'Próxima mensagem') + ' ' + ic('right')); nx.type = 'button'; nx.id = 'scamNext';
+    nx.style.marginTop = '.75rem';
+    nx.addEventListener('click', () => { sc.fb = null; if (last) sc.done = true; else sc.idx++; renderScam(); });
+    area.appendChild(nx);
+  }
+}
+renderScam();
+
+/* ---------- Simulação de phishing ---------- */
+const hot = [
+  { bad: true, t: 'Endereço suspeito: o domínio real é “seguranca-acesso.example”, e não o do banco. O nome do banco aparece só no começo para enganar.' },
+  { bad: true, t: 'Urgência e ameaça: golpistas criam pressa para você agir sem pensar.' },
+  { bad: true, t: 'Erros de português (“Atualise”, “serviso”): comuns em mensagens falsas.' },
+  { bad: true, t: 'Pedido de senha do cartão e código por SMS: nenhuma instituição legítima pede isso.' },
+  { bad: false, t: 'Item normal: links de ajuda e privacidade existem em páginas legítimas, mas golpistas também os copiam. Avalie o conjunto.' }
+];
+let found = 0;
+document.querySelectorAll('.hot').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.done) return;
+  const h = hot[+b.dataset.i];
+  b.dataset.done = '1';
+  b.classList.add(h.bad ? 'found' : 'decoy');
+  if (h.bad) found++;
+  $('pProg').textContent = 'Sinais de golpe encontrados: ' + found + ' de 4' + (found === 4 ? ' — muito bem!' : '');
+  $('pList').appendChild(el('li', null, esc(h.t)));
+}));
+$('resetPhishing').addEventListener('click', () => {
+  found = 0;
+  $('pProg').textContent = 'Sinais de golpe encontrados: 0 de 4';
+  $('pList').innerHTML = '';
+  document.querySelectorAll('.hot').forEach(b => { delete b.dataset.done; b.classList.remove('found', 'decoy'); });
+});
+
+/* =========================================================
+   ATIVIDADE 3 – PAINEL DE PROTEÇÃO
+========================================================= */
+const PANEL = [
+  { i: 'idcard', t: 'Proteção de informações pessoais',
+    l: ['Compartilhe apenas o necessário (CPF, endereço, telefone).', 'Nunca envie fotos de documentos ou cartões por mensagem.', 'Desconfie de quem pede dados “para confirmar cadastro”.', 'Mantenha celular, computador e aplicativos atualizados.'],
+    c: ['Não envio fotos de documentos ou cartões por mensagem.', 'Mantenho meus aparelhos e aplicativos atualizados.'] },
+  { i: 'phone', t: 'Autenticação em duas etapas',
+    l: ['Ative no e-mail, banco, redes sociais e lojas.', 'Prefira aplicativo autenticador ao código por SMS.', 'Guarde os códigos de recuperação em local seguro.', 'Nunca informe o código a ninguém, nem a “atendentes”.'],
+    c: ['Ativei a verificação em duas etapas no meu e-mail e no WhatsApp.', 'Nunca compartilho códigos de verificação.'] },
+  { i: 'link', t: 'Cuidado com links desconhecidos',
+    l: ['Confira remetente e endereço antes de clicar.', 'Prefira abrir o app ou digitar o site oficial.', 'Desconfie de links encurtados e anexos inesperados.', 'Na dúvida, não clique: pergunte a quem enviou por outro canal.'],
+    c: ['Confiro o remetente e o endereço do site antes de clicar ou digitar dados.', 'Não abro anexos que não esperava receber.'] },
+  { i: 'users', t: 'Privacidade nas redes sociais',
+    l: ['Deixe o perfil privado ou limite quem vê suas publicações.', 'Não publique localização em tempo real, rotina ou passagens.', 'Evite informar data de nascimento completa e telefone.', 'Revise aplicativos conectados e recuse desconhecidos.'],
+    c: ['Revisei as configurações de privacidade das minhas redes.', 'Não publico minha localização em tempo real.'] },
+  { i: 'wifi', t: 'Segurança em redes Wi-Fi públicas',
+    l: ['Evite acessar banco e informar dados sensíveis em Wi-Fi aberto.', 'Use os dados móveis ou uma VPN confiável quando precisar.', 'Confirme o nome exato da rede com o estabelecimento.', 'Desative a conexão automática e esqueça a rede depois de usar.'],
+    c: ['Não acesso meu banco em Wi-Fi público.', 'Desativei a conexão automática a redes abertas.'] },
+  { i: 'db', t: 'Senhas únicas e backups',
+    l: ['Use uma senha diferente para cada serviço importante.', 'Guarde as senhas em um gerenciador de senhas.', 'Faça backup periódico de fotos e arquivos importantes.', 'Mantenha uma cópia desconectada do computador (proteção contra ransomware).'],
+    c: ['Uso senhas diferentes para e-mail, banco e redes sociais.', 'Faço backup periódico dos meus arquivos e fotos.'] }
+];
+const dash = $('dash');
+PANEL.forEach(p => {
+  dash.appendChild(el('div', 'box',
+    '<h3>' + ic(p.i) + esc(p.t) + '</h3><ul class="bul">' + p.l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    p.c.map(x => '<label class="chk"><input type="checkbox"> <span>' + esc(x) + '</span></label>').join('')));
+});
+const checks = dash.querySelectorAll('input[type=checkbox]');
+S.protectTotal = checks.length;
+function updateDash() {
+  const done = Array.from(checks).filter(c => c.checked).length, total = checks.length;
+  const pct = Math.round(done / total * 100);
+  $('dText').textContent = done + ' de ' + total + ' práticas';
+  $('dMeter').style.width = pct + '%';
+  $('dMsg').textContent = pct === 100 ? 'Parabéns! Você já segue todas as práticas básicas. Continue atento.'
+    : pct >= 60 ? 'Você está bem encaminhado. Veja os itens que faltam para fechar as brechas.'
+    : pct >= 30 ? 'Você já faz algumas coisas, mas ainda há brechas importantes.'
+    : 'Comece pelo básico: ative a verificação em duas etapas e revise suas configurações de privacidade.';
+  S.protect = pct; S.protectDone = done;
+  renderResult();
+}
+checks.forEach(c => c.addEventListener('change', updateDash));
+
+/* =========================================================
+   ATIVIDADE 4 – QUIZ
+========================================================= */
+const QUIZ = [
+  { q: 'Qual é a forma mais segura de guardar várias senhas fortes e diferentes?', o: ['Anotar num bloco de notas sem senha', 'Usar a mesma senha em tudo', 'Usar um gerenciador de senhas confiável', 'Mandar por e-mail para si mesmo'], c: 2,
+    e: 'Gerenciadores criam, guardam e preenchem senhas fortes e únicas com segurança.' },
+  { q: 'O que significa autenticação em dois fatores (2FA)?', o: ['Digitar a senha duas vezes', 'Ter duas contas no mesmo site', 'Exigir uma segunda confirmação de identidade, além da senha', 'Trocar a senha a cada dois dias'], c: 2,
+    e: 'Mesmo que descubram sua senha, ainda precisam do segundo fator, como um código do aplicativo.' },
+  { q: 'Ao usar Wi-Fi público de aeroporto ou cafeteria, o que evitar?', o: ['Ler notícias', 'Acessar a conta bancária sem proteção', 'Ver a previsão do tempo', 'Ouvir música'], c: 1,
+    e: 'Redes abertas podem ser monitoradas ou falsificadas. Deixe operações sensíveis para redes confiáveis, dados móveis ou VPN.' },
+  { q: 'O que é phishing?', o: ['Um antivírus gratuito', 'Tentativa de enganar pessoas para roubar dados', 'Um tipo de cabo de rede', 'Um jogo online'], c: 1,
+    e: 'Phishing é a “pesca” de dados: mensagens e sites falsos se passam por empresas para roubar senhas, códigos e dinheiro.' },
+  { q: 'Qual destas senhas é a mais segura?', o: ['Brasil2026!', '123456789', 'Foguete-Oceano-Safira-Cometa-48!', '12345678Ab'], c: 2,
+    e: 'Frases longas com palavras aleatórias são fortes e fáceis de lembrar. As outras usam padrões conhecidos.' },
+  { q: 'Você recebeu por SMS um código de verificação que não pediu. O que fazer?', o: ['Enviar para quem pedir no WhatsApp', 'Ignorar e nunca compartilhar o código', 'Postar nas redes sociais', 'Responder com o código para confirmar'], c: 1,
+    e: 'Alguém pode estar tentando entrar na sua conta. Nunca compartilhe o código e, se desconfiar, troque sua senha.' },
+  { q: 'Por que atualizar o celular e o navegador é importante?', o: ['Apenas para mudar o visual', 'Para corrigir falhas de segurança descobertas', 'Não faz diferença', 'Para gastar mais bateria'], c: 1,
+    e: 'As atualizações corrigem falhas que criminosos poderiam explorar para invadir seus aparelhos.' },
+  { q: 'Alguém com “número novo” diz ser seu parente e pede um Pix urgente. Qual é a atitude correta?', o: ['Transferir na hora', 'Ligar para o número antigo ou confirmar por chamada antes de qualquer pagamento', 'Passar a senha do banco', 'Pedir apenas a foto do comprovante'], c: 1,
+    e: 'Confirmar por voz ou por um contato já conhecido derruba o golpe.' },
+  { q: 'O cadeado na barra do navegador (HTTPS) garante que o site é confiável?', o: ['Sim, nunca pode ser golpe', 'Não, apenas indica conexão criptografada; sites falsos também podem tê-lo', 'Significa que é do governo', 'Só em sites de banco'], c: 1,
+    e: 'Confira sempre o endereço. O cadeado não prova que o site é verdadeiro.' },
+  { q: 'Qual é a melhor defesa contra ransomware (sequestro de dados)?', o: ['Manter backups atualizados e desconectados', 'Desligar o monitor', 'Clicar em todos os anexos', 'Usar a mesma senha em tudo'], c: 0,
+    e: 'Com backups fora do computador, você recupera seus arquivos sem pagar resgate.' },
+  { q: 'Por que usar uma senha diferente em cada serviço?', o: ['Para dificultar a digitação', 'Porque um vazamento em um site não compromete as demais contas', 'Porque os sites exigem', 'Não faz diferença'], c: 1,
+    e: 'Criminosos testam senhas vazadas em outros serviços. Com senhas únicas, o estrago fica limitado.' },
+  { q: 'Você descobriu que uma senha sua apareceu em um vazamento. O que fazer?', o: ['Nada, é só uma senha', 'Trocá-la imediatamente em todos os lugares onde foi usada', 'Trocar apenas uma letra', 'Esperar para ver se algo acontece'], c: 1,
+    e: 'Senha vazada deve ser abandonada. Troque-a e ative a verificação em duas etapas.' }
+];
+let qz = { step: 0, hits: 0, done: false };
+
+function renderQuiz() {
+  const box = $('quizBox');
+  box.innerHTML = '';
+  $('quizBar').style.width = (qz.done ? 100 : qz.step / QUIZ.length * 100) + '%';
+  if (qz.done) {
+    const hits = qz.hits, n = QUIZ.length, pct = Math.round(hits / n * 100);
+    const cls = pct >= 80 ? 'ok' : pct >= 50 ? 'warn' : 'bad';
+    const txt = pct >= 90 ? 'Excelente! Você está muito bem protegido na internet.'
+      : pct >= 75 ? 'Muito bom! Revise os pontos que errou para ficar ainda mais seguro.'
+      : pct >= 50 ? 'Bom caminho. Revise as atividades do laboratório para reforçar o aprendizado.'
+      : 'Atenção: você ainda está vulnerável. Explore as atividades acima e tente novamente.';
+    $('qProg').textContent = 'Quiz concluído';
+    $('qHits').textContent = '';
+    box.innerHTML = '<div class="pop"><p class="stat">' + hits + ' de ' + n + ' acertos (' + pct + '%)</p><div class="box ' + cls + '"><h3>' + ic(cls === 'bad' ? 'alert' : 'check') + ' Resultado</h3><p>' + txt + ' Confira seu escudo geral na seção de resultado abaixo.</p></div></div>';
+    const b = el('button', 'btn', ic('refresh') + ' Refazer quiz'); b.type = 'button';
+    b.addEventListener('click', () => { qz = { step: 0, hits: 0, done: false }; S.quiz = null; renderQuiz(); renderResult(); });
+    box.appendChild(b);
+    return;
+  }
+  const q = QUIZ[qz.step];
+  $('qProg').textContent = 'Pergunta ' + (qz.step + 1) + ' de ' + QUIZ.length;
+  $('qHits').textContent = 'Acertos parciais: ' + qz.hits;
+  box.appendChild(el('h3', null, esc(q.q))).style.cssText = 'font-weight:800;color:var(--head);font-size:1.05rem;margin:0 0 1rem';
+  const opts = el('div'); box.appendChild(opts);
+  const fb = el('div'); box.appendChild(fb);
+  const btns = q.o.map((t, i) => {
+    const b = el('button', 'pbtn', esc(t)); b.type = 'button';
+    b.addEventListener('click', () => {
+      btns.forEach((x, j) => {
+        x.disabled = true;
+        if (j === q.c) x.classList.add('right');
+        else if (j === i) x.classList.add('wrong');
+      });
+      const right = i === q.c;
+      if (right) qz.hits++;
+      $('qHits').textContent = 'Acertos parciais: ' + qz.hits;
+      const last = qz.step === QUIZ.length - 1;
+      fb.className = 'box pop ' + (right ? 'ok' : 'bad');
+      fb.innerHTML = '<h3>' + ic(right ? 'check' : 'x') + (right ? 'Correto!' : 'Resposta incorreta') + '</h3><p>' + esc(q.e) + '</p>';
+      const nx = el('button', 'btn btn-primary', (last ? 'Ver resultado' : 'Próxima pergunta') + ' ' + ic('right')); nx.type = 'button';
+      nx.style.marginTop = '.7rem';
+      nx.addEventListener('click', () => {
+        if (last) { qz.done = true; S.quiz = Math.round(qz.hits / QUIZ.length * 100); renderResult(); }
+        else qz.step++;
+        renderQuiz();
+      });
+      fb.appendChild(nx);
+      nx.focus({ preventScroll: true });
+    });
+    opts.appendChild(b);
+    return b;
+  });
+}
+renderQuiz();
+
+/* =========================================================
+   RESULTADO
+========================================================= */
+function resRow(icn, label, value, note) {
+  return '<div class="row-res"><div class="top"><span>' + ic(icn) + esc(label) + '</span><span>' + Math.round(value) + '%</span></div>' +
+    '<div class="meter"><div style="width:' + Math.round(value) + '%"></div></div><p class="small" style="margin-top:.2rem">' + esc(note) + '</p></div>';
+}
+function renderResult() {
+  const pwVal = S.pw === null ? 0 : (S.pw + 1) / 5 * 100;
+  const parts = [pwVal, S.scam == null ? 0 : S.scam, S.protect, S.quiz == null ? 0 : S.quiz];
+  const total = Math.round(parts.reduce((a, b) => a + b, 0) / 4);
+  const v = total >= 80 ? { i: 'shield', t: 'Você está muito bem protegido!', c: 'var(--ok)' }
+    : total >= 50 ? { i: 'info', t: 'Você está no caminho certo.', c: 'var(--warn)' }
+    : { i: 'alert', t: 'Ainda dá para melhorar. Continue o laboratório!', c: 'var(--bad)' };
+  $('resultCard').innerHTML =
+    '<div style="text-align:center;color:' + v.c + '">' + ic(v.i, 'ico-xl') +
+    '<p style="font-size:2.4rem;font-weight:800;margin:.2rem 0 0">' + total + '%</p>' +
+    '<p style="font-weight:700;color:var(--head)">' + v.t + '</p></div>' +
+    '<div style="margin-top:1.5rem">' +
+    resRow('key', 'Senha testada', pwVal, S.pw === null ? 'Teste uma senha na Atividade 1' : 'Última senha testada: ' + levels[S.pw].name) +
+    resRow('hook', 'Simulador de golpes', S.scam == null ? 0 : S.scam, S.scam == null ? 'Conclua as ' + SCAMS.length + ' mensagens da Atividade 2' : S.scam + '% de acertos') +
+    resRow('shield', 'Hábitos de proteção', S.protect, S.protectDone ? S.protectDone + ' de ' + S.protectTotal + ' práticas marcadas' : 'Marque os hábitos no painel da Atividade 3') +
+    resRow('bulb', 'Quiz', S.quiz == null ? 0 : S.quiz, S.quiz == null ? 'Responda o quiz até o fim' : S.quiz + '% de acertos') +
+    '</div>';
+}
+updateDash();
+renderResult();
+})();
+</script>
+</body>
+</html>

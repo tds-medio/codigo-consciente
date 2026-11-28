@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Room: Edifício da Desinformação</title>
+<style>
+  :root{--bg:#0b0f1a;--panel:#141a2b;--panel2:#1c2440;--txt:#e8ecf7;--muted:#9aa5c4;--fato:#22c55e;--fake:#ef4444;--gold:#fbbf24;--accent:#60a5fa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .screen{display:none;min-height:100vh;padding:20px}
+  .screen.active{display:block}
+  .wrap{max-width:920px;margin:0 auto}
+  #intro.active{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,#1e2a55 0%,#0b0f1a 70%)}
+  .intro-card{max-width:680px;text-align:center;background:rgba(20,26,43,.85);border:1px solid #2a355c;border-radius:20px;padding:36px}
+  .big-emoji{font-size:72px;display:block;margin-bottom:10px}
+  h1{font-size:2rem;margin-bottom:8px} h1 span{color:var(--fake)}
+  .lead{color:var(--muted);line-height:1.6;margin:14px 0}
+  .rules{text-align:left;background:var(--panel2);border-radius:12px;padding:16px 20px;margin:18px 0;line-height:1.8;font-size:.95rem}
+  .btn{padding:14px 28px;border-radius:12px;font-weight:700;font-size:1rem}
+  .btn-primary{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff}
+  .btn-ghost{background:transparent;color:var(--muted);border:1px solid #2a355c}
+  .hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid #232c4a;border-radius:14px;padding:10px 16px;margin-bottom:16px}
+  .hud-item{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.95rem}
+  .letters{display:flex;gap:4px}
+  .letter-slot{width:24px;height:28px;border-radius:6px;background:#0e1322;border:1px dashed #36406a;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:.9rem}
+  .letter-slot.got{border-style:solid;border-color:var(--gold)}
+  .snd{background:var(--panel2);color:var(--txt);padding:6px 10px;border-radius:8px}
+  .room{border-radius:20px;padding:24px;border:1px solid #2a355c;position:relative;overflow:hidden}
+  .room-tag{display:inline-block;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px;font-size:.8rem;color:var(--gold);font-weight:700}
+  .room h2{font-size:1.6rem;margin:10px 0 6px}
+  .room-desc{color:#c8d0e8;line-height:1.55;margin-bottom:18px;font-style:italic}
+  .evidence{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+  @media(max-width:720px){.evidence{grid-template-columns:1fr}}
+  .phone{background:#0d1117;border-radius:26px;padding:14px;border:3px solid #2b3245}
+  .phone-top{display:flex;align-items:center;gap:8px;padding:6px 6px 12px;border-bottom:1px solid #222a3a;margin-bottom:12px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .msg{background:#1f2c34;border-radius:0 12px 12px 12px;padding:12px 14px;line-height:1.55;font-size:1rem}
+  .msg.news{background:#f4f1ea;color:#1b1b1b;border-radius:8px;font-family:Georgia,serif}
+  .clue-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:rgba(0,0,0,.3);border:1px solid #33406b;color:var(--txt);padding:12px;border-radius:12px;margin-bottom:10px}
+  .clue-btn.open{background:rgba(96,165,250,.1);border-color:var(--accent)}
+  .clue-btn .txt{font-size:.88rem;color:#dbe4ff;display:block;margin-top:4px}
+  .verdict{display:flex;gap:14px;margin-top:22px}
+  .verdict button{flex:1;padding:18px;font-size:1.2rem;font-weight:800;border-radius:14px;color:#fff}
+  .b-fato{background:linear-gradient(135deg,#16a34a,#22c55e)}
+  .b-fake{background:linear-gradient(135deg,#dc2626,#ef4444)}
+  .verdict-q{text-align:center;margin-top:20px;font-weight:700;color:var(--gold)}
+  .overlay{position:fixed;inset:0;background:rgba(5,8,15,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .overlay.show{display:flex}
+  .result{max-width:640px;width:100%;max-height:92vh;overflow:auto;background:var(--panel);border-radius:18px;padding:26px;border-top:6px solid var(--fato)}
+  .result.wrong{border-top-color:var(--fake)}
+  .stamp{display:inline-block;padding:6px 14px;border:3px solid;border-radius:8px;font-weight:900;font-size:1.3rem;margin:10px 0 14px}
+  .stamp.fato{color:var(--fato);border-color:var(--fato)} .stamp.fake{color:var(--fake);border-color:var(--fake)}
+  .tip{background:rgba(251,191,36,.1);border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:.93rem}
+  .key-got{display:flex;align-items:center;gap:12px;background:var(--panel2);padding:12px;border-radius:12px;margin:14px 0}
+  .key-got .k{width:46px;height:52px;border-radius:10px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:var(--gold)}
+  .final-box{text-align:center;background:var(--panel);border:2px solid var(--gold);border-radius:20px;padding:30px}
+  .tiles,.answer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0;min-height:64px}
+  .tile{width:54px;height:62px;border-radius:10px;background:linear-gradient(#fcd34d,#f59e0b);color:#3b2504;font-size:1.8rem;font-weight:900}
+  .tile.used{visibility:hidden}
+  .answer{background:#0e1322;border-radius:14px;padding:10px;border:2px dashed #4b5585}
+  .answer .tile{background:linear-gradient(#93c5fd,#3b82f6);color:#08132e}
+  .end-card{background:var(--panel);border-radius:20px;padding:30px;border:1px solid #2a355c}
+  .score-big{font-size:3rem;font-weight:900;color:var(--gold)}
+</style>
+</head>
+<body>
+<section id="intro" class="screen active">
+  <div class="intro-card">
+    <span class="big-emoji">🏚️</span>
+    <h1>Escape Room: <span>Edifício da Desinformação</span></h1>
+    <p class="lead">Você acordou trancado num prédio misterioso. Em cada sala você vai encontrar uma notícia que circulou de verdade, e precisa decidir: <b style="color:var(--fato)">FATO</b> ou <b style="color:var(--fake)">FAKE</b>?</p>
+    <div class="rules">
+      🚪 <b>8 salas</b>, cada uma com um caso real<br>
+      🔍 Clique nos <b>objetos da sala</b> para investigar as pistas<br>
+      ❤️ Você tem <b>3 vidas</b> e <b>15 minutos</b> para escapar<br>
+      🔑 Colete as <b>8 letras-chave</b> para montar a senha da porta final!
+    </div>
+    <button id="btn-start-escape" type="button" class="btn btn-primary" onclick="window.startEscapeGame()">🔦 Entrar no edifício</button>
+  </div>
+</section>
+<section id="game" class="screen">
+  <div class="wrap">
+    <div class="hud">
+      <div class="hud-item">🚪 <span id="hudRoom">1/8</span></div>
+      <div class="hud-item" id="hudLives">❤️❤️❤️</div>
+      <div class="hud-item">⏱️ <span id="timer">15:00</span></div>
+      <div class="hud-item">⭐ <span id="hudScore">0</span></div>
+      <div class="letters" id="hudLetters"></div>
+      <button type="button" class="snd" id="sndBtn" onclick="window.toggleEscapeSound()">🔊</button>
+    </div>
+    <div id="roomContainer"></div>
+  </div>
+</section>
+<section id="final" class="screen">
+  <div class="wrap">
+    <div class="final-box" id="finalBox">
+      <span class="big-emoji">🔐</span>
+      <h2>A Porta Final</h2>
+      <p class="lead"><b style="color:var(--gold)">"O que você deve fazer SEMPRE antes de acreditar numa notícia ou compartilhá-la?"</b> (8 letras)</p>
+      <div class="answer" id="answer"></div>
+      <div class="tiles" id="tiles"></div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button type="button" class="btn btn-ghost" onclick="window.resetTiles()">↺ Limpar</button>
+        <button type="button" class="btn btn-primary" onclick="window.checkPassword()">🔓 Destrancar</button>
+      </div>
+      <p id="finalMsg" style="margin-top:14px;color:var(--fake);font-weight:600"></p>
+    </div>
+  </div>
+</section>
+<section id="end" class="screen"><div class="wrap"><div class="end-card" id="endCard"></div></div></section>
+<div class="overlay" id="overlay"><div class="result" id="result"></div></div>
+
+<script>
+const ROOMS = [
+  { title:"O Saguão dos Mitos", deco:"🧠", bg:"linear-gradient(135deg,#1f1b3a,#2d1f4f)", desc:"Na mesa, um celular vibra com uma mensagem encaminhada...", sender:"Grupo da Família 👨‍👩‍👧", style:"wpp", fwd:"↪ Encaminhada com frequência", claim:"🧠 CIÊNCIA COMPROVA: o ser humano usa apenas 10% do cérebro! Compartilhe!!", answer:"fake", clues:[{ico:"🔍",name:"Lupa",sub:"Analisar a fonte",txt:"Não cita estudo ou instituição."},{ico:"🩻",name:"Raio-X",sub:"Ver exames",txt:"Exames mostram atividade em todas as regiões do cérebro."},{ico:"👩‍⚕️",name:"Especialista",sub:"Ouvir médica",txt:"Usamos o cérebro inteiro, embora não todas as áreas ao mesmo tempo."}], explain:"Mito antigo: usamos todas as regiões do cérebro.", tip:"Desconfie de 'a ciência comprova' sem citar qual estudo.", source:"Scientific American.", letter:"C" },
+  { title:"A Biblioteca das Palavras", deco:"📚", bg:"linear-gradient(135deg,#1a2a3a,#123045)", desc:"Um dicionário gigante está aberto sobre um púlpito...", sender:"Portal de Notícias", style:"news", fwd:"Cultura · Novembro de 2016", claim:"O Dicionário Oxford escolheu \"pós-verdade\" (post-truth) como a palavra do ano de 2016.", answer:"fato", clues:[{ico:"🔍",name:"Lupa",sub:"Analisar fonte",txt:"Anúncio oficial da Oxford University Press em 2016."},{ico:"📈",name:"Gráfico",sub:"Dados",txt:"Uso cresceu cerca de 2.000% em 2016."},{ico:"🗓️",name:"Calendário",sub:"Contexto",txt:"Ano marcado por debates sobre desinformação."}], explain:"Verdade! 'Pós-verdade' foi eleita palavra do ano em 2016 pela Oxford.", tip:"Verifique se várias fontes confiáveis confirmam o fato.", source:"Oxford Languages.", letter:"H" },
+  { title:"O Estúdio de Rádio", deco:"📻", bg:"linear-gradient(135deg,#3a1f14,#4a2a12)", desc:"Um rádio de válvula chia sozinho no canto...", sender:"Curiosidades Históricas", style:"wpp", fwd:"↪ Encaminhada", claim:"📻 Em 1938, 'A Guerra dos Mundos' causou PÂNICO EM MASSA com milhões fugindo de casa nos EUA!", answer:"fake", clues:[{ico:"📊",name:"Arquivo",sub:"Audiência",txt:"Pesquisa indicou que só ~2% ouviam o programa."},{ico:"🗞️",name:"Jornais",sub:"Contexto",txt:"Jornais exageraram relatos isolados."},{ico:"🎙️",name:"Microfone",sub:"Gravação",txt:"O programa avisou que era ficção."}], explain:"O 'pânico em massa' de milhões fugindo foi um exagero.", tip:"Meia-verdade também é desinformação.", source:"Slate (2013).", letter:"E" },
+  { title:"O Laboratório de Dados", deco:"🧪", bg:"linear-gradient(135deg,#0f2e2a,#12403a)", desc:"Um artigo científico está preso num quadro de cortiça...", sender:"Portal de Ciência", style:"news", fwd:"Tecnologia · Março de 2018", claim:"Estudo do MIT descobre que notícias falsas se espalham mais rápido e mais longe do que notícias verdadeiras.", answer:"fato", clues:[{ico:"🔍",name:"Lupa",sub:"Fonte",txt:"Publicado na revista Science em 2018 por pesquisadores do MIT."},{ico:"💻",name:"Computador",sub:"Dados",txt:"Analisou 126 mil histórias entre 2006 e 2017."},{ico:"🤖",name:"Robô",sub:"Bots",txt:"Humanos foram os principais responsáveis pelo espalhamento."}], explain:"Verdade! Notícias falsas tinham 70% mais chance de compartilhamento.", tip:"Emoções fortes fazem boatos viralizarem.", source:"Science (2018).", letter:"C" },
+  { title:"A Redação", deco:"📰", bg:"linear-gradient(135deg,#2a2a2a,#3a3428)", desc:"Uma manchete amarelada na parede...", sender:"Arquivo de Jornalismo", style:"news", fwd:"Brasil · Memória", claim:"Em 1994, a imprensa acusou os donos de uma escola infantil em São Paulo de abusos, mas depois ficou provado que eram inocentes.", answer:"fato", clues:[{ico:"🏫",name:"Ficha",sub:"Caso",txt:"Caso Escola Base, em março de 1994."},{ico:"⚖️",name:"Justiça",sub:"Processo",txt:"Inquérito arquivado por falta de provas e veículos condenados."},{ico:"🎓",name:"Livro",sub:"Ensino",txt:"Estudado como exemplo de falha na checagem."}], explain:"Verdade! O Caso Escola Base mostra o estrago da publicação sem checagem.", tip:"Acusação sem provas não é condenação.", source:"Caso Escola Base (1994).", letter:"A" },
+  { title:"A Torre de Transmissão", deco:"📡", bg:"linear-gradient(135deg,#2a1033,#3d1450)", desc:"Seu celular recebe um texto em caixa alta...", sender:"Contato desconhecido", style:"wpp", fwd:"↪ Encaminhada", claim:"🚨 URGENTE!!! As antenas de internet 5G ESPALHAM O CORONAVÍRUS! REPASSE!", answer:"fake", clues:[{ico:"🦠",name:"Microscópio",sub:"Ciência",txt:"Vírus são biológicos; ondas de rádio são eletromagnéticas."},{ico:"🌍",name:"Globo",sub:"Países",txt:"O vírus se espalhou em países sem redes 5G."},{ico:"🔥",name:"Antena",sub:"Impacto",txt:"Boato causou ataques a antenas."}], explain:"A OMS desmentiu: redes 5G não transmitem vírus.", tip:"Correlação não é causalidade.", source:"OMS (2020).", letter:"G" },
+  { title:"O Salão das Redes Sociais", deco:"📱", bg:"linear-gradient(135deg,#102a4a,#173a6a)", desc:"Uma manchete se destaca no feed...", sender:"WTOE 5 News", style:"news", fwd:"Eleições EUA · 2016", claim:"Papa Francisco choca o mundo e declara apoio a Donald Trump para presidente dos Estados Unidos.", answer:"fake", clues:[{ico:"🔍",name:"Lupa",sub:"Site",txt:"Site 'WTOE 5 News' dizia na seção 'sobre' publicar fantasia."},{ico:"⛪",name:"Vaticano",sub:"Checagem",txt:"O Vaticano não declara apoio a candidatos."},{ico:"📊",name:"Métricas",sub:"Alcance",txt:"Teve quase 1 milhão de interações."}], explain:"Totalmente falso.", tip:"Verifique quem publicou e se veículos confiáveis confirmam.", source:"BuzzFeed News / Snopes.", letter:"E" },
+  { title:"A Sala do Alerta", deco:"🚨", bg:"linear-gradient(135deg,#3a0f12,#501418)", desc:"Na parede, um quadro lembra um caso trágico de maio de 2014...", sender:"Arquivo de Jornalismo", style:"news", fwd:"Brasil · Guarujá (SP)", claim:"Em 2014, uma mulher foi espancada até a morte no Guarujá (SP) depois que um boato falso numa página do Facebook a confundiu com uma sequestradora.", answer:"fato", clues:[{ico:"📄",name:"Documento",sub:"Vítima",txt:"Fabiane Maria de Jesus, 33 anos."},{ico:"🖼️",name:"Retrato",sub:"Imagem",txt:"O retrato usado era de outro caso antigo sem relação com ela."},{ico:"⚖️",name:"Justiça",sub:"Condenação",txt:"Participantes foram julgados e condenados."}], explain:"Infelizmente, é verdade. O caso mostra que desinformação tem consequências graves na vida real.", tip:"Faça busca reversa de imagens antes de acreditar.", source:"G1 / Folha / BBC Brasil (2014).", letter:"M" }
+];
+const PASSWORD = "CHECAGEM", TOTAL_TIME = 15*60;
+let state = {}, timerInt = null, soundOn = true;
+window.toggleEscapeSound = function(){soundOn=!soundOn;document.getElementById("sndBtn").textContent=soundOn?"🔊":"🔇";};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+window.startEscapeGame = function(){state={room:0,lives:3,score:0,time:TOTAL_TIME,letters:[],results:[],cluesUsed:0,paused:false,answered:false};show("game");renderHUD();renderRoom();clearInterval(timerInt);timerInt=setInterval(tick,1000);};
+function tick(){if(state.paused)return;state.time--;renderTimer();if(state.time<=0){clearInterval(timerInt);window.endEscapeGame(false,"⏰ O tempo acabou!");}}
+function renderTimer(){const m=Math.floor(state.time/60),s=state.time%60;document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
+function renderHUD(){document.getElementById("hudRoom").textContent=Math.min(state.room+1,8)+"/8";document.getElementById("hudLives").textContent="❤️".repeat(state.lives)+"🖤".repeat(3-state.lives);document.getElementById("hudScore").textContent=state.score;document.getElementById("hudLetters").innerHTML=ROOMS.map((r,i)=>'<div class="letter-slot '+(state.letters[i]?'got':'')+'">'+(state.letters[i]?r.letter:'?')+'</div>').join("");renderTimer();}
+function renderRoom(){
+  const r=ROOMS[state.room];state.answered=false;state.openedClues=0;
+  document.getElementById("roomContainer").innerHTML='<div class="room" style="background:'+r.bg+'"><span class="room-tag">SALA '+(state.room+1)+' DE 8</span><h2>'+r.deco+' '+r.title+'</h2><p class="room-desc">'+r.desc+'</p><div class="evidence"><div class="phone"><div class="phone-top"><div class="avatar">'+(r.style==='news'?'📰':'💬')+'</div><div><b>'+r.sender+'</b></div></div><div class="msg '+(r.style==='news'?'news':'')+'">'+r.claim+'</div></div><div class="clues"><h3>🔎 Pistas</h3>'+r.clues.map((c,i)=>'<button type="button" class="clue-btn" id="clue'+i+'" onclick="window.openClue('+i+')"><span>'+c.ico+'</span><span><b>'+c.name+'</b> <small>('+c.sub+')</small><span class="txt" id="clueTxt'+i+'"></span></span></button>').join("")+'</div></div><p class="verdict-q">⚖️ Qual é o seu veredito?</p><div class="verdict"><button type="button" class="b-fato" onclick="window.answerEscape(\'fato\')">✅ FATO</button><button type="button" class="b-fake" onclick="window.answerEscape(\'fake\')">❌ FAKE</button></div></div>';
+}
+window.openClue = function(i){const btn=document.getElementById("clue"+i);if(!btn||btn.classList.contains("open")||state.answered)return;btn.classList.add("open");document.getElementById("clueTxt"+i).textContent=ROOMS[state.room].clues[i].txt;if(state.openedClues>0)state.score=Math.max(0,state.score-15);state.openedClues++;state.cluesUsed++;renderHUD();};
+window.answerEscape = function(choice){
+  if(state.answered)return;state.answered=true;state.paused=true;
+  const r=ROOMS[state.room],correct=choice===r.answer;
+  if(correct)state.score+=100;else state.lives--;
+  state.letters[state.room]=true;state.results.push({title:r.title,correct,answer:r.answer});renderHUD();
+  const res=document.getElementById("result");res.className="result"+(correct?"":" wrong");
+  const isLast=state.room===ROOMS.length-1,dead=state.lives<=0;
+  res.innerHTML='<h2>'+(correct?"🎉 Você acertou!":"💥 Errou! Perdeu uma vida.")+'</h2><div class="stamp '+r.answer+'">'+(r.answer==="fato"?"✅ FATO":"❌ FAKE")+'</div><p>'+r.explain+'</p><div class="tip">💡 <b>Dica:</b> '+r.tip+'</div>'+(dead?"":'<div class="key-got"><div class="k">'+r.letter+'</div><div><b>Letra-chave encontrada!</b></div></div>')+'<div style="text-align:right;margin-top:16px"><button type="button" class="btn btn-primary" onclick="'+(dead?"window.endEscapeGame(false,'💀 Suas vidas acabaram!')":"window.nextRoom()")+'">'+(dead?"Ver resultado":(isLast?"🔐 Ir para a porta final":"🚪 Próxima sala"))+'</button></div>';
+  document.getElementById("overlay").classList.add("show");
+};
+window.nextRoom = function(){document.getElementById("overlay").classList.remove("show");state.room++;if(state.room>=ROOMS.length){setupFinal();show("final");}else{renderHUD();renderRoom();}state.paused=false;};
+let tileOrder=[],picked=[];
+function setupFinal(){const letters=ROOMS.map(r=>r.letter);tileOrder=letters.map((l,i)=>({l,i})).sort(()=>Math.random()-.5);picked=[];renderTiles();}
+function renderTiles(){document.getElementById("tiles").innerHTML=tileOrder.map((t,k)=>'<button type="button" class="tile '+(picked.includes(k)?'used':'')+'" onclick="window.pickTile('+k+')">'+t.l+'</button>').join("");document.getElementById("answer").innerHTML=picked.map((k,pos)=>'<button type="button" class="tile" onclick="window.unpick('+pos+')">'+tileOrder[k].l+'</button>').join("")||'<span style="color:var(--muted);align-self:center">_ _ _ _ _ _ _ _</span>';}
+window.pickTile = function(k){if(!picked.includes(k)){picked.push(k);renderTiles();}};
+window.unpick = function(pos){picked.splice(pos,1);renderTiles();};
+window.resetTiles = function(){picked=[];renderTiles();};
+window.checkPassword = function(){const word=picked.map(k=>tileOrder[k].l).join("");if(word===PASSWORD){clearInterval(timerInt);window.endEscapeGame(true);}else{document.getElementById("finalMsg").textContent="❌ Senha incorreta! Dica: trabalho de verificar fatos (CHECAGEM).";}};
+window.endEscapeGame = function(won,reason=""){clearInterval(timerInt);document.getElementById("overlay").classList.remove("show");const hits=state.results.filter(r=>r.correct).length;document.getElementById("endCard").innerHTML='<div style="text-align:center"><span class="big-emoji">'+(won?"🏆":"🔒")+'</span><h1>'+(won?"Você escapou do Edifício da Desinformação!":"Você ficou preso...")+'</h1><div class="score-big">'+(state.score+(won?state.lives*50:0))+' pts</div><p class="lead">✅ '+hits+'/'+state.results.length+' acertos</p><button type="button" class="btn btn-primary" onclick="window.startEscapeGame()">🔁 Jogar novamente</button></div>';show("end");};
+</script>
+</body>
+</html>

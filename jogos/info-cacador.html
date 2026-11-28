@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFO-CAÇADOR: Jogo de Verificação</title>
+<style>
+  :root { --bg: #f0f2f5; --card: #ffffff; --primary: #1877f2; --fake: #e41e3f; --real: #00a400; --satire: #8e44ad; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: #1c1e21; display: flex; justify-content: center; min-height: 100vh; }
+  #app { width: 100%; max-width: 500px; background: var(--card); box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; flex-direction: column; height: 100vh; }
+  
+  /* Header */
+  header { background: var(--primary); color: white; padding: 15px; text-align: center; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: 1px; }
+  .stats { display: flex; justify-content: space-around; margin-top: 10px; font-size: 14px; font-weight: bold; }
+  .stat-box { background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 15px; }
+
+  /* Main Content */
+  main { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+  
+  /* News Card */
+  .news-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; animation: slideIn 0.3s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .news-header { padding: 10px 15px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #65676b; }
+  .news-avatar { width: 30px; height: 30px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .news-image { width: 100%; height: 180px; background: #e4e6eb; display: flex; align-items: center; justify-content: center; font-size: 60px; position: relative; }
+  .news-image .watermark { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+  .news-content { padding: 15px; }
+  .news-title { font-size: 18px; font-weight: bold; margin: 0 0 10px 0; line-height: 1.3; }
+  .news-excerpt { font-size: 14px; color: #444; line-height: 1.5; }
+
+  /* Tools */
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .tool-btn { background: #e7f3ff; border: 1px solid #1877f2; color: var(--primary); padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .tool-btn:hover { background: #d0e7ff; }
+  .tool-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .tool-result { grid-column: 1 / -1; background: #fff8e1; border-left: 4px solid #ffc107; padding: 10px; font-size: 13px; color: #5d4037; border-radius: 4px; display: none; margin-top: 5px; }
+  .tool-cost { font-size: 10px; color: #e41e3f; margin-left: 5px; }
+
+  /* Actions */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 15px; border-top: 1px solid #eee; }
+  .action-btn { padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; }
+  .btn-share { background: #e4e6eb; color: #050505; }
+  .btn-share:hover { background: #d8dadf; }
+  .btn-deny { background: var(--fake); color: white; }
+  .btn-deny:hover { background: #c41835; }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+  .modal.active { display: flex; }
+  .modal-content { background: white; padding: 25px; border-radius: 12px; max-width: 400px; width: 100%; text-align: center; animation: popIn 0.3s ease; }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-icon { font-size: 50px; margin-bottom: 15px; }
+  .modal h2 { margin: 0 0 10px 0; }
+  .modal p { color: #555; font-size: 14px; line-height: 1.5; margin-bottom: 20px; text-align: left; background: #f0f2f5; padding: 15px; border-radius: 8px; }
+  .modal-btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; }
+
+  /* End Screen */
+  .end-screen { text-align: center; padding: 40px 20px; display: none; }
+  .end-screen.active { display: block; }
+  .certificate { border: 3px double var(--primary); padding: 20px; margin: 20px 0; background: #fafafa; }
+  .certificate h3 { color: var(--primary); margin-top: 0; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <h1>🔍 INFO-CAÇADOR</h1>
+    <div class="stats">
+      <div class="stat-box">🛡️ Credibilidade: <span id="score">100</span></div>
+      <div class="stat-box">📰 Restantes: <span id="remaining">0</span></div>
+    </div>
+  </header>
+
+  <main id="gameArea">
+    <!-- O conteúdo do jogo será injetado aqui via JS -->
+  </main>
+
+  <div id="endScreen" class="end-screen">
+    <h2>🏁 Fim da Jornada!</h2>
+    <div class="certificate">
+      <h3>CERTIFICADO DE ALFABETIZAÇÃO MIDIÁTICA</h3>
+      <p>Certificamos que o jogador demonstrou habilidade crítica ao analisar informações, atingindo uma pontuação de credibilidade de:</p>
+      <h1 id="finalScore" style="color: var(--primary); font-size: 48px; margin: 10px 0;">0</h1>
+      <p id="finalMessage"></p>
+    </div>
+    <button class="modal-btn" onclick="location.reload()">Jogar Novamente</button>
+  </div>
+</div>
+
+<!-- Modal de Feedback -->
+<div id="feedbackModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-icon" id="modalIcon">✅</div>
+    <h2 id="modalTitle">Título</h2>
+    <p id="modalText">Explicação</p>
+    <button class="modal-btn" onclick="nextScenario()">Próxima Notícia ➡️</button>
+  </div>
+</div>
+
+<script>
+// ============ BASE DE DADOS DE NOTÍCIAS ============
+const scenarios = [
+  {
+    id: 1,
+    source: "Blog 'Saúde Milagrosa'",
+    avatar: "🌿",
+    image: "🍋💧",
+    watermark: "Banco de Imagens Gratuito",
+    title: "Cientistas confirmam: beber água com limão em jejum cura TODAS as doenças",
+    excerpt: "Estudo revolucionário da Universidade Desconhecida prova que o limão elimina vírus, bactérias e células ruins em 24 horas.",
+    isFake: true,
+    type: "fake",
+    tools: {
+      source: "O 'Blog Saúde Milagrosa' é conhecido por vender produtos sem comprovação e não é uma instituição científica.",
+      image: "A imagem é um banco de imagens genérico. Não há gráficos, dados ou fotos reais de estudo.",
+      crossCheck: "Nenhum veículo de imprensa sério ou portal de ciência (como Nature, Science ou Fiocruz) reportou isso."
+    },
+    explanation: "FAKE NEWS. Curas milagrosas universais são um sinal clássico de desinformação. A ciência não funciona com 'curas para tudo', e a fonte citada não tem credibilidade."
+  },
+  {
+    id: 2,
+    source: "Agência Brasil",
+    avatar: "🏛️",
+    image: "🌳📈",
+    watermark: "Foto: IBAMA / Divulgação",
+    title: "Brasil expande áreas de conservação da Amazônia em 2023",
+    excerpt: "Novos decretos oficiais protegem mais 5 milhões de hectares de floresta nativa contra o desmatamento ilegal.",
+    isFake: false,
+    type: "real",
+    tools: {
+      source: "Agência Brasil é a empresa pública de comunicação do governo federal, fonte oficial e verificável.",
+      image: "A foto possui crédito claro de órgão oficial (IBAMA), compatível com o tema.",
+      crossCheck: "A informação foi replicada por G1, Folha, UOL e agências internacionais de meio ambiente."
+    },
+    explanation: "VERDADEIRO. A informação é factual, a fonte é oficial e há múltiplas coberturas de veículos independentes confirmando o fato."
+  },
+  {
+    id: 3,
+    source: "WhatsApp da Família",
+    avatar: "👵",
+    image: "🦈🌊",
+    watermark: "Edição: Desconhecida",
+    title: "URGENTE: Tubarão é visto nadando em rua alagada de São Paulo após chuva",
+    excerpt: "Moradores filmaram momento exato em que o animal passa por carro submerso. Compartilhe antes que apaguem!",
+    isFake: true,
+    type: "manipulated",
+    tools: {
+      source: "Mensagens de 'encaminhe para todos' sem link para fonte original são um grande sinal de alerta.",
+      image: "Busca reversa de imagem revela que esta é uma montagem (Photoshop) viralizada desde 2015, usada em várias cidades do mundo.",
+      crossCheck: "Defesa Civil e jornais locais não registraram nenhum incidente com animais selvagens nas enchentes."
+    },
+    explanation: "MANIPULAÇÃO. A imagem é uma montagem antiga (Fake de contexto). O apelo emocional 'compartilhe antes que apaguem' é uma tática comum de desinformação."
+  },
+  {
+    id: 4,
+    source: "O Sensacionalista",
+    avatar: "🤡",
+    image: "🌍📏",
+    watermark: "Sátira",
+    title: "Homem cai da borda do mundo e prova de uma vez por todas que a Terra é plana",
+    excerpt: "Aventureiro relata ter visto uma parede de gelo gigante e um domo de cristal ao cair do mapa.",
+    isFake: false,
+    type: "satire",
+    tools: {
+      source: "'O Sensacionalista' é um site de humor e sátira conhecido, que cria notícias fictícias propositalmente engraçadas.",
+      image: "Imagem ilustrativa de desenho animado, não uma foto jornalística.",
+      crossCheck: "Veículos de humor confirmam a publicação. Nenhum site de ciência levou a sério."
+    },
+    explanation: "SÁTIRA. O conteúdo é ficcional e feito para humor. O perigo ocorre quando pessoas compartilham isso acreditando ser verdade (o que acontece frequentemente)."
+  },
+  {
+    id: 5,
+    source: "Portal de Tecnologia",
+    avatar: "💻",
+    image: "🤖📱",
+    watermark: "Foto: Divulgação Apple",
+    title: "Nova atualização de celular usa microfone para gravar conversas e vender dados",
+    excerpt: "Especialista em segurança alerta que o novo app do sistema operacional ativa o mic mesmo em modo avião.",
+    isFake: true,
+    type: "misleading",
+    tools: {
+      source: "O 'especialista' citado é um blogueiro sem formação em segurança digital, conhecido por teorias da conspiração.",
+      image: "A foto é real, mas é de um evento de lançamento de produto, não tem relação com espionagem.",
+      crossCheck: "Empresas de segurança cibernética (Kaspersky, McAfee) analisaram o código e não encontraram essa funcionalidade."
+    },
+    explanation: "ENGANOSO. Usa um elemento real (a foto do celular) para sustentar uma alegação falsa e sem provas técnicas, gerando pânico injustificado."
+  }
+];
+
+// ============ ESTADO DO JOGO ============
+let currentIndex = 0;
+let score = 100;
+let shuffledScenarios = [];
+const TOOL_COST = 5; // Custo de cada dica
+
+// ============ LÓGICA DO JOGO ============
+function initGame() {
+  shuffledScenarios = [...scenarios].sort(() => Math.random() - 0.5);
+  currentIndex = 0;
+  score = 100;
+  updateStats();
+  loadScenario();
+}
+
+function updateStats() {
+  document.getElementById('score').textContent = score;
+  document.getElementById('remaining').textContent = shuffledScenarios.length - currentIndex;
+}
+
+function loadScenario() {
+  if (currentIndex >= shuffledScenarios.length) {
+    endGame();
+    return;
+  }
+
+  const data = shuffledScenarios[currentIndex];
+  const gameArea = document.getElementById('gameArea');
+  
+  gameArea.innerHTML = `
+    <div class="news-card">
+      <div class="news-header">
+        <div class="news-avatar">${data.avatar}</div>
+        <div>
+          <div style="font-weight:bold; color:#050505;">${data.source}</div>
+          <div>Patrocinado • 2h</div>
+        </div>
+      </div>
+      <div class="news-image">
+        ${data.image}
+        <div class="watermark">${data.watermark}</div>
+      </div>
+      <div class="news-content">
+        <h3 class="news-title">${data.title}</h3>
+        <p class="news-excerpt">${data.excerpt}</p>
+        
+        <div class="tools">
+          <button class="tool-btn" onclick="useTool('source')">🔍 Checar Fonte<span class="tool-cost">(-${TOOL_COST})</span></button>
+          <button class="tool-btn" onclick="useTool('image')">🖼️ Origem da Imagem<span class="tool-cost">(-${TOOL_COST})</span></button>
+          <button class="tool-btn" onclick="useTool('crossCheck')">📰 Outros Veículos<span class="tool-cost">(-${TOOL_COST})</span></button>
+        </div>
+        <div id="toolResult" class="tool-result"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn btn-share" onclick="makeDecision('share')">✅ Compartilhar</button>
+      <button class="action-btn btn-deny" onclick="makeDecision('deny')">🚨 Denunciar</button>
+    </div>
+  `;
+}
+
+function useTool(tool) {
+  const data = shuffledScenarios[currentIndex];
+  const resultBox = document.getElementById('toolResult');
+  resultBox.style.display = 'block';
+  
+  // Desabilitar todos os botões de ferramentas após usar
+  const toolButtons = document.querySelectorAll('.tool-btn');
+  toolButtons.forEach(btn => btn.disabled = true);
+  
+  // Cobrar o custo da dica
+  score -= TOOL_COST;
+  updateStats();
+  
+  let text = "";
+  if (tool === 'source') text = "🔎 <b>Fonte:</b> " + data.tools.source;
+  if (tool === 'image') text = "🔎 <b>Imagem:</b> " + data.tools.image;
+  if (tool === 'crossCheck') text = "🔎 <b>Cruzamento:</b> " + data.tools.crossCheck;
+  
+  resultBox.innerHTML = text;
+}
+
+function makeDecision(decision) {
+  const data = shuffledScenarios[currentIndex];
+  let isCorrect = false;
+  let message = "";
+  let icon = "";
+
+  // Lógica de pontuação
+  if (data.type === 'fake' || data.type === 'manipulated' || data.type === 'misleading') {
+    if (decision === 'deny') {
+      isCorrect = true;
+      score += 20;
+      icon = "🚨";
+      message = "Excelente! Você identificou a desinformação e evitou que ela se espalhasse.";
+    } else { // share
+      isCorrect = false;
+      score -= 25;
+      icon = "❌";
+      message = "Cuidado! Você compartilhou uma informação falsa, contribuindo para a desinformação.";
+    }
+  } 
+  else if (data.type === 'real') {
+    if (decision === 'share') {
+      isCorrect = true;
+      score += 15;
+      icon = "✅";
+      message = "Perfeito! Informação verificada e verdadeira. Compartilhar ajuda a espalhar fatos.";
+    } else { // deny
+      isCorrect = false;
+      score -= 10;
+      icon = "⚠️";
+      message = "Esta informação era verdadeira. Denunciar fatos reais prejudica o ecossistema de informação.";
+    }
+  }
+  else if (data.type === 'satire') {
+    if (decision === 'deny') {
+      isCorrect = true;
+      score += 15;
+      icon = "🎭";
+      message = "Muito bem! Sátira é humor, não jornalismo. Denunciar ajuda a evitar confusão.";
+    } else { // share
+      isCorrect = false;
+      score -= 20;
+      icon = "❌";
+      message = "Atenção! Você caiu na pegadinha. Compartilhar sátira como verdade gera confusão.";
+    }
+  }
+
+  // Limitar score entre 0 e 150
+  score = Math.max(0, Math.min(150, score));
+  updateStats();
+
+  // Mostrar Modal
+  document.getElementById('modalIcon').textContent = icon;
+  document.getElementById('modalTitle').textContent = isCorrect ? "Boa Análise!" : "Ops! Você foi enganado(a)";
+  document.getElementById('modalTitle').style.color = isCorrect ? "var(--real)" : "var(--fake)";
+  document.getElementById('modalText').innerHTML = `<b>Veredito:</b> ${data.explanation}<br><br><i>${message}</i>`;
+  document.getElementById('feedbackModal').classList.add('active');
+}
+
+function nextScenario() {
+  document.getElementById('feedbackModal').classList.remove('active');
+  currentIndex++;
+  loadScenario();
+}
+
+function endGame() {
+  document.getElementById('gameArea').style.display = 'none';
+  document.getElementById('endScreen').classList.add('active');
+  document.getElementById('finalScore').textContent = score;
+  
+  let msg = "";
+  if (score >= 120) msg = "Você é um mestre da verificação! Dificilmente cairá em fake news.";
+  else if (score >= 80) msg = "Bom trabalho! Você tem senso crítico, mas fique atento a detalhes.";
+  else if (score >= 50) msg = "Razoável. Você acertou algumas, mas a desinformação te pegou em momentos importantes.";
+  else msg = "Cuidado! A desinformação te dominou. Lembre-se: na dúvida, NÃO compartilhe. Sempre verifique a fonte.";
+  
+  document.getElementById('finalMessage').textContent = msg;
+}
+
+// Iniciar
+initGame();
+</script>
+</body>
+</html>

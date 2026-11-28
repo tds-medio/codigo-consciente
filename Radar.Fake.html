@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar Fake — Portal Editorial de Checagem e Alfabetização Midiática</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="public/images/1000409807.ico">
+    <style>
+        :root {
+            --bg-editorial: #090d16;
+            --bg-surface: #111827;
+            --bg-elevated: #182234;
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --accent-amber: #f59e0b;
+            --accent-sky: #38bdf8;
+            --accent-emerald: #10b981;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-editorial);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.08), transparent 36%),
+                radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.08), transparent 38%),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.55), rgba(9, 13, 22, 0.98));
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-editorial {
+            font-family: 'Newsreader', Georgia, serif;
+        }
+
+        .font-mono-label {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Barra de Navegação Editorial Superior -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#topo" class="flex items-center gap-3 text-left rounded-xl p-1 -ml-1 hover:bg-slate-900/80 transition">
+                <div class="w-10 h-10 rounded-lg overflow-hidden border border-purple-400/50 shadow-sm shrink-0 bg-purple-950/70">
+                    <img
+                        src="public/images/1000409807.jpg"
+                        alt="Logo Detetives Digitais — Fake News"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <div class="leading-tight">
+                    <span class="font-editorial font-extrabold text-lg sm:text-xl tracking-tight text-white block">Radar Fake</span>
+                    <span class="font-mono-label text-[10px] uppercase tracking-widest text-slate-400 hidden sm:block">Edição &amp; Verificação</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navegação editorial" class="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                <a href="index.html">Início</a>
+                <a href="#introducao" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Introdução</a>
+                <a href="#anatomia" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Como Opera</a>
+                <a href="#protocolo" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Checagem</a>
+                <a href="#noticias-reais" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Notícias Reais</a>
+                <a href="#combater" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Como Combater</a>
+                <a href="#glossario" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Armadilhas Comuns</a>
+                <a href="#jogos" class="px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 transition">Jogos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="topo" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+        <!-- Introdução Superior: Detetives Digitais -->
+        <section id="introducao" class="rounded-2xl bg-slate-900/75 border border-amber-500/25 p-6 sm:p-9 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-label text-amber-400 uppercase tracking-wider">
+                <span>Introdução • Detetives Digitais – Laboratório de Combate às Fake News</span>
+                <span class="text-slate-400">Investigação, Crítica e Responsabilidade</span>
+            </div>
+
+            <div class="space-y-3">
+                <h1 class="font-editorial text-3xl sm:text-5xl font-extrabold text-white leading-[1.15]">
+                    A verdade está em suas mãos! Você consegue descobrir o que é verdadeiro ou falso na internet?
+                </h1>
+            </div>
+
+            <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p>
+                    Todos os dias, milhares de informações circulam pela internet, pelas redes sociais e pelos aplicativos de mensagens. Notícias, vídeos, imagens e mensagens chegam até nós em poucos segundos. Mas será que tudo o que encontramos na internet é verdadeiro?
+                </p>
+                <p>
+                    Em meio a tantas informações, as chamadas Fake News (notícias falsas) representam um grande desafio para a sociedade. Elas podem enganar pessoas, espalhar boatos, provocar confusão e influenciar decisões.
+                </p>
+                <p>
+                    Pensando nisso, nasceu o projeto <strong>Detetives Digitais – Laboratório de Combate às Fake News</strong>, uma iniciativa que une tecnologia, investigação e conhecimento para ensinar, de forma divertida e interativa, como identificar informações falsas e verificar a confiabilidade das notícias que circulam no mundo digital.
+                </p>
+                <p>
+                    Aqui, você será convidado a assumir o papel de um verdadeiro detetive digital! Por meio de um jogo interativo, deverá analisar diferentes situações, investigar informações e descobrir se cada notícia é verdadeira, falsa ou se não é possível confirmar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+                <div class="lg:col-span-6 rounded-xl bg-slate-950/80 border border-slate-800 p-5 sm:p-6 space-y-3">
+                    <h2 class="font-editorial text-xl sm:text-2xl font-bold text-amber-300">
+                        Prepare-se para o desafio!
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Durante essa experiência, você encontrará:
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-200 list-disc list-inside marker:text-amber-400">
+                        <li>15 ou mais desafios para testar sua capacidade de investigação.</li>
+                        <li>Perguntas interativas para desenvolver seu pensamento crítico.</li>
+                        <li>Sistema de pontuação para acompanhar seu desempenho.</li>
+                        <li>Explicações educativas para aprender com cada resposta.</li>
+                        <li>Dicas de segurança para verificar informações antes de compartilhá-las.</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-6 rounded-xl bg-slate-950/80 border border-slate-800 p-5 sm:p-6 space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-sky-300">
+                            Uma missão para todos!
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Nosso objetivo é mostrar que, antes de acreditar ou compartilhar uma informação, precisamos investigar, questionar e buscar fontes confiáveis.
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Afinal, ser um bom detetive digital não significa apenas acertar as respostas, mas desenvolver a capacidade de pensar criticamente e agir com responsabilidade no ambiente virtual.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-950/90 border-l-4 border-amber-400 p-5 sm:p-6 space-y-3 text-slate-200">
+                <p class="text-sm sm:text-base leading-relaxed">
+                    <strong class="text-amber-300">Atenção, investigadores!</strong> Uma notícia pode parecer verdadeira, mas esconder informações falsas. Por isso, não tenha pressa: analise cada detalhe antes de tomar sua decisão.
+                </p>
+                <p class="font-editorial text-lg sm:text-xl font-bold text-white leading-snug">
+                    Investigue antes de compartilhar. Questione antes de acreditar. A verdade começa com você!
+                </p>
+                <p class="text-sm sm:text-base font-semibold text-amber-300 pt-1">
+                    Você é um Detetive das Fake News? Entre no jogo, aceite o desafio e descubra se você está preparado para combater a desinformação!
+                </p>
+            </div>
+        </section>
+
+        <!-- Cabeçalho Editorial -->
+        <section class="border-b border-slate-800/90 pb-9 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-label text-amber-400/90 uppercase tracking-wider">
+                <span>Dossiê Editorial • Alfabetização Midiática</span>
+                <span class="text-slate-400">Guia Completo de Leitura Crítica</span>
+            </div>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-extrabold text-white leading-[1.15] max-w-4xl">
+                Entender como a desinformação se espalha é o primeiro passo para freá-la.
+            </h2>
+            <div class="space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed max-w-4xl">
+                <p>
+                    O <strong>Radar Fake</strong> é um espaço editorial dedicado a explicar, com clareza e profundidade, como boatos, manipulações de contexto, golpes digitais e conteúdos sensacionalistas ganham tração nas redes sociais e nos aplicativos de mensagens — e, igualmente importante, como identificar relatos jornalísticos confiáveis e dados verificados no dia a dia.
+                </p>
+                <p>
+                    Diferentemente de um erro comum ou de uma opinião divergente, a desinformação costuma ser construída ou reaproveitada para explorar emoções rápidas, distorcer fatos reais ou simular autoridade. Desenvolver o hábito da pausa e da verificação não exige conhecimento técnico avançado: exige método, atenção a detalhes e responsabilidade antes de repassar qualquer informação.
+                </p>
+            </div>
+        </section>
+
+        <!-- Seção 01: Anatomia da Desinformação -->
+        <section id="anatomia" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                    <span class="font-mono-label text-xs text-amber-400 uppercase tracking-wider">01 / ANATOMIA DA DESINFORMAÇÃO</span>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Como a desinformação opera</h2>
+                </div>
+                <span class="text-xs text-slate-400">Padrões recorrentes em conteúdos enganosos</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-3">
+                    <span class="font-mono-label text-xs text-amber-400 uppercase tracking-wider">Gatilho Emocional</span>
+                    <h3 class="font-editorial text-xl font-bold text-white">Urgência e indignação</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Boatos costumam acionar medo, raiva, revolta ou senso de emergência imediata para que o leitor encaminhe o conteúdo antes de conferir a origem. Frases como "repasse antes que apaguem", "ninguém está mostrando" ou "últimas horas" pressionam o impulso automático e reduzem a análise crítica.
+                    </p>
+                    <p class="text-xs text-slate-400 leading-relaxed border-t border-slate-800/90 pt-3">
+                        Quanto mais forte é a carga emocional de uma postagem, maior deve ser o cuidado ao verificar se o relato procede.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-3">
+                    <span class="font-mono-label text-xs text-sky-400 uppercase tracking-wider">Contexto Distorcido</span>
+                    <h3 class="font-editorial text-xl font-bold text-white">Fatos fora de época ou lugar</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Fotos antigas, vídeos de outros países, cortes fora de sequência ou trechos isolados de relatórios ganham legendas novas para simular crises atuais, decisões inexistentes ou promessas falsas. Muitas vezes, a imagem ou o documento até existe, mas foi deslocado de seu verdadeiro contexto.
+                    </p>
+                    <p class="text-xs text-slate-400 leading-relaxed border-t border-slate-800/90 pt-3">
+                        Tirar uma informação do seu tempo, local ou proporção real é uma das formas mais frequentes de enganar.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-3">
+                    <span class="font-mono-label text-xs text-emerald-400 uppercase tracking-wider">Imitação de Autoridade</span>
+                    <h3 class="font-editorial text-xl font-bold text-white">Domínios e apelos falsos</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Endereços parecidos com portais jornalísticos, bancos ou órgãos públicos tentam capturar cliques, dados pessoais ou transferências financeiras. Também surgem perfis que imitam especialistas, cientistas ou instituições para emprestar credibilidade artificial a alegações sem base.
+                    </p>
+                    <p class="text-xs text-slate-400 leading-relaxed border-t border-slate-800/90 pt-3">
+                        A aparência profissional de um texto ou site nunca substitui a checagem direta da origem.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção 02: Protocolo Prático de Verificação -->
+        <section id="protocolo" class="rounded-2xl bg-slate-900/65 border border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                    <span class="font-mono-label text-xs text-amber-400 uppercase tracking-wider">02 / PROTOCOLO DE CHECAGEM</span>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Quatro perguntas antes de compartilhar</h2>
+                </div>
+                <p class="text-xs text-slate-400">Hábito editorial essencial em redes e mensageiros</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-5 space-y-2.5">
+                    <span class="font-mono-label text-xs font-bold text-amber-400">PERGUNTA 01</span>
+                    <h3 class="font-semibold text-white text-sm">Quem publicou e qual é a URL?</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Verifique o domínio completo, a autoria e se há respaldo em fontes ou instituições verificáveis. Desconfie de links encurtados, endereços com grafia alterada ou páginas sem identificação editorial.
+                    </p>
+                </div>
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-5 space-y-2.5">
+                    <span class="font-mono-label text-xs font-bold text-sky-400">PERGUNTA 02</span>
+                    <h3 class="font-semibold text-white text-sm">Quando isso realmente ocorreu?</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Confira datas de publicação, atualizações e registros visuais para evitar repassar notícias antigas como atuais. Um aviso ou evento de anos atrás pode estar sendo reaproveitado sem menção à data original.
+                    </p>
+                </div>
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-5 space-y-2.5">
+                    <span class="font-mono-label text-xs font-bold text-emerald-400">PERGUNTA 03</span>
+                    <h3 class="font-semibold text-white text-sm">O texto confirma a manchete?</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Títulos sensacionalistas frequentemente exageram, simplificam ou invertem o que consta no corpo do texto, em um estudo científico ou em um relatório oficial. Leia além do título antes de tirar conclusões.
+                    </p>
+                </div>
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-5 space-y-2.5">
+                    <span class="font-mono-label text-xs font-bold text-rose-400">PERGUNTA 04</span>
+                    <h3 class="font-semibold text-white text-sm">Há pedido de pressa ou vantagem?</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Correntes com "repasse antes que apaguem", promessas de dinheiro fácil ou cobranças de taxa para liberar valores são sinais de alerta. Fraudes costumam combinar urgência com pedido de dados ou dinheiro.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 03: Como Reconhecer uma Notícia Real + Exemplos -->
+        <section id="noticias-reais" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                    <span class="font-mono-label text-xs text-emerald-400 uppercase tracking-wider">03 / SINAIS DE CREDIBILIDADE E EXEMPLOS REAIS</span>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Como reconhecer uma notícia real</h2>
+                </div>
+                <span class="text-xs text-slate-400">Critérios editoriais e modelos de informação verificável</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="rounded-2xl bg-slate-900/80 border border-emerald-500/25 p-6 space-y-3">
+                    <span class="font-mono-label text-xs text-emerald-400 uppercase tracking-wider">Transparência e Autoria</span>
+                    <h3 class="font-editorial text-xl font-bold text-white">Fontes identificadas e dados verificáveis</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Notícias confiáveis indicam quem apurou ou publicou, apresentam datas claras, citam documentos, estudos, órgãos oficiais ou testemunhas identificadas e mantêm coerência entre título e texto. Quando há dúvida ou lacuna de informação, o relato costuma explicitar o que já foi confirmado e o que ainda está em apuração.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-slate-900/80 border border-sky-500/25 p-6 space-y-3">
+                    <span class="font-mono-label text-xs text-sky-400 uppercase tracking-wider">Proporção e Contexto</span>
+                    <h3 class="font-editorial text-xl font-bold text-white">Equilíbrio sem alarmismo artificial</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Em vez de prometer curas instantâneas, soluções absolutas ou pânico sem base, o relato jornalístico situa o fato no tempo e no espaço, explica limitações metodológicas ou operacionais e permite conferir a informação em mais de um veículo ou fonte primária independente.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Exemplos de Notícias Reais e Como se Apresentam -->
+            <div class="rounded-2xl bg-slate-900/65 border border-slate-800 p-6 sm:p-8 space-y-5">
+                <div class="border-b border-slate-800 pb-4">
+                    <span class="font-mono-label text-xs text-emerald-400 uppercase tracking-wider">EXEMPLOS PRÁTICOS DE RELATOS CONFIÁVEIS</span>
+                    <h3 class="font-editorial text-xl sm:text-2xl font-bold text-white mt-1">Como se parece uma informação real e bem apurada</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Os exemplos abaixo ilustram a estrutura típica de notícias e comunicados confiáveis, destacando os sinais que sustentam sua credibilidade.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <article class="rounded-xl bg-slate-950/80 border border-slate-800 p-5 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono-label text-emerald-400">
+                                <span>CIÊNCIA &amp; AMBIENTE</span>
+                                <span class="text-slate-400">DADOS ABERTOS</span>
+                            </div>
+                            <h4 class="font-editorial text-lg font-bold text-white leading-snug">
+                                "Instituto público divulga relatório trimestral com metodologia aberta sobre cobertura vegetal"
+                            </h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                O texto detalha o período analisado, explica os critérios técnicos utilizados, apresenta comparações históricas e aponta onde consultar os dados originais.
+                            </p>
+                        </div>
+                        <p class="text-[11px] text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-3 leading-relaxed">
+                            <strong>Por que é um sinal de credibilidade:</strong> há transparência metodológica, recorte temporal definido e possibilidade de auditoria pública.
+                        </p>
+                    </article>
+
+                    <article class="rounded-xl bg-slate-950/80 border border-slate-800 p-5 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono-label text-sky-400">
+                                <span>SAÚDE PÚBLICA</span>
+                                <span class="text-slate-400">EVIDÊNCIA CLÍNICA</span>
+                            </div>
+                            <h4 class="font-editorial text-lg font-bold text-white leading-snug">
+                                "Estudo clínico avalia eficácia de protocolo em grupo específico e aponta necessidade de novas etapas"
+                            </h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A reportagem informa o tamanho da amostra, o tipo de avaliação realizada, as limitações dos resultados e o posicionamento de especialistas da área.
+                            </p>
+                        </div>
+                        <p class="text-[11px] text-sky-300/90 bg-sky-500/10 border border-sky-500/20 rounded-lg p-3 leading-relaxed">
+                            <strong>Por que é um sinal de credibilidade:</strong> evita promessas absolutas ou curas milagrosas e respeita as nuances e limites da ciência.
+                        </p>
+                    </article>
+
+                    <article class="rounded-xl bg-slate-950/80 border border-slate-800 p-5 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono-label text-amber-400">
+                                <span>SERVIÇOS &amp; CIDADANIA</span>
+                                <span class="text-slate-400">CANAL OFICIAL</span>
+                            </div>
+                            <h4 class="font-editorial text-lg font-bold text-white leading-snug">
+                                "Órgão responsável publica calendário, regras de inscrição e canais oficiais de atendimento"
+                            </h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A publicação traz datas oficiais, requisitos claros, orientações gratuitas e indica o endereço institucional direto, sem exigir pagamentos antecipados por mensagens.
+                            </p>
+                        </div>
+                        <p class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 leading-relaxed">
+                            <strong>Por que é um sinal de credibilidade:</strong> apresenta informações verificáveis, prazos concretos e ausência de armadilhas financeiras.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 04: Como Combater a Desinformação no Dia a Dia -->
+        <section id="combater" class="rounded-2xl bg-slate-900/65 border border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                    <span class="font-mono-label text-xs text-amber-400 uppercase tracking-wider">04 / COMO COMBATER</span>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Atitudes que interrompem o ciclo do boato</h2>
+                </div>
+                <p class="text-xs text-slate-400">Combater fake news começa antes do clique em encaminhar</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-5 space-y-2.5">
+                    <span class="font-mono-label text-xs font-bold text-amber-400">PASSO 01 • PAUSA</span>
+                    <h3 class="font-semibold text-white text-sm">Quebre a cadeia de encaminhamento</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Se você não tem certeza da veracidade, não repasse. Muitos boatos perdem força rapidamente quando deixam de ser encaminhados em grupos de família, trabalho, vizinhança ou estudo.
+                    </p>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Esperar alguns minutos para checar pode evitar que uma mentira alcance dezenas ou centenas de pessoas conhecidas.
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-5 space-y-2.5">
+                    <span class="font-mono-label text-xs font-bold text-emerald-400">PASSO 02 • CORREÇÃO CLARA</span>
+                    <h3 class="font-semibold text-white text-sm">Responda com contexto, não com briga</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Ao ver um boato próximo, compartilhe o dado correto ou aponte a inconsistência de forma objetiva e cordial, evitando repetir a manchete falsa como se fosse verdade ou constranger quem enviou.
+                    </p>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Uma correção tranquila e baseada em fatos costuma ser muito mais eficaz do que um debate hostil.
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-5 space-y-2.5">
+                    <span class="font-mono-label text-xs font-bold text-sky-400">PASSO 03 • DENÚNCIA E HÁBITO</span>
+                    <h3 class="font-semibold text-white text-sm">Reporte fraudes e consulte fontes primárias</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Use ferramentas de denúncia das plataformas para conteúdos enganosos ou golpes, confira imagens antigas por busca reversa e busque páginas oficiais diretamente no navegador em vez de clicar em links duvidosos.
+                    </p>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Fortalecer o repertório de fontes confiáveis torna a checagem mais rápida a cada semana.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 05: Armadilhas Mais Comuns no Ambiente Digital -->
+        <section id="glossario" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                    <span class="font-mono-label text-xs text-sky-400 uppercase tracking-wider">05 / ARMADILHAS FREQUENTES</span>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Formatos que exigem atenção redobrada</h2>
+                </div>
+                <span class="text-xs text-slate-400">Como distinguir exageros, montagens e golpes</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-2.5">
+                    <h3 class="font-editorial text-lg font-bold text-white">Manchetes sensacionalistas e clickbait</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Títulos construídos para provocar espanto ou curiosidade extrema muitas vezes distorcem o conteúdo real do texto. É comum que a manchete afirme algo definitivo ou chocante enquanto o corpo da matéria traz ressalvas, hipóteses ou números bem diferentes.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-2.5">
+                    <h3 class="font-editorial text-lg font-bold text-white">Gráficos cortados e números fora de escala</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Estatísticas apresentadas sem período de comparação, sem base populacional ou com escalas visuais ajustadas para exagerar diferenças podem induzir a conclusões equivocadas mesmo quando há algum número real envolvido.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-2.5">
+                    <h3 class="font-editorial text-lg font-bold text-white">Imagens, áudios e vídeos manipulados ou antigos</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Registros visuais e sonoros podem ser editados, tirados de contexto ou produzidos com ferramentas digitais. Sempre observe detalhes incoerentes, ausência de data confiável e confirmação em fontes independentes antes de assumir que o registro é atual e autêntico.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-2.5">
+                    <h3 class="font-editorial text-lg font-bold text-white">Falsas promessas financeiras e golpes de urgência</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Mensagens que prometem dinheiro rápido, benefícios extraordinários, prêmios por encaminhamento ou ameaçam bloqueios imediatos costumam ser iscas para roubar dados pessoais, senhas ou pagamentos antecipados.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Formulário -->
+        <section id="formulario" class="rounded-2xl bg-slate-900/80 border border-sky-500/35 p-6 sm:p-8 space-y-5">
+            <div class="text-center space-y-2">
+                <span class="font-mono-label text-xs text-sky-300 uppercase tracking-wider">FORMULÁRIO</span>
+                <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">Acesse o Formulário</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">Leia o QR Code com a câmera do celular ou clique no botão para abrir o formulário.</p>
+            </div>
+            <div class="flex flex-col items-center gap-4">
+                <a href="https://forms.gle/wDtnxrz1fQxTMgCGA" target="_blank" rel="noopener noreferrer" class="block rounded-2xl bg-white p-3 shadow-lg hover:scale-[1.02] transition-transform" aria-label="Abrir formulário pelo QR Code">
+                    <img src="public/images/fake.svg" alt="QR Code para acessar o formulário" class="w-56 h-56 sm:w-64 sm:h-64 object-contain" />
+                </a>
+                <a href="https://forms.gle/wDtnxrz1fQxTMgCGA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 hover:bg-sky-400 px-6 py-3 text-sm font-bold text-slate-950 transition">
+                    Abrir Formulário <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Seção 06: Jogos Hospedados -->
+        <section id="jogos" class="rounded-2xl bg-slate-900/80 border border-amber-500/35 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <span class="font-mono-label text-xs text-amber-400 uppercase tracking-wider">06 / LABORATÓRIO INTERATIVO</span>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Jogos Hospedados no Site</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Escolha um dos jogos abaixo. Cada link abre o jogo em uma nova guia.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Links para abrir os jogos em novas guias -->
+            <div id="hosted-games-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Editorial -->
+    <footer class="border-t border-slate-800/90 bg-slate-950/90 py-6 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <span>Radar Fake • Portal Editorial de Alfabetização Midiática</span>
+            <span>Verifique sempre a origem antes de compartilhar.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Cada jogo é um arquivo independente dentro da pasta /jogos.
+        const HOSTED_GAMES = [
+            { id: 'cacador-de-fakes', title: 'Caçador de Fakes', url: 'jogos/cacador-de-fakes.html' },
+            { id: 'cacadores-de-fake-news', title: 'Caçadores de Fake News', url: 'jogos/cacadores-de-fake-news.html' },
+            { id: 'defesa-viral-2', title: 'Defesa Viral', url: 'jogos/defesa-viral-2.html' },
+            { id: 'detetive-de-noticias-3', title: 'Detetive de Notícias', url: 'jogos/detetive-de-noticias-3.html' },
+            { id: 'escape-fake-news', title: 'Escape Fake News', url: 'jogos/escape-fake-news.html' },
+            { id: 'fato-ou-fake-2', title: 'Fato ou Fake', url: 'jogos/fato-ou-fake-2.html' },
+            { id: 'info-cacador', title: 'Info Caçador', url: 'jogos/info-cacador.html' }
+        ];
+
+        function renderHostedGamesTabs() {
+            const tabsEl = document.getElementById('hosted-games-tabs');
+            if (!tabsEl) return;
+            tabsEl.innerHTML = '';
+
+            HOSTED_GAMES.forEach((game) => {
+                const link = document.createElement('a');
+                link.href = game.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'group flex items-center justify-between gap-3 rounded-xl bg-slate-950/75 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/60 p-4 text-sm font-semibold text-slate-100 transition';
+                const name = document.createElement('span');
+                name.textContent = game.title;
+                const icon = document.createElement('span');
+                icon.textContent = '↗';
+                icon.className = 'text-amber-400 text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5';
+                link.append(name, icon);
+                tabsEl.appendChild(link);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderHostedGamesTabs);
+    </script>
+</body>
+</html>
