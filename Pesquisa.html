@@ -278,27 +278,64 @@ footer p{
 <body>
 <header  id="topo">
 	<div class="eyebrow">Pesquisas</div>
-	<br><img src="public/images/Pesquisa.png" width="200" height="200" alt="Logo Detetives Digitais — Fake News" class="w-full h-full object-cover">
+	  <br><img src="public/images/Pesquisa.png" width="60" height="60" alt="Logo pesquisa — Pesquisas" style="object-fit: cover; border-radius: 50%;">
 	<h1>Painel de Gráficos</h1>
 	<p>Pesquisas, reflexões e propostas para uma cultura digital responsável, com participação das famílias e da comunidade escolar.</p>
 	<nav aria-label="Navegação das seções">
 		<a href="index.html">Início</a>
-		<a href="#relacoes-familiares">Relações familiares</a>
-		<a href="#fake-news">Fake News</a>
-		<a href="#seguranca">Segurança Digital</a>
-		<a href="#comunidade">Escola e Comunidade</a>
 	</nav>
 </header>
 <main>
+
+	<section class="exposicao-tecnologia">
+		<h2>Tecnologia, Cidadania e Convivência: Explore os Resultados do Nosso Projeto</h2>
+
+		<p>A tecnologia faz parte da nossa rotina, mas como ela tem impactado a nossa convivência, a forma como nos informamos e a nossa segurança? Reunimos dados reais, atividades práticas e propostas de ação para ajudar você e sua família a navegarem no mundo digital com mais equilíbrio e responsabilidade.</p>
+
+		<p>Confira os quatro pilares que você vai encontrar nesta exposição:</p>
+
+		<ul>
+			<li>
+				<strong>Relações Familiares:</strong> Veja os resultados das nossas pesquisas sobre o impacto das telas dentro de casa. Apresentamos situações do dia a dia que mostram como a tecnologia pode aproximar e facilitar a comunicação, mas também como o uso sem equilíbrio pode afastar quem está por perto.
+			</li>
+			<li>
+				<strong>Fake News:</strong> Muito além de conferir os dados das nossas pesquisas sobre desinformação, aqui você testa seus conhecimentos na prática. Participe de um jogo interativo onde o desafio é analisar notícias, identificar o que é verdadeiro, falso ou duvidoso e justificar as suas escolhas.
+			</li>
+			<li>
+				<strong>Segurança Digital:</strong> Entenda o cenário atual através dos nossos gráficos de pesquisa e aprenda a se proteger. Fazemos uma demonstração prática dos cuidados essenciais com senhas, proteção de dados pessoais, identificação de links suspeitos, prevenção contra golpes virtuais e controle da exposição nas redes sociais.
+			</li>
+			<li>
+				<strong>Escola e Comunidade:</strong> A educação digital é um trabalho em equipe. Além de apresentar os dados levantados sobre o tema, trazemos propostas concretas para fortalecer o diálogo entre família e escola, ampliando a participação de todos e a atuação do Conselho Escolar na construção de uma cultura digital mais saudável e responsável.
+			</li>
+		</ul>
+	</section>
+
+
 	<div class="intro">
 		<h2>Tecnologia, informação e participação</h2>
 		<p>Confira os conteúdos apresentados em cada tema. Os gráficos e materiais incorporados são carregados diretamente das planilhas.</p>
 	</div>
 
-<div class="container-secoes">
+	<div class="container-secoes">
+
+		<div style="display: flex; justify-content: center; align-items: center; margin: 16px 0;">
+			<img src="public/images/Pesquisa.png" width="200" height="200" alt="Logo pesquisa — Pesquisas" style="object-fit: cover; border-radius: 50%;">
+		</div>
+
+
+		<!-- 1. A Listbox (Menu de Seleção) -->
+		<div style="margin: 20px 0; text-align: center;">
+			<label for="seletor-secoes" style="font-weight: bold; font-family: sans-serif;">Escolha um tema para visualizar:</label><br>
+			<select id="seletor-secoes" onchange="mostrarSecao()" style="padding: 10px; font-size: 16px; border-radius: 6px; width: 100%; max-width: 400px; margin-top: 8px;">
+				<option value="relacoes-familiares">Relações Familiares</option>
+				<option value="fake-news">Fake News</option>
+				<option value="seguranca">Segurança Digital</option>
+				<option value="comunidade">Escola e Comunidade</option>
+			</select>
+		</div>
 
     <!-- Seção 1: Relações Familiares -->
-    <section id="relacoes-familiares">
+    <section id="relacoes-familiares"  class="conteudo-secao">
     <div class="secao">
         <br><p><h2>Relações Familiares</h2> <br>Apresentação de gráficos com os resultados das pesquisas sobre: Relações familiares - Exposição de situações que mostram como a tecnologia pode contribuir para a comunicação, mas também prejudicar as relações familiares quando utilizada sem equilíbrio.</p>
         <br><p>Clique na imagem para abrir o gráfico de Relações Familiares</p>
@@ -306,29 +343,12 @@ footer p{
             <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
             	<img src="public/images/Escola_grafico.png" alt="Gráfico Relações Familiares" width="250" height="250" class="w-full h-full object-cover" style="display: block;">
             </div>
-        </a>
-
-        <!-- Item para voltar ao topo -->
-        <div style="text-align: right; margin-top: 20px;">
-        	<a href="#topo" style="
-        	display: inline-block;
-        	padding: 8px 16px;
-        	background-color: #1e3a8a;
-        	color: #ffffff;
-        	text-decoration: none;
-        	border-radius: 6px;
-        	font-family: sans-serif;
-        	font-size: 14px;
-        	font-weight: bold;"
-        	class="btn-voltar-topo">
-        	↑ Voltar ao topo
-        	</a>
-    	</div>        
+        </a>    
     </div>
     </section>
 
     <!-- Seção 2: Fake News -->
-    <section id="fake-news">
+    <section id="fake-news"  class="conteudo-secao">
     <div class="secao">
         <br><p><h2>Fake News</h2> <br>Jogo interativo no qual os visitantes deverão identificar informações verdadeiras, falsas ou duvidosas, justificando suas escolhas.</p>
         <br><p>Clique na imagem para abrir o gráfico de Fake News</p>
@@ -336,29 +356,12 @@ footer p{
             <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
             	<img src="public/images/Fake_News_grafico.png" alt="Gráfico Fake News" width="250" height="250" style="display: block">
             </div>
-        </a>
-
-        <!-- Item para voltar ao topo -->
-        <div style="text-align: right; margin-top: 20px;">
-        	<a href="#topo" style="
-        	display: inline-block;
-        	padding: 8px 16px;
-        	background-color: #1e3a8a;
-        	color: #ffffff;
-        	text-decoration: none;
-        	border-radius: 6px;
-        	font-family: sans-serif;
-        	font-size: 14px;
-        	font-weight: bold;"
-        	class="btn-voltar-topo">
-        	↑ Voltar ao topo
-        	</a>
-    	</div>        
+        </a>        
     </div>
     </section>
 
     <!-- Seção 3: Segurança Digital -->
-    <section id="seguranca">
+    <section id="seguranca"  class="conteudo-secao">
     <div class="secao">
         <br><p><h2>Segurança Digital</h2> <br>Demonstração de cuidados com senhas, dados pessoais, links suspeitos, golpes virtuais e exposição nas redes sociais.</p>
        	<br><p>Clique na imagem para abrir o gráfico de Segurança Digital</p>
@@ -367,28 +370,11 @@ footer p{
             	<img src="public/images/Securanca_Digital_grafico.png" alt="Gráfico Segurança Digital" width="250" height="250" style="display: block">
             </div>
         </a>
-
-        <!-- Item para voltar ao topo -->
-        <div style="text-align: right; margin-top: 20px;">
-        	<a href="#topo" style="
-        	display: inline-block;
-        	padding: 8px 16px;
-        	background-color: #1e3a8a;
-        	color: #ffffff;
-        	text-decoration: none;
-        	border-radius: 6px;
-        	font-family: sans-serif;
-        	font-size: 14px;
-        	font-weight: bold;"
-        	class="btn-voltar-topo">
-        	↑ Voltar ao topo
-        	</a>
-    	</div>        
     </div>
     </section>
 
     <!-- Seção 4: Escola e Comunidade -->
-    <section id="comunidade">
+    <section id="comunidade"  class="conteudo-secao">
     <div class="secao">
         <br><p><h2>Escola e Comunidade</h2> <br>Apresentação de propostas para ampliar a participação das famílias, o diálogo com a escola e a atuação do Conselho Escolar na construção de uma cultura digital responsável.</p>
         <br><p>Clique na imagem para abrir o gráfico de Escola e Comunidade</p>
@@ -397,25 +383,26 @@ footer p{
             	<img src="public/images/Escola_grafico.png" alt="Gráfico Escola e Comunidade" width="250" height="250" style="display: block">
             </div>
         </a>
-
-        <!-- Item para voltar ao topo -->
-        <div style="text-align: right; margin-top: 20px;">
-        	<a href="#topo" style="
-        	display: inline-block;
-        	padding: 8px 16px;
-        	background-color: #1e3a8a;
-        	color: #ffffff;
-        	text-decoration: none;
-        	border-radius: 6px;
-        	font-family: sans-serif;
-        	font-size: 14px;
-        	font-weight: bold;"
-        	class="btn-voltar-topo">
-        	↑ Voltar ao topo
-        	</a>
-    	</div>    
     </div>
     </section>
+    <!-- 3. Script para fazer a troca funcionar -->
+    <script>
+    	function mostrarSecao() {
+    	    // Pega o valor selecionado na listbox
+    	        var selecao = document.getElementById("seletor-secoes").value;
+
+    	    // Pega todas as seções que têm a classe 'conteudo-secao'
+    	        var secoes = document.getElementsByClassName("conteudo-secao");
+    
+    		// Esconde todas as seções
+    	        for (var i = 0; i < secoes.length; i++) {
+    	        	secoes[i].style.display = "none";
+    	        }
+    
+    		// Mostra apenas a seção que tem o mesmo ID do valor selecionado
+    	        document.getElementById(selecao).style.display = "block";
+    	    }
+    	</script>
 </div>
 </body>
 </html>
