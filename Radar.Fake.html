@@ -48,21 +48,22 @@
 <body class="flex flex-col min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
     <!-- Barra de Navegação Editorial Superior -->
-    <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="#topo" class="flex items-center gap-3 text-left rounded-xl p-1 -ml-1 hover:bg-slate-900/80 transition">
-                <div class="w-10 h-10 rounded-lg overflow-hidden border border-purple-400/50 shadow-sm shrink-0 bg-purple-950/70">
-                    <img
-                        src="public/images/1000409807.jpg"
-                        alt="Logo Detetives Digitais — Fake News"
-                        class="w-full h-full object-cover"
-                    >
-                </div>
-                <div class="leading-tight">
-                    <span class="font-editorial font-extrabold text-lg sm:text-xl tracking-tight text-white block">Radar Fake</span>
-                    <span class="font-mono-label text-[10px] uppercase tracking-widest text-slate-400 hidden sm:block">Edição &amp; Verificação</span>
-                </div>
-            </a>
+        <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Logo -->
+        <a href="#topo" class="flex items-center gap-3 text-left rounded-xl p-1 -ml-1 hover:bg-slate-900/80 transition">
+            <div class="w-10 h-10 rounded-lg overflow-hidden border border-purple-400/50 shadow-sm shrink-0 bg-purple-950/70">
+                <img
+                    src="public/images/1000409807.jpg"
+                    alt="Logo Detetives Digitais — Fake News"
+                    class="w-full h-full object-cover"
+                >
+            </div>
+            <div class="leading-tight">
+                <span class="font-editorial font-extrabold text-lg sm:text-xl tracking-tight text-white block">Radar Fake</span>
+                <span class="font-mono-label text-[10px] uppercase tracking-widest text-slate-400 hidden sm:block">Edição &amp; Verificação</span>
+            </div>
+        </a>
 
             <nav aria-label="Navegação editorial" class="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-300">
                 <a href="index.html">Início</a>
@@ -77,6 +78,52 @@
         </div>
     </header>
 
+            <!-- Botão Hambúrguer (Aparece apenas no celular/telas menores que 'md') -->
+        <button 
+            id="btn-menu-mobile" 
+            type="button" 
+            aria-label="Abrir menu" 
+            aria-expanded="false"
+            class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800/70 hover:text-white transition focus:outline-none"
+        >
+            <!-- Ícone de 3 traços igual ao da imagem -->
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown (Fica oculto até clicar no botão) -->
+    <nav id="menu-mobile" aria-label="Navegação mobile" class="hidden md:hidden border-t border-slate-800/90 bg-slate-950 px-4 py-3 space-y-1 text-sm font-semibold text-slate-300">
+        <a href="index.html" class="block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Início</a>
+        <a href="#introducao" class="block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Introdução</a>
+        <a href="#anatomia" class="block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Como Opera</a>
+        <a href="#protocolo" class="block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Checagem</a>
+        <a href="#noticias-reais" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Notícias Reais</a>
+        <a href="#combater" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Como Combater</a>
+        <a href="#glossario" class="px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-white transition">Armadilhas Comuns</a>
+        <a href="#jogos" class="px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 transition">Jogos</a>
+    </nav>
+</header>
+
+<!-- Script para abrir e fechar o menu ao clicar -->
+<script>
+    const btnMobile = document.getElementById('btn-menu-mobile');
+    const menuMobile = document.getElementById('menu-mobile');
+
+    btnMobile.addEventListener('click', () => {
+        const isHidden = menuMobile.classList.toggle('hidden');
+        btnMobile.setAttribute('aria-expanded', !isHidden);
+    });
+
+    // Fecha o menu automaticamente ao clicar em algum link
+    menuMobile.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menuMobile.classList.add('hidden');
+            btnMobile.setAttribute('aria-expanded', 'false');
+        });
+    });
+</script>
     <!-- Conteúdo Principal -->
     <main id="topo" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
 
